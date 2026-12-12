@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contribute to Open Source: Help Build Real Apps</title>
+<meta name="description" content="How to contribute to open source at App Collective: code, design, testing, docs and marketing on real iOS, Android, Mac and Chrome apps.">
+<link rel="canonical" href="https://appcollective.dev/contribute/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="App Collective">
+<meta property="og:title" content="Contribute to Open Source: Help Build Real Apps">
+<meta property="og:description" content="How to contribute to open source at App Collective: code, design, testing, docs and marketing on real iOS, Android, Mac and Chrome apps.">
+<meta property="og:url" content="https://appcollective.dev/contribute/">
+<meta property="og:image" content="https://appcollective.dev/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#020806">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<script>(function(){var t;try{t=localStorage.getItem('ac-theme')}catch(e){}if(t!=='lumen'&&t!=='nomadra'&&t!=='blend'){t=matchMedia('(prefers-color-scheme: light)').matches?'nomadra':'lumen'}document.documentElement.setAttribute('data-theme',t);document.documentElement.className='js'})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500&family=Spline+Sans+Mono:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://appcollective.dev/#org","name":"App Collective","url":"https://appcollective.dev/","logo":"https://appcollective.dev/assets/favicon.svg","sameAs":["https://discord.gg/aQc9RDKyxM"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://appcollective.dev/"},{"@type":"ListItem","position":2,"name":"Contribute","item":"https://appcollective.dev/contribute/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I contribute to open source for the first time?","acceptedAnswer":{"@type":"Answer","text":"Pick an app you use or find interesting, read its README, and start with an issue labelled as a good first issue. Ask in Discord if you get stuck: small questions are welcome."}},{"@type":"Question","name":"Do I need to be a developer?","acceptedAnswer":{"@type":"Answer","text":"No. Design, testing, bug reports, writing, translations and marketing are all real contributions."}},{"@type":"Question","name":"Are the repositories public yet?","acceptedAnswer":{"@type":"Answer","text":"Not yet. The apps are being cleaned up and opened one by one. Join the Discord to hear when each one goes public."}},{"@type":"Question","name":"Can I bring my own app?","acceptedAnswer":{"@type":"Answer","text":"Tell us about it in Discord. How outside apps join the collective, and on what terms, is still being decided."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas class="field" aria-hidden="true"></canvas><div class="field-fade" aria-hidden="true"></div>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/"><svg class="mark" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="5" cy="5" r="3.2" fill="currentColor" opacity="1"/><circle cx="14" cy="5" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="23" cy="5" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="5" cy="14" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="14" cy="14" r="3.2" fill="currentColor" opacity="1"/><circle cx="23" cy="14" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="5" cy="23" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="14" cy="23" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="23" cy="23" r="3.2" fill="currentColor" opacity="1"/></svg><span>App Collective</span></a>
+    <button class="menu-btn btn btn-ghost btn-sm" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <nav class="nav-links" id="nav-links" aria-label="Main">
+      <a href="/apps/">Apps</a>
+      <a href="/blog/">Blog</a>
+      <a href="/manifesto/">Manifesto</a>
+      <a href="/governance/">Governance</a>
+      <a href="/contribute/" aria-current="page">Contribute</a>
+      <a href="/brand/">Brand</a>
+    </nav>
+    <div class="nav-tools">
+      <div class="theme-switch" role="group" aria-label="Colour theme">
+        <button type="button" data-set-theme="lumen" aria-pressed="false">Dark</button><button type="button" data-set-theme="nomadra" aria-pressed="false">Light</button><button type="button" data-set-theme="blend" aria-pressed="false">Blend</button>
+      </div>
+      <a class="btn btn-primary btn-sm" href="https://discord.gg/aQc9RDKyxM">Join</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-hero">
+  <div class="wrap">
+    <span class="label">Contribute</span>
+    <h1>Contribute to open source apps people actually use</h1>
+    <p class="lede">Real apps, some already in app stores, with room for first-timers and experienced developers alike. Code is only one way to help.</p>
+  </div>
+</section>
+<section class="section" id="ways">
+  <div class="wrap">
+    <div class="head"><span class="label">Ways to help</span><h2>Bring what you're good at.</h2></div>
+    <div class="steps" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))">
+      <div class="step shell" data-reveal style="--i:0"><div class="card"><h3>Code</h3><p>Fix bugs, add features and port apps to new platforms. Swift, TypeScript, React Native and Chrome extensions are all in the mix.</p></div></div>
+      <div class="step shell" data-reveal style="--i:1"><div class="card"><h3>Design</h3><p>Icons, screens, onboarding and store pages. Every app needs a second pair of eyes.</p></div></div>
+      <div class="step shell" data-reveal style="--i:2"><div class="card"><h3>Testing</h3><p>Run the apps, break them, and write clear bug reports.</p></div></div>
+      <div class="step shell" data-reveal style="--i:0"><div class="card"><h3>Docs and translations</h3><p>READMEs, setup guides and translations make every app easier to join.</p></div></div>
+      <div class="step shell" data-reveal style="--i:1"><div class="card"><h3>Marketing</h3><p>Tell the story: launch posts, videos, screenshots and community threads.</p></div></div>
+      <div class="step shell" data-reveal style="--i:2"><div class="card"><h3>Ideas</h3><p>Propose what an app should do next, or which app should be opened up first.</p></div></div>
+    </div>
+  </div>
+</section>
+<section class="section" id="start">
+  <div class="wrap split">
+    <div class="head"><span class="label">Getting started</span><h2>How to contribute to open source here, in four steps</h2><p>New to open source? Good. These steps are made for you.</p></div>
+    <ul class="list"><li><span class="n">01</span><div><b>Join the Discord</b><p>Say hi and tell us what you're into.</p></div></li><li><span class="n">02</span><div><b>Pick an app</b><p>Choose one you'd use yourself. That makes the work fun.</p></div></li><li><span class="n">03</span><div><b>Take a good first issue</b><p>Each public repo labels small, well-described tasks for newcomers.</p></div></li><li><span class="n">04</span><div><b>Open a pull request</b><p>We review it together, merge it, and you're part of the collective.</p></div></li></ul>
+  </div>
+</section>
+<section class="section" id="pick">
+  <div class="wrap">
+    <div class="head"><span class="label">Pick an app</span><h2>Where will you start?</h2></div>
+    <div class="app-grid">
+      <a class="app-card" href="/apps/hita/" data-reveal style="--i:0" data-platforms="macOS">
+        <div class="shell"><div class="card">
+          <div class="app-top"><span class="glyph"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/><path d="M8 10.5h5M10.5 8v5" opacity=".5"/></svg></span><svg class="icon arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+          <h3>Hita</h3>
+          <p>Fast, local, search-first file finder for macOS.</p>
+          <span class="stage build">Working build</span>
+          <div class="tags"><span class="tag">macOS</span></div>
+        </div></div>
+      </a>
+      <a class="app-card" href="/apps/speech-to-text/" data-reveal style="--i:1" data-platforms="iOS|Android">
+        <div class="shell"><div class="card">
+          <div class="app-top"><span class="glyph"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></span><svg class="icon arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+          <h3>SpeechToText</h3>
+          <p>Record, transcribe and chat with your voice notes.</p>
+          <span class="stage build">Working build</span>
+          <div class="tags"><span class="tag">iOS</span><span class="tag">Android</span></div>
+        </div></div>
+      </a>
+      <a class="app-card" href="/apps/permanent-site-blocker/" data-reveal style="--i:2" data-platforms="Chrome extension">
+        <div class="shell"><div class="card">
+          <div class="app-top"><span class="glyph"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m6 18 12-12"/></svg></span><svg class="icon arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+          <h3>Permanent Site Blocker</h3>
+          <p>Chrome extension that permanently blocks sites and filters explicit image search results.</p>
+          <span class="stage build">Working build</span>
+          <div class="tags"><span class="tag">Chrome extension</span></div>
+        </div></div>
+      </a>
+      <a class="app-card" href="/apps/snapbike/" data-reveal style="--i:3" data-platforms="iOS">
+        <div class="shell"><div class="card">
+          <div class="app-top"><span class="glyph"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="15.5" r="3.5"/><circle cx="18" cy="15.5" r="3.5"/><path d="M6 15.5 9.5 8h6l2.5 7.5M9.5 8 8.5 5.5H7M12 15.5l3.5-7.5"/></svg></span><svg class="icon arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+          <h3>SnapBike</h3>
+          <p>Photo and voice note of a bike, turned into a priced repair job list.</p>
+          <span class="stage build">Working build</span>
+          <div class="tags"><span class="tag">iOS</span></div>
+        </div></div>
+      </a>
+      <a class="app-card" href="/apps/bokio-automation/" data-reveal style="--i:0" data-platforms="Node/CLI|Web">
+        <div class="shell"><div class="card">
+          <div class="app-top"><span class="glyph"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 11.5h6M9 15h3"/></svg></span><svg class="icon arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+          <h3>Bokio Automation</h3>
+          <p>Receipts arrive by email, Claude proposes the journal entry, you approve, and it is booked in Bokio.</p>
+          <span class="stage build">Working build</span>
+          <div class="tags"><span class="tag">Node/CLI</span><span class="tag">Web</span></div>
+        </div></div>
+      </a>
+      <a class="app-card" href="/apps/meta-ads/" data-reveal style="--i:1" data-platforms="Node/CLI|Web">
+        <div class="shell"><div class="card">
+          <div class="app-top"><span class="glyph"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-4M12 16V7M17 16v-7"/></svg></span><svg class="icon arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+          <h3>meta-ads</h3>
+          <p>Create, export and review Meta ads from code, with a local analytics dashboard.</p>
+          <span class="stage build">Working build</span>
+          <div class="tags"><span class="tag">Node/CLI</span><span class="tag">Web</span></div>
+        </div></div>
+      </a>
+      <a class="app-card" href="/apps/borderland-map/" data-reveal style="--i:2" data-platforms="iOS|Android|Web">
+        <div class="shell"><div class="card">
+          <div class="app-top"><span class="glyph"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6.5 6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg></span><svg class="icon arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+          <h3>Borderland Map</h3>
+          <p>Map app for The Borderland festival.</p>
+          <span class="stage build">Working build</span>
+          <div class="tags"><span class="tag">iOS</span><span class="tag">Android</span><span class="tag">Web</span></div>
+        </div></div>
+      </a>
+      <a class="app-card" href="/apps/brand-lab/" data-reveal style="--i:3" data-platforms="iOS">
+        <div class="shell"><div class="card">
+          <div class="app-top"><span class="glyph"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></span><svg class="icon arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+          <h3>Brand Lab</h3>
+          <p>Create animated story videos and branded collages from photos, text and Lottie templates.</p>
+          <span class="stage live">Live in store</span>
+          <div class="tags"><span class="tag">iOS</span></div>
+        </div></div>
+      </a>
+      <a class="app-card" href="/apps/copy-quick/" data-reveal style="--i:0" data-platforms="iOS|Android|macOS">
+        <div class="shell"><div class="card">
+          <div class="app-top"><span class="glyph"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg></span><svg class="icon arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+          <h3>Copy Quick</h3>
+          <p>Store short text snippets in named pages and copy any of them with one tap.</p>
+          <span class="stage live">Live in store</span>
+          <div class="tags"><span class="tag">iOS</span><span class="tag">Android</span><span class="tag">macOS</span></div>
+        </div></div>
+      </a>
+      <a class="app-card" href="/apps/sketch-bench/" data-reveal style="--i:1" data-platforms="iOS">
+        <div class="shell"><div class="card">
+          <div class="app-top"><span class="glyph"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 20 1-4.5L15.5 5a2.1 2.1 0 0 1 3 3L8 18.5z"/><path d="m13.5 7 3 3M4 20h6"/></svg></span><svg class="icon arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+          <h3>Sketch Bench</h3>
+          <p>Turn any photo into a sketch or painting, then compose it on “the bench” with overlays and text.</p>
+          <span class="stage live">Live in store</span>
+          <div class="tags"><span class="tag">iOS</span></div>
+        </div></div>
+      </a></div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="wrap split">
+    <div class="head"><span class="label">FAQ</span><h2>Contributing questions</h2></div>
+    <div class="faq"><details><summary>How do I contribute to open source for the first time?</summary><p>Pick an app you use or find interesting, read its README, and start with an issue labelled as a good first issue. Ask in Discord if you get stuck: small questions are welcome.</p></details><details><summary>Do I need to be a developer?</summary><p>No. Design, testing, bug reports, writing, translations and marketing are all real contributions.</p></details><details><summary>Are the repositories public yet?</summary><p>Not yet. The apps are being cleaned up and opened one by one. Join the Discord to hear when each one goes public.</p></details><details><summary>Can I bring my own app?</summary><p>Tell us about it in Discord. How outside apps join the collective, and on what terms, is still being decided.</p></details></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap band-cta" data-reveal>
+    <div class="shell"><div class="card">
+      <div><span class="label">Join</span><h2 style="margin-top:var(--space-4)">Your first pull request starts here.</h2><p>Join the Discord and tell us which app you'd like to work on.</p></div>
+      <div class="cta-row"><a class="btn btn-primary" href="https://discord.gg/aQc9RDKyxM">Join the Discord <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-ghost" href="/manifesto/">Read the manifesto</a></div>
+    </div></div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="/"><svg class="mark" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="5" cy="5" r="3.2" fill="currentColor" opacity="1"/><circle cx="14" cy="5" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="23" cy="5" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="5" cy="14" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="14" cy="14" r="3.2" fill="currentColor" opacity="1"/><circle cx="23" cy="14" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="5" cy="23" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="14" cy="23" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="23" cy="23" r="3.2" fill="currentColor" opacity="1"/></svg><span>App Collective</span></a>
+        <p class="muted" style="margin-top:var(--space-4);max-width:34ch">Real apps, opened up and run together. Open-source apps for iOS, Android, macOS, Chrome and the command line.</p>
+      </div>
+      <div><h4>Apps</h4><ul><li><a href="/apps/hita/">Hita</a></li><li><a href="/apps/speech-to-text/">SpeechToText</a></li><li><a href="/apps/permanent-site-blocker/">Permanent Site Blocker</a></li><li><a href="/apps/snapbike/">SnapBike</a></li><li><a href="/apps/bokio-automation/">Bokio Automation</a></li></ul></div>
+      <div><h4>More apps</h4><ul><li><a href="/apps/meta-ads/">meta-ads</a></li><li><a href="/apps/borderland-map/">Borderland Map</a></li><li><a href="/apps/brand-lab/">Brand Lab</a></li><li><a href="/apps/copy-quick/">Copy Quick</a></li><li><a href="/apps/sketch-bench/">Sketch Bench</a></li></ul></div>
+      <div><h4>Collective</h4><ul><li><a href="/blog/">Blog</a></li><li><a href="/manifesto/">Manifesto</a></li><li><a href="/governance/">Governance</a></li><li><a href="/contribute/">Contribute</a></li><li><a href="/brand/">Brand</a></li><li><a href="https://discord.gg/aQc9RDKyxM">Discord</a></li></ul></div>
+    </div>
+    <div class="fine"><span>App Collective · appcollective.dev</span><span>Built in the open.</span></div>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

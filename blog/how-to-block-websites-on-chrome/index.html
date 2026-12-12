@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Block Websites on Chrome (and Keep Them Blocked)</title>
+<meta name="description" content="How to block websites on Chrome: extensions, Chrome policies, the hosts file and DNS filters, plus how to block adult content and make blocks stick.">
+<link rel="canonical" href="https://appcollective.dev/blog/how-to-block-websites-on-chrome/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="App Collective">
+<meta property="og:title" content="How to Block Websites on Chrome (and Keep Them Blocked)">
+<meta property="og:description" content="How to block websites on Chrome: extensions, Chrome policies, the hosts file and DNS filters, plus how to block adult content and make blocks stick.">
+<meta property="og:url" content="https://appcollective.dev/blog/how-to-block-websites-on-chrome/">
+<meta property="og:image" content="https://appcollective.dev/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#020806">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<script>(function(){var t;try{t=localStorage.getItem('ac-theme')}catch(e){}if(t!=='lumen'&&t!=='nomadra'&&t!=='blend'){t=matchMedia('(prefers-color-scheme: light)').matches?'nomadra':'lumen'}document.documentElement.setAttribute('data-theme',t);document.documentElement.className='js'})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500&family=Spline+Sans+Mono:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://appcollective.dev/#org","name":"App Collective","url":"https://appcollective.dev/","logo":"https://appcollective.dev/assets/favicon.svg","sameAs":["https://discord.gg/aQc9RDKyxM"]},{"@type":"BlogPosting","@id":"https://appcollective.dev/blog/how-to-block-websites-on-chrome/#post","headline":"How to block websites on Chrome, and keep them blocked","description":"How to block websites on Chrome: extensions, Chrome policies, the hosts file and DNS filters, plus how to block adult content and make blocks stick.","datePublished":"2026-12-11","dateModified":"2026-12-11","inLanguage":"en","author":{"@id":"https://appcollective.dev/#org"},"publisher":{"@id":"https://appcollective.dev/#org"},"mainEntityOfPage":"https://appcollective.dev/blog/how-to-block-websites-on-chrome/","image":"https://appcollective.dev/assets/og.png","keywords":"how to block websites on chrome, block websites chrome extension, how to block adult content on chrome, block websites on chrome permanently","wordCount":645,"about":{"@type":"SoftwareApplication","name":"Permanent Site Blocker","url":"https://appcollective.dev/apps/permanent-site-blocker/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://appcollective.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://appcollective.dev/blog/"},{"@type":"ListItem","position":3,"name":"How to block websites on Chrome, and keep them blocked","item":"https://appcollective.dev/blog/how-to-block-websites-on-chrome/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can you block websites on Chrome without an extension?","acceptedAnswer":{"@type":"Answer","text":"Yes, with Chrome's URLBlocklist policy, the hosts file or a DNS filter. Chrome's normal settings have no site blocklist."}},{"@type":"Question","name":"How do I block a website permanently on Chrome?","acceptedAnswer":{"@type":"Answer","text":"Use a method that is hard to undo: a managed policy, or an extension like Permanent Site Blocker that has no quick pause."}},{"@type":"Question","name":"Does blocking a site also block its subdomains?","acceptedAnswer":{"@type":"Answer","text":"It depends on the tool. Permanent Site Blocker can block a domain together with all its subdomains."}},{"@type":"Question","name":"Does Permanent Site Blocker work with Manifest V3?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is built on Manifest V3 and uses the declarativeNetRequest API."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas class="field" aria-hidden="true"></canvas><div class="field-fade" aria-hidden="true"></div>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/"><svg class="mark" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="5" cy="5" r="3.2" fill="currentColor" opacity="1"/><circle cx="14" cy="5" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="23" cy="5" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="5" cy="14" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="14" cy="14" r="3.2" fill="currentColor" opacity="1"/><circle cx="23" cy="14" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="5" cy="23" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="14" cy="23" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="23" cy="23" r="3.2" fill="currentColor" opacity="1"/></svg><span>App Collective</span></a>
+    <button class="menu-btn btn btn-ghost btn-sm" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <nav class="nav-links" id="nav-links" aria-label="Main">
+      <a href="/apps/">Apps</a>
+      <a href="/blog/" aria-current="page">Blog</a>
+      <a href="/manifesto/">Manifesto</a>
+      <a href="/governance/">Governance</a>
+      <a href="/contribute/">Contribute</a>
+      <a href="/brand/">Brand</a>
+    </nav>
+    <div class="nav-tools">
+      <div class="theme-switch" role="group" aria-label="Colour theme">
+        <button type="button" data-set-theme="lumen" aria-pressed="false">Dark</button><button type="button" data-set-theme="nomadra" aria-pressed="false">Light</button><button type="button" data-set-theme="blend" aria-pressed="false">Blend</button>
+      </div>
+      <a class="btn btn-primary btn-sm" href="https://discord.gg/aQc9RDKyxM">Join</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-hero post-hero">
+  <div class="wrap">
+    <nav aria-label="Breadcrumb"><ol class="crumbs" style="list-style:none;margin:0;padding:0;display:flex"><li><a href="/">Home</a></li><li><a href="/blog/">Blog</a></li><li aria-current="page">Permanent Site Blocker</li></ol></nav>
+  </div>
+</section>
+<section class="section post-section">
+  <div class="wrap">
+    <article class="post">
+      <header class="post-head">
+        <span class="label">Guide · Permanent Site Blocker</span>
+        <h1>How to block websites on Chrome, and keep them blocked</h1>
+        <p class="lede">Desktop Chrome has no built-in blocklist, so learning how to block websites on Chrome means picking one of four tools. Here is what each one does, how hard it is to undo, and which to use when.</p>
+        <p class="post-meta"><time datetime="2026-12-11">11 December 2026</time> · 3 min read · About <a href="/apps/permanent-site-blocker/">Permanent Site Blocker</a></p>
+      </header>
+      <div class="prose post-body">
+<h2>Why Chrome has no block button</h2>
+<p>Chrome’s settings let you block things a site can do, such as notifications, pop-ups or the camera. They do not let you block the site itself. To stop a website from loading you need something outside the normal settings: an extension, a managed policy, the operating system or the network.</p>
+<h2>Method 1: Block websites on Chrome with an extension</h2>
+<p>An extension is the easiest route. Install a site blocker, add the domains, and they stop loading in every tab. Modern extensions use Chrome’s Manifest V3 <code>declarativeNetRequest</code> API: you give Chrome a list of rules, and Chrome itself blocks matching requests, so the extension does not need to read your browsing.</p>
+<p>The weakness is that most blockers are easy to switch off. If the goal is to stop a habit, a one-click “pause” is the first thing you reach for at 11 pm.</p>
+<h2>Method 2: Chrome policies (URLBlocklist)</h2>
+<p>Chrome supports enterprise policies, and one of them, <code>URLBlocklist</code>, blocks URL patterns. Schools and companies push it through device management, and you can set it on your own computer with a configuration profile on macOS or the registry or Group Policy on Windows. It is robust, but fiddly, and anyone with admin rights can remove it.</p>
+<h2>Method 3: The hosts file</h2>
+<p>Every operating system has a hosts file (<code>/etc/hosts</code> on macOS and Linux, <code>C:\Windows\System32\drivers\etc\hosts</code> on Windows). Adding a line such as <code>0.0.0.0 example.com</code> sends that domain nowhere, in every browser. You must list each subdomain separately, and the browser’s secure DNS setting can bypass it.</p>
+<h2>Method 4: DNS filters and your router</h2>
+<p>A filtering DNS service, set on the router or the device, blocks categories of sites for everything on the network. It is the best tool for a whole household. It is also blunt: it cannot tell one Google Images search from another.</p>
+<h2>How to block adult content on Chrome</h2>
+<p>Turning on SafeSearch is the first step, but it is a setting anyone can turn off, and it only covers Google. Blocking known adult sites with any of the methods above covers the rest. The gap in between is image search: explicit images can show up in results without ever visiting a blocked site.</p>
+<h2>A blocker built to stay on: Permanent Site Blocker</h2>
+<p><a href="/apps/permanent-site-blocker/">Permanent Site Blocker</a> is a Chrome extension made for people who want the block to hold. You add a domain in the popup, optionally with all its subdomains, and Chrome blocks it with declarativeNetRequest rules. The point is in the name: there is no quick pause button to tempt you.</p>
+<p>It also covers the image search gap. On Google Images and Facebook search it filters out results for sexual search words, and an image check (built on Jev from TypeSafe) hides explicit images in the results. Blocked pages show a calm “blocked” screen instead of the site.</p>
+<p>Permanent Site Blocker is a working build that App Collective is preparing to release as open source, so anyone will be able to read exactly what it blocks and how.</p>
+<h2>Blocking websites on phones</h2>
+<p>Chrome on Android and iPhone does not support extensions, so mobile blocking happens at the system level. On iPhone, Screen Time’s content restrictions can limit adult websites and list sites that are never allowed. On Android, supervised accounts managed with Google Family Link can block sites in Chrome. A DNS filter on the home network covers phones too.</p>
+<h2>Which method to use</h2>
+<ul><li><strong>Stopping your own distractions:</strong> an extension that is hard to switch off.</li><li><strong>Filtering adult content:</strong> SafeSearch plus a blocker that also filters image search.</li><li><strong>A family or shared computer:</strong> a DNS filter on the router, plus an extension on the browsers people actually use.</li><li><strong>A company or school:</strong> Chrome’s URLBlocklist policy through device management.</li></ul>
+<p>Layering two methods is common and sensible. The best blocker is the one you will not quietly turn off.</p>
+      </div>
+      <section class="post-faq" id="faq">
+        <h2>Questions</h2>
+        <div class="faq"><details><summary>Can you block websites on Chrome without an extension?</summary><p>Yes, with Chrome's URLBlocklist policy, the hosts file or a DNS filter. Chrome's normal settings have no site blocklist.</p></details><details><summary>How do I block a website permanently on Chrome?</summary><p>Use a method that is hard to undo: a managed policy, or an extension like Permanent Site Blocker that has no quick pause.</p></details><details><summary>Does blocking a site also block its subdomains?</summary><p>It depends on the tool. Permanent Site Blocker can block a domain together with all its subdomains.</p></details><details><summary>Does Permanent Site Blocker work with Manifest V3?</summary><p>Yes. It is built on Manifest V3 and uses the declarativeNetRequest API.</p></details></div>
+      </section>
+      <aside class="post-app shell"><div class="card">
+        <span class="glyph"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m6 18 12-12"/></svg></span>
+        <div><b>Permanent Site Blocker</b><p>Chrome extension that permanently blocks sites and filters explicit image search results.</p></div>
+        <a class="btn btn-primary btn-sm" href="/apps/permanent-site-blocker/">About Permanent Site Blocker <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div></aside>
+    </article>
+  </div>
+</section>
+<section class="section" id="more">
+  <div class="wrap">
+    <div class="head"><span class="label">More guides</span><h2>Keep reading</h2></div>
+    <div class="app-grid">
+      <a class="app-card" href="/blog/bike-repair-cost/" data-reveal style="--i:0">
+        <div class="shell"><div class="card">
+          <div class="app-top"><span class="glyph"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="15.5" r="3.5"/><circle cx="18" cy="15.5" r="3.5"/><path d="M6 15.5 9.5 8h6l2.5 7.5M9.5 8 8.5 5.5H7M12 15.5l3.5-7.5"/></svg></span><svg class="icon arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+          <h3>Bike repair cost: what actually shapes the price</h3>
+          <p>What decides bike repair cost: labour, parts, the type of bike and the shop's price list. How to read a quote, and how shops can price repairs faster.</p>
+          <div class="tags"><span class="tag">SnapBike</span><span class="tag">3 min read</span></div>
+        </div></div>
+      </a>
+      <a class="app-card" href="/blog/automate-bookkeeping-bokio/" data-reveal style="--i:1">
+        <div class="shell"><div class="card">
+          <div class="app-top"><span class="glyph"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 11.5h6M9 15h3"/></svg></span><svg class="icon arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+          <h3>How to automate bookkeeping in Bokio, safely</h3>
+          <p>How to automate bookkeeping in Bokio: receipts by email, AI-proposed journal entries and a human approval step before anything is booked.</p>
+          <div class="tags"><span class="tag">Bokio Automation</span><span class="tag">3 min read</span></div>
+        </div></div>
+      </a>
+      <a class="app-card" href="/blog/how-to-transcribe-voice-memos/" data-reveal style="--i:2">
+        <div class="shell"><div class="card">
+          <div class="app-top"><span class="glyph"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></span><svg class="icon arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+          <h3>How to transcribe voice memos on iPhone</h3>
+          <p>How to transcribe voice memos on iPhone: Apple's built-in transcripts, dictation, and a voice notes app that turns speech into searchable text.</p>
+          <div class="tags"><span class="tag">SpeechToText</span><span class="tag">3 min read</span></div>
+        </div></div>
+      </a></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap band-cta" data-reveal>
+    <div class="shell"><div class="card">
+      <div><span class="label">Join</span><h2 style="margin-top:var(--space-4)">Help build Permanent Site Blocker.</h2><p>Join the Discord to follow the release, suggest a guide, or pick up a first issue.</p></div>
+      <div class="cta-row"><a class="btn btn-primary" href="https://discord.gg/aQc9RDKyxM">Join the Discord <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-ghost" href="/contribute/">How to contribute</a></div>
+    </div></div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="/"><svg class="mark" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="5" cy="5" r="3.2" fill="currentColor" opacity="1"/><circle cx="14" cy="5" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="23" cy="5" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="5" cy="14" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="14" cy="14" r="3.2" fill="currentColor" opacity="1"/><circle cx="23" cy="14" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="5" cy="23" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="14" cy="23" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="23" cy="23" r="3.2" fill="currentColor" opacity="1"/></svg><span>App Collective</span></a>
+        <p class="muted" style="margin-top:var(--space-4);max-width:34ch">Real apps, opened up and run together. Open-source apps for iOS, Android, macOS, Chrome and the command line.</p>
+      </div>
+      <div><h4>Apps</h4><ul><li><a href="/apps/hita/">Hita</a></li><li><a href="/apps/speech-to-text/">SpeechToText</a></li><li><a href="/apps/permanent-site-blocker/">Permanent Site Blocker</a></li><li><a href="/apps/snapbike/">SnapBike</a></li><li><a href="/apps/bokio-automation/">Bokio Automation</a></li></ul></div>
+      <div><h4>More apps</h4><ul><li><a href="/apps/meta-ads/">meta-ads</a></li><li><a href="/apps/borderland-map/">Borderland Map</a></li><li><a href="/apps/brand-lab/">Brand Lab</a></li><li><a href="/apps/copy-quick/">Copy Quick</a></li><li><a href="/apps/sketch-bench/">Sketch Bench</a></li></ul></div>
+      <div><h4>Collective</h4><ul><li><a href="/blog/">Blog</a></li><li><a href="/manifesto/">Manifesto</a></li><li><a href="/governance/">Governance</a></li><li><a href="/contribute/">Contribute</a></li><li><a href="/brand/">Brand</a></li><li><a href="https://discord.gg/aQc9RDKyxM">Discord</a></li></ul></div>
+    </div>
+    <div class="fine"><span>App Collective · appcollective.dev</span><span>Built in the open.</span></div>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

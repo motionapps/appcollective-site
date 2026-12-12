@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpeechToText: Transcribe Voice Memos on iPhone &amp; Android</title>
+<meta name="description" content="Record voice notes, transcribe voice memos to text and chat with what you said. SpeechToText is an iOS and Android app going open source.">
+<link rel="canonical" href="https://appcollective.dev/apps/speech-to-text/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="App Collective">
+<meta property="og:title" content="SpeechToText: Transcribe Voice Memos on iPhone &amp; Android">
+<meta property="og:description" content="Record voice notes, transcribe voice memos to text and chat with what you said. SpeechToText is an iOS and Android app going open source.">
+<meta property="og:url" content="https://appcollective.dev/apps/speech-to-text/">
+<meta property="og:image" content="https://appcollective.dev/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#020806">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<script>(function(){var t;try{t=localStorage.getItem('ac-theme')}catch(e){}if(t!=='lumen'&&t!=='nomadra'&&t!=='blend'){t=matchMedia('(prefers-color-scheme: light)').matches?'nomadra':'lumen'}document.documentElement.setAttribute('data-theme',t);document.documentElement.className='js'})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500&family=Spline+Sans+Mono:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://appcollective.dev/#org","name":"App Collective","url":"https://appcollective.dev/","logo":"https://appcollective.dev/assets/favicon.svg","sameAs":["https://discord.gg/aQc9RDKyxM"]},{"@type":"SoftwareApplication","name":"SpeechToText","description":"Record voice notes, transcribe voice memos to text and chat with what you said. SpeechToText is an iOS and Android app going open source.","url":"https://appcollective.dev/apps/speech-to-text/","operatingSystem":"iOS, Android","applicationCategory":"ProductivityApplication","author":{"@id":"https://appcollective.dev/#org"},"keywords":"React Native, Expo, TypeScript, Own API server, OpenAI gpt-4o-transcribe, In-app purchases","screenshot":["https://appcollective.dev/assets/apps/speech-to-text/1.webp","https://appcollective.dev/assets/apps/speech-to-text/2.webp","https://appcollective.dev/assets/apps/speech-to-text/3.webp","https://appcollective.dev/assets/apps/speech-to-text/4.webp"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://appcollective.dev/"},{"@type":"ListItem","position":2,"name":"Apps","item":"https://appcollective.dev/apps/"},{"@type":"ListItem","position":3,"name":"SpeechToText","item":"https://appcollective.dev/apps/speech-to-text/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can SpeechToText transcribe voice memos on iPhone?","acceptedAnswer":{"@type":"Answer","text":"Yes. You record the note in the app on iPhone or Android and it is transcribed to text."}},{"@type":"Question","name":"Which speech-to-text model does it use?","acceptedAnswer":{"@type":"Answer","text":"OpenAI's gpt-4o-transcribe, called through the app's own API server."}},{"@type":"Question","name":"Is SpeechToText open source?","acceptedAnswer":{"@type":"Answer","text":"It is being prepared for release in the open, together with the other App Collective apps. The licence is still being decided."}},{"@type":"Question","name":"What does 'chat with your voice notes' mean?","acceptedAnswer":{"@type":"Answer","text":"After transcription you can ask questions about your notes in plain language, for example for a summary or a list of tasks."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas class="field" aria-hidden="true"></canvas><div class="field-fade" aria-hidden="true"></div>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/"><svg class="mark" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="5" cy="5" r="3.2" fill="currentColor" opacity="1"/><circle cx="14" cy="5" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="23" cy="5" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="5" cy="14" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="14" cy="14" r="3.2" fill="currentColor" opacity="1"/><circle cx="23" cy="14" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="5" cy="23" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="14" cy="23" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="23" cy="23" r="3.2" fill="currentColor" opacity="1"/></svg><span>App Collective</span></a>
+    <button class="menu-btn btn btn-ghost btn-sm" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <nav class="nav-links" id="nav-links" aria-label="Main">
+      <a href="/apps/" aria-current="page">Apps</a>
+      <a href="/blog/">Blog</a>
+      <a href="/manifesto/">Manifesto</a>
+      <a href="/governance/">Governance</a>
+      <a href="/contribute/">Contribute</a>
+      <a href="/brand/">Brand</a>
+    </nav>
+    <div class="nav-tools">
+      <div class="theme-switch" role="group" aria-label="Colour theme">
+        <button type="button" data-set-theme="lumen" aria-pressed="false">Dark</button><button type="button" data-set-theme="nomadra" aria-pressed="false">Light</button><button type="button" data-set-theme="blend" aria-pressed="false">Blend</button>
+      </div>
+      <a class="btn btn-primary btn-sm" href="https://discord.gg/aQc9RDKyxM">Join</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-hero">
+  <div class="wrap">
+    <nav aria-label="Breadcrumb"><ol class="crumbs" style="list-style:none;margin:0;padding:0;display:flex"><li><a href="/">Home</a></li><li><a href="/apps/">Apps</a></li><li aria-current="page">SpeechToText</li></ol></nav>
+    <div class="app-hero" style="margin-top:var(--space-10)">
+      <div>
+        <span class="glyph glyph-lg"><svg class="icon" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></span>
+        <h1>SpeechToText: record, transcribe and chat with your voice notes</h1>
+        <p class="lede">Speak, and get text back. Then ask questions about what you said.</p>
+        <div class="cta-row" style="margin-top:var(--space-8)">
+          <a class="btn btn-primary" href="https://discord.gg/aQc9RDKyxM">Follow the release <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-ghost" href="/contribute/">Help build it</a>
+        </div>
+      </div>
+      <div class="shell" data-reveal><div class="card">
+        <dl class="spec">
+          <div><dt>Stage</dt><dd><span class="stage build">Working build</span></dd></div>
+          <div><dt>Platforms</dt><dd>iOS, Android</dd></div>
+          <div><dt>Built with</dt><dd>React Native, Expo, TypeScript, Own API server, OpenAI gpt-4o-transcribe, In-app purchases</dd></div>
+          <div><dt>Source</dt><dd>Not public yet. Being prepared for release.</dd></div>
+          <div><dt>Licence</dt><dd>To be decided (MIT or AGPL-3.0)</dd></div>
+        </dl>
+      </div></div>
+    </div>
+  </div>
+</section>
+<section class="section" id="what">
+  <div class="wrap split">
+    <div class="head"><span class="label">What it does</span><h2>Record, transcribe and chat with your voice notes.</h2></div>
+    <div class="prose"><p>SpeechToText records voice notes on your phone and turns them into text. It is a simple way to transcribe voice memos without copying audio between apps.</p><p>Once a note is transcribed you can chat with it: ask for a summary, the to-dos, or the one thing you said about a meeting last week. Transcription runs through the app's own API server using OpenAI's gpt-4o-transcribe model.</p></div>
+  </div>
+</section>
+
+<section class="section" id="screenshots">
+  <div class="wrap">
+    <div class="head"><span class="label">Screenshots</span><h2>SpeechToText, as shown in the App Store</h2></div>
+    <div class="shots">
+      <figure class="shot" data-reveal style="--i:0"><img src="/assets/apps/speech-to-text/1.webp" width="480" height="1039" loading="lazy" decoding="async" alt="SpeechToText record screen: a large microphone button, entry types such as Ideas and Meetings, and the latest transcription below"><figcaption>Record. Pick an entry type and press once to start.</figcaption></figure>
+      <figure class="shot" data-reveal style="--i:1"><img src="/assets/apps/speech-to-text/2.webp" width="480" height="1039" loading="lazy" decoding="async" alt="SpeechToText history: transcribed voice notes with dates, a search field and a copy button on each note"><figcaption>History. Every transcript, searchable, one tap to copy.</figcaption></figure>
+      <figure class="shot" data-reveal style="--i:2"><img src="/assets/apps/speech-to-text/3.webp" width="480" height="1039" loading="lazy" decoding="async" alt="SpeechToText chat screen inviting you to ask your notes anything, with an input field at the bottom"><figcaption>Chat. Ask questions about your own notes.</figcaption></figure>
+      <figure class="shot" data-reveal style="--i:3"><img src="/assets/apps/speech-to-text/4.webp" width="480" height="1039" loading="lazy" decoding="async" alt="SpeechToText settings: export all notes as CSV, JSON or TXT, and a short how-to list"><figcaption>Export. Take every note out as CSV, JSON or TXT.</figcaption></figure>
+    </div>
+  </div>
+</section>
+<section class="section" id="who">
+  <div class="wrap split">
+    <div class="head"><span class="label">Who it's for</span><h2>Made for people who need it, open for people who want to improve it.</h2></div>
+    <div class="prose"><p>Anyone who thinks out loud: people who capture ideas on a walk, students recording notes, and React Native developers who want a real, shipped example of audio, transcription and in-app purchases with Expo.</p></div>
+  </div>
+</section>
+<section class="section" id="stack">
+  <div class="wrap split">
+    <div class="head"><span class="label">How it's built</span><h2>The stack</h2><p>When the code is public, every part of this will be readable, forkable and open to pull requests.</p></div>
+    <ul class="list"><li><span class="n">01</span><div><b>React Native</b></div></li><li><span class="n">02</span><div><b>Expo</b></div></li><li><span class="n">03</span><div><b>TypeScript</b></div></li><li><span class="n">04</span><div><b>Own API server</b></div></li><li><span class="n">05</span><div><b>OpenAI gpt-4o-transcribe</b></div></li><li><span class="n">06</span><div><b>In-app purchases</b></div></li></ul>
+  </div>
+</section>
+
+<section class="section" id="guide">
+  <div class="wrap split">
+    <div class="head"><span class="label">From the blog</span><h2>How to transcribe voice memos on iPhone</h2></div>
+    <div class="prose"><p>How to transcribe voice memos on iPhone: Apple's built-in transcripts, dictation, and a voice notes app that turns speech into searchable text.</p><p><a class="btn btn-ghost" href="/blog/how-to-transcribe-voice-memos/">Read the guide <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p></div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="wrap split">
+    <div class="head"><span class="label">FAQ</span><h2>About SpeechToText</h2></div>
+    <div class="faq"><details><summary>Can SpeechToText transcribe voice memos on iPhone?</summary><p>Yes. You record the note in the app on iPhone or Android and it is transcribed to text.</p></details><details><summary>Which speech-to-text model does it use?</summary><p>OpenAI's gpt-4o-transcribe, called through the app's own API server.</p></details><details><summary>Is SpeechToText open source?</summary><p>It is being prepared for release in the open, together with the other App Collective apps. The licence is still being decided.</p></details><details><summary>What does 'chat with your voice notes' mean?</summary><p>After transcription you can ask questions about your notes in plain language, for example for a summary or a list of tasks.</p></details></div>
+  </div>
+</section>
+<section class="section" id="more">
+  <div class="wrap">
+    <div class="head"><span class="label">More from the collective</span><h2>Other apps you might like</h2></div>
+    <div class="app-grid">
+      <a class="app-card" href="/apps/permanent-site-blocker/" data-reveal style="--i:0" data-platforms="Chrome extension">
+        <div class="shell"><div class="card">
+          <div class="app-top"><span class="glyph"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m6 18 12-12"/></svg></span><svg class="icon arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+          <h3>Permanent Site Blocker</h3>
+          <p>Chrome extension that permanently blocks sites and filters explicit image search results.</p>
+          <span class="stage build">Working build</span>
+          <div class="tags"><span class="tag">Chrome extension</span></div>
+        </div></div>
+      </a>
+      <a class="app-card" href="/apps/snapbike/" data-reveal style="--i:1" data-platforms="iOS">
+        <div class="shell"><div class="card">
+          <div class="app-top"><span class="glyph"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="15.5" r="3.5"/><circle cx="18" cy="15.5" r="3.5"/><path d="M6 15.5 9.5 8h6l2.5 7.5M9.5 8 8.5 5.5H7M12 15.5l3.5-7.5"/></svg></span><svg class="icon arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+          <h3>SnapBike</h3>
+          <p>Photo and voice note of a bike, turned into a priced repair job list.</p>
+          <span class="stage build">Working build</span>
+          <div class="tags"><span class="tag">iOS</span></div>
+        </div></div>
+      </a>
+      <a class="app-card" href="/apps/hita/" data-reveal style="--i:2" data-platforms="macOS">
+        <div class="shell"><div class="card">
+          <div class="app-top"><span class="glyph"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/><path d="M8 10.5h5M10.5 8v5" opacity=".5"/></svg></span><svg class="icon arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+          <h3>Hita</h3>
+          <p>Fast, local, search-first file finder for macOS.</p>
+          <span class="stage build">Working build</span>
+          <div class="tags"><span class="tag">macOS</span></div>
+        </div></div>
+      </a></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap band-cta" data-reveal>
+    <div class="shell"><div class="card">
+      <div><span class="label">Join</span><h2 style="margin-top:var(--space-4)">Help open up SpeechToText.</h2><p>Join the Discord to follow the release, pick up a first issue, or tell us what the app should do next.</p></div>
+      <div class="cta-row"><a class="btn btn-primary" href="https://discord.gg/aQc9RDKyxM">Join the Discord <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-ghost" href="/contribute/">How to contribute</a></div>
+    </div></div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="/"><svg class="mark" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="5" cy="5" r="3.2" fill="currentColor" opacity="1"/><circle cx="14" cy="5" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="23" cy="5" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="5" cy="14" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="14" cy="14" r="3.2" fill="currentColor" opacity="1"/><circle cx="23" cy="14" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="5" cy="23" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="14" cy="23" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="23" cy="23" r="3.2" fill="currentColor" opacity="1"/></svg><span>App Collective</span></a>
+        <p class="muted" style="margin-top:var(--space-4);max-width:34ch">Real apps, opened up and run together. Open-source apps for iOS, Android, macOS, Chrome and the command line.</p>
+      </div>
+      <div><h4>Apps</h4><ul><li><a href="/apps/hita/">Hita</a></li><li><a href="/apps/speech-to-text/">SpeechToText</a></li><li><a href="/apps/permanent-site-blocker/">Permanent Site Blocker</a></li><li><a href="/apps/snapbike/">SnapBike</a></li><li><a href="/apps/bokio-automation/">Bokio Automation</a></li></ul></div>
+      <div><h4>More apps</h4><ul><li><a href="/apps/meta-ads/">meta-ads</a></li><li><a href="/apps/borderland-map/">Borderland Map</a></li><li><a href="/apps/brand-lab/">Brand Lab</a></li><li><a href="/apps/copy-quick/">Copy Quick</a></li><li><a href="/apps/sketch-bench/">Sketch Bench</a></li></ul></div>
+      <div><h4>Collective</h4><ul><li><a href="/blog/">Blog</a></li><li><a href="/manifesto/">Manifesto</a></li><li><a href="/governance/">Governance</a></li><li><a href="/contribute/">Contribute</a></li><li><a href="/brand/">Brand</a></li><li><a href="https://discord.gg/aQc9RDKyxM">Discord</a></li></ul></div>
+    </div>
+    <div class="fine"><span>App Collective · appcollective.dev</span><span>Built in the open.</span></div>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

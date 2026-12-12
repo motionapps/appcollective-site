@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SnapBike: Bike Repair Estimates from a Photo and Voice Note</title>
+<meta name="description" content="Snap a photo of a bike, say what is wrong, and SnapBike turns it into a priced bike repair job list. An iOS app for workshops, going open source.">
+<link rel="canonical" href="https://appcollective.dev/apps/snapbike/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="App Collective">
+<meta property="og:title" content="SnapBike: Bike Repair Estimates from a Photo and Voice Note">
+<meta property="og:description" content="Snap a photo of a bike, say what is wrong, and SnapBike turns it into a priced bike repair job list. An iOS app for workshops, going open source.">
+<meta property="og:url" content="https://appcollective.dev/apps/snapbike/">
+<meta property="og:image" content="https://appcollective.dev/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#020806">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<script>(function(){var t;try{t=localStorage.getItem('ac-theme')}catch(e){}if(t!=='lumen'&&t!=='nomadra'&&t!=='blend'){t=matchMedia('(prefers-color-scheme: light)').matches?'nomadra':'lumen'}document.documentElement.setAttribute('data-theme',t);document.documentElement.className='js'})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500&family=Spline+Sans+Mono:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://appcollective.dev/#org","name":"App Collective","url":"https://appcollective.dev/","logo":"https://appcollective.dev/assets/favicon.svg","sameAs":["https://discord.gg/aQc9RDKyxM"]},{"@type":"SoftwareApplication","name":"SnapBike","description":"Snap a photo of a bike, say what is wrong, and SnapBike turns it into a priced bike repair job list. An iOS app for workshops, going open source.","url":"https://appcollective.dev/apps/snapbike/","operatingSystem":"iOS","applicationCategory":"BusinessApplication","author":{"@id":"https://appcollective.dev/#org"},"keywords":"React Native, Expo, OpenAI Whisper, Claude tool use, Supabase"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://appcollective.dev/"},{"@type":"ListItem","position":2,"name":"Apps","item":"https://appcollective.dev/apps/"},{"@type":"ListItem","position":3,"name":"SnapBike","item":"https://appcollective.dev/apps/snapbike/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does SnapBike estimate bike repair costs?","acceptedAnswer":{"@type":"Answer","text":"It combines a photo of the bike with your spoken description, then lists the repair jobs it finds and prices each one."}},{"@type":"Question","name":"Who is SnapBike for?","acceptedAnswer":{"@type":"Answer","text":"Bike workshops and mechanics who write repair quotes many times a day."}},{"@type":"Question","name":"Which AI does it use?","acceptedAnswer":{"@type":"Answer","text":"OpenAI Whisper for the voice note and Claude, with tool use, to build the priced job list."}},{"@type":"Question","name":"Is SnapBike open source?","acceptedAnswer":{"@type":"Answer","text":"It is being prepared for release in the open as part of App Collective."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas class="field" aria-hidden="true"></canvas><div class="field-fade" aria-hidden="true"></div>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/"><svg class="mark" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="5" cy="5" r="3.2" fill="currentColor" opacity="1"/><circle cx="14" cy="5" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="23" cy="5" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="5" cy="14" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="14" cy="14" r="3.2" fill="currentColor" opacity="1"/><circle cx="23" cy="14" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="5" cy="23" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="14" cy="23" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="23" cy="23" r="3.2" fill="currentColor" opacity="1"/></svg><span>App Collective</span></a>
+    <button class="menu-btn btn btn-ghost btn-sm" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <nav class="nav-links" id="nav-links" aria-label="Main">
+      <a href="/apps/" aria-current="page">Apps</a>
+      <a href="/blog/">Blog</a>
+      <a href="/manifesto/">Manifesto</a>
+      <a href="/governance/">Governance</a>
+      <a href="/contribute/">Contribute</a>
+      <a href="/brand/">Brand</a>
+    </nav>
+    <div class="nav-tools">
+      <div class="theme-switch" role="group" aria-label="Colour theme">
+        <button type="button" data-set-theme="lumen" aria-pressed="false">Dark</button><button type="button" data-set-theme="nomadra" aria-pressed="false">Light</button><button type="button" data-set-theme="blend" aria-pressed="false">Blend</button>
+      </div>
+      <a class="btn btn-primary btn-sm" href="https://discord.gg/aQc9RDKyxM">Join</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-hero">
+  <div class="wrap">
+    <nav aria-label="Breadcrumb"><ol class="crumbs" style="list-style:none;margin:0;padding:0;display:flex"><li><a href="/">Home</a></li><li><a href="/apps/">Apps</a></li><li aria-current="page">SnapBike</li></ol></nav>
+    <div class="app-hero" style="margin-top:var(--space-10)">
+      <div>
+        <span class="glyph glyph-lg"><svg class="icon" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="15.5" r="3.5"/><circle cx="18" cy="15.5" r="3.5"/><path d="M6 15.5 9.5 8h6l2.5 7.5M9.5 8 8.5 5.5H7M12 15.5l3.5-7.5"/></svg></span>
+        <h1>SnapBike: priced bike repair jobs from a photo and a voice note</h1>
+        <p class="lede">Take a photo, say what's wrong, get a priced job list. Built for the workshop counter.</p>
+        <div class="cta-row" style="margin-top:var(--space-8)">
+          <a class="btn btn-primary" href="https://discord.gg/aQc9RDKyxM">Follow the release <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-ghost" href="/contribute/">Help build it</a>
+        </div>
+      </div>
+      <div class="shell" data-reveal><div class="card">
+        <dl class="spec">
+          <div><dt>Stage</dt><dd><span class="stage build">Working build</span></dd></div>
+          <div><dt>Platforms</dt><dd>iOS</dd></div>
+          <div><dt>Built with</dt><dd>React Native, Expo, OpenAI Whisper, Claude tool use, Supabase</dd></div>
+          <div><dt>Source</dt><dd>Not public yet. Being prepared for release.</dd></div>
+          <div><dt>Licence</dt><dd>To be decided (MIT or AGPL-3.0)</dd></div>
+        </dl>
+      </div></div>
+    </div>
+  </div>
+</section>
+<section class="section" id="what">
+  <div class="wrap split">
+    <div class="head"><span class="label">What it does</span><h2>Photo and voice note of a bike, turned into a priced repair job list.</h2></div>
+    <div class="prose"><p>SnapBike turns a quick check-in into a bike repair estimate. Take a photo of the bike, describe the problem out loud, and the app builds a list of repair jobs with prices.</p><p>The voice note is transcribed with OpenAI Whisper, and Claude uses tool calls to turn what was said and seen into structured, priced jobs. Data is stored in Supabase.</p></div>
+  </div>
+</section>
+
+<section class="section" id="who">
+  <div class="wrap split">
+    <div class="head"><span class="label">Who it's for</span><h2>Made for people who need it, open for people who want to improve it.</h2></div>
+    <div class="prose"><p>Bike shops and mobile mechanics who want faster, more consistent repair quotes, and developers interested in a real-world example of speech, vision and tool use in one React Native app.</p></div>
+  </div>
+</section>
+<section class="section" id="stack">
+  <div class="wrap split">
+    <div class="head"><span class="label">How it's built</span><h2>The stack</h2><p>When the code is public, every part of this will be readable, forkable and open to pull requests.</p></div>
+    <ul class="list"><li><span class="n">01</span><div><b>React Native</b></div></li><li><span class="n">02</span><div><b>Expo</b></div></li><li><span class="n">03</span><div><b>OpenAI Whisper</b></div></li><li><span class="n">04</span><div><b>Claude tool use</b></div></li><li><span class="n">05</span><div><b>Supabase</b></div></li></ul>
+  </div>
+</section>
+
+<section class="section" id="guide">
+  <div class="wrap split">
+    <div class="head"><span class="label">From the blog</span><h2>Bike repair cost: what actually shapes the price</h2></div>
+    <div class="prose"><p>What decides bike repair cost: labour, parts, the type of bike and the shop's price list. How to read a quote, and how shops can price repairs faster.</p><p><a class="btn btn-ghost" href="/blog/bike-repair-cost/">Read the guide <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p></div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="wrap split">
+    <div class="head"><span class="label">FAQ</span><h2>About SnapBike</h2></div>
+    <div class="faq"><details><summary>How does SnapBike estimate bike repair costs?</summary><p>It combines a photo of the bike with your spoken description, then lists the repair jobs it finds and prices each one.</p></details><details><summary>Who is SnapBike for?</summary><p>Bike workshops and mechanics who write repair quotes many times a day.</p></details><details><summary>Which AI does it use?</summary><p>OpenAI Whisper for the voice note and Claude, with tool use, to build the priced job list.</p></details><details><summary>Is SnapBike open source?</summary><p>It is being prepared for release in the open as part of App Collective.</p></details></div>
+  </div>
+</section>
+<section class="section" id="more">
+  <div class="wrap">
+    <div class="head"><span class="label">More from the collective</span><h2>Other apps you might like</h2></div>
+    <div class="app-grid">
+      <a class="app-card" href="/apps/bokio-automation/" data-reveal style="--i:0" data-platforms="Node/CLI|Web">
+        <div class="shell"><div class="card">
+          <div class="app-top"><span class="glyph"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 11.5h6M9 15h3"/></svg></span><svg class="icon arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+          <h3>Bokio Automation</h3>
+          <p>Receipts arrive by email, Claude proposes the journal entry, you approve, and it is booked in Bokio.</p>
+          <span class="stage build">Working build</span>
+          <div class="tags"><span class="tag">Node/CLI</span><span class="tag">Web</span></div>
+        </div></div>
+      </a>
+      <a class="app-card" href="/apps/meta-ads/" data-reveal style="--i:1" data-platforms="Node/CLI|Web">
+        <div class="shell"><div class="card">
+          <div class="app-top"><span class="glyph"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-4M12 16V7M17 16v-7"/></svg></span><svg class="icon arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+          <h3>meta-ads</h3>
+          <p>Create, export and review Meta ads from code, with a local analytics dashboard.</p>
+          <span class="stage build">Working build</span>
+          <div class="tags"><span class="tag">Node/CLI</span><span class="tag">Web</span></div>
+        </div></div>
+      </a>
+      <a class="app-card" href="/apps/permanent-site-blocker/" data-reveal style="--i:2" data-platforms="Chrome extension">
+        <div class="shell"><div class="card">
+          <div class="app-top"><span class="glyph"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m6 18 12-12"/></svg></span><svg class="icon arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+          <h3>Permanent Site Blocker</h3>
+          <p>Chrome extension that permanently blocks sites and filters explicit image search results.</p>
+          <span class="stage build">Working build</span>
+          <div class="tags"><span class="tag">Chrome extension</span></div>
+        </div></div>
+      </a></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap band-cta" data-reveal>
+    <div class="shell"><div class="card">
+      <div><span class="label">Join</span><h2 style="margin-top:var(--space-4)">Help open up SnapBike.</h2><p>Join the Discord to follow the release, pick up a first issue, or tell us what the app should do next.</p></div>
+      <div class="cta-row"><a class="btn btn-primary" href="https://discord.gg/aQc9RDKyxM">Join the Discord <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-ghost" href="/contribute/">How to contribute</a></div>
+    </div></div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="/"><svg class="mark" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="5" cy="5" r="3.2" fill="currentColor" opacity="1"/><circle cx="14" cy="5" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="23" cy="5" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="5" cy="14" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="14" cy="14" r="3.2" fill="currentColor" opacity="1"/><circle cx="23" cy="14" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="5" cy="23" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="14" cy="23" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="23" cy="23" r="3.2" fill="currentColor" opacity="1"/></svg><span>App Collective</span></a>
+        <p class="muted" style="margin-top:var(--space-4);max-width:34ch">Real apps, opened up and run together. Open-source apps for iOS, Android, macOS, Chrome and the command line.</p>
+      </div>
+      <div><h4>Apps</h4><ul><li><a href="/apps/hita/">Hita</a></li><li><a href="/apps/speech-to-text/">SpeechToText</a></li><li><a href="/apps/permanent-site-blocker/">Permanent Site Blocker</a></li><li><a href="/apps/snapbike/">SnapBike</a></li><li><a href="/apps/bokio-automation/">Bokio Automation</a></li></ul></div>
+      <div><h4>More apps</h4><ul><li><a href="/apps/meta-ads/">meta-ads</a></li><li><a href="/apps/borderland-map/">Borderland Map</a></li><li><a href="/apps/brand-lab/">Brand Lab</a></li><li><a href="/apps/copy-quick/">Copy Quick</a></li><li><a href="/apps/sketch-bench/">Sketch Bench</a></li></ul></div>
+      <div><h4>Collective</h4><ul><li><a href="/blog/">Blog</a></li><li><a href="/manifesto/">Manifesto</a></li><li><a href="/governance/">Governance</a></li><li><a href="/contribute/">Contribute</a></li><li><a href="/brand/">Brand</a></li><li><a href="https://discord.gg/aQc9RDKyxM">Discord</a></li></ul></div>
+    </div>
+    <div class="fine"><span>App Collective · appcollective.dev</span><span>Built in the open.</span></div>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
