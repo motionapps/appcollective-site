@@ -16,7 +16,7 @@ const ROSTER = [
   "borderland-map", "brand-lab", "climbing-grades", "collage-collection", "color-rise", "copy-quick", "my-private-diary",
   "permanent-site-blocker", "pexture", "photos-in-maps", "quick-reminder", "sketch-bench", "slog",
 ];
-const ON_SITE = ["borderland-map", "brand-lab", "copy-quick", "permanent-site-blocker", "sketch-bench"];
+const ON_SITE = ["borderland-map", "brand-lab", "climbing-grades", "collage-collection", "color-rise", "copy-quick", "my-private-diary", "permanent-site-blocker", "pexture", "photos-in-maps", "quick-reminder", "sketch-bench", "slog"];
 const PAGES = ["schema", "vision", "governance", "playbook", "marketing", "roadmap", "decision-log", "log", "sources", "light-paper", "hermodex"];
 
 describe("wiki: apps", () => {

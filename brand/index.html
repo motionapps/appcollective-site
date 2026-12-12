@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="blend">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Brand Guidelines and Design System | App Collective</title>
 <meta name="description" content="App Collective brand guidelines: three themes, colour tokens, typography, a 4px spacing grid, radii, glass elevation, components, motion and voice.">
-<link rel="canonical" href="https://appcollective.dev/brand/">
+<meta name="robots" content="noindex">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="App Collective">
 <meta property="og:title" content="Brand Guidelines and Design System | App Collective">
@@ -15,9 +15,9 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#020806">
+<meta name="theme-color" content="#0a0e22">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<script>(function(){var t;try{t=localStorage.getItem('ac-theme')}catch(e){}if(t!=='lumen'&&t!=='nomadra'&&t!=='blend'){t=matchMedia('(prefers-color-scheme: light)').matches?'nomadra':'lumen'}document.documentElement.setAttribute('data-theme',t);document.documentElement.className='js'})()</script>
+<script>document.documentElement.className='js'</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500&family=Spline+Sans+Mono:wght@300;400;500&display=swap">
@@ -37,12 +37,9 @@
       <a href="/manifesto/">Manifesto</a>
       <a href="/governance/">Governance</a>
       <a href="/contribute/">Contribute</a>
-      <a href="/brand/" aria-current="page">Brand</a>
     </nav>
     <div class="nav-tools">
-      <div class="theme-switch" role="group" aria-label="Colour theme">
-        <button type="button" data-set-theme="lumen" aria-pressed="false">Dark</button><button type="button" data-set-theme="nomadra" aria-pressed="false">Light</button><button type="button" data-set-theme="blend" aria-pressed="false">Blend</button>
-      </div>
+      
       <a class="btn btn-primary btn-sm" href="https://discord.gg/aQc9RDKyxM">Join</a>
     </div>
   </div>
@@ -63,19 +60,19 @@
     <div class="theme-trio">
       <div class="preview" data-theme="lumen">
         <span class="label">LUMEN · Dark</span>
-        <h3>Five real apps.</h3>
+        <h3>Thirteen real apps.</h3>
         <p style="color:var(--ink-soft)">Technical and calm. Near-black field, signal-green accent, Space Grotesk display over Spline Sans Mono. Sharp 2px corners.</p>
         <div class="cta-row"><span class="btn btn-primary btn-sm">Primary</span><span class="btn btn-ghost btn-sm">Ghost</span></div>
       </div>
       <div class="preview" data-theme="nomadra">
         <span class="label">Nomadra · Light</span>
-        <h3>Five real apps.</h3>
+        <h3>Thirteen real apps.</h3>
         <p style="color:var(--ink-soft)">Warm and friendly. White canvas, coral accent, navy ink, Poppins throughout. Soft 16px glass cards and deep, coloured shadows.</p>
         <div class="cta-row"><span class="btn btn-primary btn-sm">Primary</span><span class="btn btn-ghost btn-sm">Ghost</span></div>
       </div>
       <div class="preview" data-theme="blend">
         <span class="label">Blend</span>
-        <h3>Five real apps.</h3>
+        <h3>Thirteen real apps.</h3>
         <p style="color:var(--ink-soft)">LUMEN's dark structure and dot field with Nomadra's coral warmth. Space Grotesk display, Poppins body, mono labels, rounded cards and pill controls.</p>
         <div class="cta-row"><span class="btn btn-primary btn-sm">Primary</span><span class="btn btn-ghost btn-sm">Ghost</span></div>
       </div>
@@ -130,7 +127,7 @@
       <div style="display:grid;gap:var(--space-8)">
         <div><h3 style="margin-bottom:var(--space-4)">Buttons</h3><div class="cta-row"><a class="btn btn-primary" href="#components">Primary <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-ghost" href="#components">Ghost</a><a class="btn btn-ghost btn-sm" href="#components">Small</a></div><p class="muted" style="margin-top:var(--space-3)">One primary button per view. Min height 48px (36px small). Label font, tracked.</p></div>
         <div><h3 style="margin-bottom:var(--space-4)">Labels, tags, stage</h3><div class="cta-row" style="align-items:center"><span class="label">Section label</span><div class="tags"><span class="tag">iOS</span><span class="tag">macOS</span></div><span class="stage live">Live in store</span><span class="stage build">Working build</span></div></div>
-        <div><h3 style="margin-bottom:var(--space-4)">Theme switch</h3><div class="theme-switch" role="group" aria-label="Colour theme (example)"><button type="button" data-set-theme="lumen" aria-pressed="false">Dark</button><button type="button" data-set-theme="nomadra" aria-pressed="false">Light</button><button type="button" data-set-theme="blend" aria-pressed="false">Blend</button></div><p class="muted" style="margin-top:var(--space-3)">Remembers the choice in localStorage. With no choice, follows the system: light → Nomadra, dark → LUMEN.</p></div>
+        <div><h3 style="margin-bottom:var(--space-4)">Theme switch</h3><div class="theme-switch" role="group" aria-label="Colour theme (example)"><button type="button" aria-pressed="false">Dark</button><button type="button" aria-pressed="false">Light</button><button type="button" aria-pressed="true">Blend</button></div><p class="muted" style="margin-top:var(--space-3)">Remembers the choice in localStorage. With no choice, follows the system: light → Nomadra, dark → LUMEN.</p></div>
       </div>
       <div class="app-grid" style="grid-template-columns:1fr">
       <a class="app-card" href="/apps/borderland-map/" data-reveal style="--i:0" data-platforms="iOS|Android|Web">
@@ -204,9 +201,9 @@
         <a class="brand" href="/"><svg class="mark" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="5" cy="5" r="3.2" fill="currentColor" opacity="1"/><circle cx="14" cy="5" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="23" cy="5" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="5" cy="14" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="14" cy="14" r="3.2" fill="currentColor" opacity="1"/><circle cx="23" cy="14" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="5" cy="23" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="14" cy="23" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="23" cy="23" r="3.2" fill="currentColor" opacity="1"/></svg><span>App Collective</span></a>
         <p class="muted" style="margin-top:var(--space-4);max-width:34ch">Real apps, opened up and run together. Open-source apps for iOS, Android, macOS, the web and Chrome.</p>
       </div>
-      <div><h4>Apps</h4><ul><li><a href="/apps/borderland-map/">Borderland Map</a></li><li><a href="/apps/brand-lab/">Brand Lab</a></li><li><a href="/apps/copy-quick/">Copy Quick</a></li><li><a href="/apps/permanent-site-blocker/">Permanent Site Blocker</a></li><li><a href="/apps/sketch-bench/">Sketch Bench</a></li></ul></div>
-      <div><h4>More apps</h4><ul></ul></div>
-      <div><h4>Collective</h4><ul><li><a href="/blog/">Blog</a></li><li><a href="/manifesto/">Manifesto</a></li><li><a href="/governance/">Governance</a></li><li><a href="/contribute/">Contribute</a></li><li><a href="/brand/">Brand</a></li><li><a href="https://discord.gg/aQc9RDKyxM">Discord</a></li></ul></div>
+      <div><h4>Apps</h4><ul><li><a href="/apps/borderland-map/">Borderland Map</a></li><li><a href="/apps/brand-lab/">Brand Lab</a></li><li><a href="/apps/climbing-grades/">Climbing Grades</a></li><li><a href="/apps/collage-collection/">Collage Collection</a></li><li><a href="/apps/color-rise/">Color Rise</a></li></ul></div>
+      <div><h4>More apps</h4><ul><li><a href="/apps/copy-quick/">Copy Quick</a></li><li><a href="/apps/my-private-diary/">My Private Diary</a></li><li><a href="/apps/permanent-site-blocker/">Permanent Site Blocker</a></li><li><a href="/apps/pexture/">Pexture</a></li><li><a href="/apps/photos-in-maps/">Photos in Maps</a></li><li><a href="/apps/quick-reminder/">Quick Reminder</a></li><li><a href="/apps/sketch-bench/">Sketch Bench</a></li><li><a href="/apps/slog/">SLog</a></li></ul></div>
+      <div><h4>Collective</h4><ul><li><a href="/blog/">Blog</a></li><li><a href="/manifesto/">Manifesto</a></li><li><a href="/governance/">Governance</a></li><li><a href="/contribute/">Contribute</a></li><li><a href="https://discord.gg/aQc9RDKyxM">Discord</a></li></ul></div>
     </div>
     <div class="fine"><span>App Collective · appcollective.dev</span><span>Built in the open.</span></div>
   </div>

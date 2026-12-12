@@ -58,3 +58,4 @@ Version 1.2.1, Manifest V3. No README and no git remote found.
 ## Open questions
 
 - Is it on the Chrome Web Store?
+- No screenshots: it is not on the Chrome Web Store (checked 2026-12-12) and its local folder has no images. Its site page has none for now.

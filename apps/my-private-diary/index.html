@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="blend">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Private Diary: A Private Diary App for iPhone</title>
+<meta name="description" content="My Private Diary is a private diary app for iPhone: arrange photos, text, voice memos and maps on a table, chapter by chapter. Going open source.">
+<link rel="canonical" href="https://appcollective.dev/apps/my-private-diary/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="App Collective">
+<meta property="og:title" content="My Private Diary: A Private Diary App for iPhone">
+<meta property="og:description" content="My Private Diary is a private diary app for iPhone: arrange photos, text, voice memos and maps on a table, chapter by chapter. Going open source.">
+<meta property="og:url" content="https://appcollective.dev/apps/my-private-diary/">
+<meta property="og:image" content="https://appcollective.dev/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0e22">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.className='js'</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500&family=Spline+Sans+Mono:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://appcollective.dev/#org","name":"App Collective","url":"https://appcollective.dev/","logo":"https://appcollective.dev/assets/favicon.svg","sameAs":["https://discord.gg/aQc9RDKyxM"]},{"@type":"SoftwareApplication","name":"My Private Diary","description":"My Private Diary is a private diary app for iPhone: arrange photos, text, voice memos and maps on a table, chapter by chapter. Going open source.","url":"https://appcollective.dev/apps/my-private-diary/","operatingSystem":"iOS","applicationCategory":"LifestyleApplication","author":{"@id":"https://appcollective.dev/#org"},"keywords":"Native iOS","screenshot":["https://appcollective.dev/assets/apps/my-private-diary/1.webp","https://appcollective.dev/assets/apps/my-private-diary/2.webp","https://appcollective.dev/assets/apps/my-private-diary/3.webp","https://appcollective.dev/assets/apps/my-private-diary/4.webp"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://appcollective.dev/"},{"@type":"ListItem","position":2,"name":"Apps","item":"https://appcollective.dev/apps/"},{"@type":"ListItem","position":3,"name":"My Private Diary","item":"https://appcollective.dev/apps/my-private-diary/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is My Private Diary?","acceptedAnswer":{"@type":"Answer","text":"An iPhone diary app where each entry is a table of photos, text, voice memos and maps that you arrange with gestures."}},{"@type":"Question","name":"Can I share my diary?","acceptedAnswer":{"@type":"Answer","text":"You choose what to share: export a chapter as an image, or share it with up to six family members."}},{"@type":"Question","name":"Can I add voice memos and maps?","acceptedAnswer":{"@type":"Answer","text":"Yes. An entry can hold photos, videos, text, voice memos and a map of where you were."}},{"@type":"Question","name":"Is My Private Diary available now?","acceptedAnswer":{"@type":"Answer","text":"Yes, it is live in the App Store. The source code is being prepared for release in the open."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas class="field" aria-hidden="true"></canvas><div class="field-fade" aria-hidden="true"></div>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/"><svg class="mark" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="5" cy="5" r="3.2" fill="currentColor" opacity="1"/><circle cx="14" cy="5" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="23" cy="5" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="5" cy="14" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="14" cy="14" r="3.2" fill="currentColor" opacity="1"/><circle cx="23" cy="14" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="5" cy="23" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="14" cy="23" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="23" cy="23" r="3.2" fill="currentColor" opacity="1"/></svg><span>App Collective</span></a>
+    <button class="menu-btn btn btn-ghost btn-sm" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <nav class="nav-links" id="nav-links" aria-label="Main">
+      <a href="/apps/" aria-current="page">Apps</a>
+      <a href="/blog/">Blog</a>
+      <a href="/manifesto/">Manifesto</a>
+      <a href="/governance/">Governance</a>
+      <a href="/contribute/">Contribute</a>
+    </nav>
+    <div class="nav-tools">
+      
+      <a class="btn btn-primary btn-sm" href="https://discord.gg/aQc9RDKyxM">Join</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-hero">
+  <div class="wrap">
+    <nav aria-label="Breadcrumb"><ol class="crumbs" style="list-style:none;margin:0;padding:0;display:flex"><li><a href="/">Home</a></li><li><a href="/apps/">Apps</a></li><li aria-current="page">My Private Diary</li></ol></nav>
+    <div class="app-hero" style="margin-top:var(--space-10)">
+      <div>
+        <span class="glyph glyph-lg"><svg class="icon" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19M9 7.5h6"/></svg></span>
+        <h1>My Private Diary: a private diary app you arrange like a scrapbook</h1>
+        <p class="lede">Photos, notes, voice memos and maps, laid out on a table with your fingers.</p>
+        <div class="cta-row" style="margin-top:var(--space-8)">
+          <a class="btn btn-primary" href="https://discord.gg/aQc9RDKyxM">Follow the release <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-ghost" href="/contribute/">Help build it</a>
+        </div>
+      </div>
+      <div class="shell" data-reveal><div class="card">
+        <dl class="spec">
+          <div><dt>Stage</dt><dd><span class="stage live">Live in store</span></dd></div>
+          <div><dt>Platforms</dt><dd>iOS</dd></div>
+          <div><dt>Built with</dt><dd>Native iOS</dd></div>
+          <div><dt>Source</dt><dd>Not public yet. Being prepared for release.</dd></div>
+          <div><dt>Licence</dt><dd>To be decided (MIT or AGPL-3.0)</dd></div>
+        </dl>
+      </div></div>
+    </div>
+  </div>
+</section>
+<section class="section" id="what">
+  <div class="wrap split">
+    <div class="head"><span class="label">What it does</span><h2>An interactive diary: photos, text, voice memos and maps arranged on a table with simple gestures.</h2></div>
+    <div class="prose"><p>My Private Diary is a private diary app for iPhone that works like a scrapbook. Each entry is a table: add photos, text, a voice memo, a video or a map of where you were, then move and pin them with simple gestures and change the fonts.</p><p>Entries are grouped into chapters, such as a trip or a year. Export a chapter as an image, or share it with up to six family members. The app has been live in the App Store since 2015 and is one of the apps App Collective is preparing to release as open source.</p></div>
+  </div>
+</section>
+
+<section class="section" id="screenshots">
+  <div class="wrap">
+    <div class="head"><span class="label">Screenshots</span><h2>My Private Diary, as shown in the App Store</h2></div>
+    <div class="shots">
+      <figure class="shot" data-reveal style="--i:0"><img src="/assets/apps/my-private-diary/1.webp" width="480" height="853" loading="lazy" decoding="async" alt="My Private Diary on iPhone: a Climbing entry with a photo, a voice memo note and a video on a wooden table"><figcaption>Voice memos and videos sit next to your photos.</figcaption></figure>
+      <figure class="shot" data-reveal style="--i:1"><img src="/assets/apps/my-private-diary/2.webp" width="480" height="853" loading="lazy" decoding="async" alt="My Private Diary on iPhone: travel photos with short captions pinned to a wooden table"><figcaption>Write a caption next to every photo.</figcaption></figure>
+      <figure class="shot" data-reveal style="--i:2"><img src="/assets/apps/my-private-diary/3.webp" width="480" height="853" loading="lazy" decoding="async" alt="My Private Diary on iPhone: a New Zealand chapter with a dozen landscape photos scattered on the table"><figcaption>One chapter per trip, as full as you like.</figcaption></figure>
+      <figure class="shot" data-reveal style="--i:3"><img src="/assets/apps/my-private-diary/4.webp" width="480" height="853" loading="lazy" decoding="async" alt="My Private Diary on iPhone: a New Zealand entry with photos and a map pin at Milford Sound"><figcaption>Add a map of where you were.</figcaption></figure>
+    </div>
+  </div>
+</section>
+<section class="section" id="who">
+  <div class="wrap split">
+    <div class="head"><span class="label">Who it's for</span><h2>Made for people who need it, open for people who want to improve it.</h2></div>
+    <div class="prose"><p>People who want a travel journal or a family diary that feels made by hand, not typed into a form. Also iOS developers curious about a gesture-driven layout app that has shipped since 2015.</p></div>
+  </div>
+</section>
+<section class="section" id="stack">
+  <div class="wrap split">
+    <div class="head"><span class="label">How it's built</span><h2>The stack</h2><p>When the code is public, every part of this will be readable, forkable and open to pull requests.</p></div>
+    <ul class="list"><li><span class="n">01</span><div><b>Native iOS</b></div></li></ul>
+  </div>
+</section>
+
+<section class="section" id="guide">
+  <div class="wrap split">
+    <div class="head"><span class="label">From the blog</span><h2>How to start a journal and keep writing past week two</h2></div>
+    <div class="prose"><p>How to start a journal that lasts: pick a format, a time and a prompt, keep entries short, and use photos, voice memos and maps when words run out.</p><p><a class="btn btn-ghost" href="/blog/how-to-start-a-journal/">Read the guide <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p></div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="wrap split">
+    <div class="head"><span class="label">FAQ</span><h2>About My Private Diary</h2></div>
+    <div class="faq"><details><summary>What is My Private Diary?</summary><p>An iPhone diary app where each entry is a table of photos, text, voice memos and maps that you arrange with gestures.</p></details><details><summary>Can I share my diary?</summary><p>You choose what to share: export a chapter as an image, or share it with up to six family members.</p></details><details><summary>Can I add voice memos and maps?</summary><p>Yes. An entry can hold photos, videos, text, voice memos and a map of where you were.</p></details><details><summary>Is My Private Diary available now?</summary><p>Yes, it is live in the App Store. The source code is being prepared for release in the open.</p></details></div>
+  </div>
+</section>
+<section class="section" id="more">
+  <div class="wrap">
+    <div class="head"><span class="label">More from the collective</span><h2>Other apps you might like</h2></div>
+    <div class="app-grid">
+      <a class="app-card" href="/apps/permanent-site-blocker/" data-reveal style="--i:0" data-platforms="Chrome extension">
+        <div class="shell"><div class="card">
+          <div class="app-top"><span class="glyph"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m6 18 12-12"/></svg></span><svg class="icon arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+          <h3>Permanent Site Blocker</h3>
+          <p>Chrome extension that permanently blocks sites and filters explicit image search results.</p>
+          <span class="stage build">Working build</span>
+          <div class="tags"><span class="tag">Chrome extension</span></div>
+        </div></div>
+      </a>
+      <a class="app-card" href="/apps/pexture/" data-reveal style="--i:1" data-platforms="iOS">
+        <div class="shell"><div class="card">
+          <div class="app-top"><span class="glyph"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6V4.5h14V6M12 4.5v15M9 19.5h6"/></svg></span><svg class="icon arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+          <h3>Pexture</h3>
+          <p>Write your own text on a photo, with a wide choice of colours and fonts.</p>
+          <span class="stage live">Live in store</span>
+          <div class="tags"><span class="tag">iOS</span></div>
+        </div></div>
+      </a>
+      <a class="app-card" href="/apps/copy-quick/" data-reveal style="--i:2" data-platforms="iOS|Android|macOS">
+        <div class="shell"><div class="card">
+          <div class="app-top"><span class="glyph"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg></span><svg class="icon arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+          <h3>Copy Quick</h3>
+          <p>Store short text snippets in named pages and copy any of them with one tap.</p>
+          <span class="stage live">Live in store</span>
+          <div class="tags"><span class="tag">iOS</span><span class="tag">Android</span><span class="tag">macOS</span></div>
+        </div></div>
+      </a></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap band-cta" data-reveal>
+    <div class="shell"><div class="card">
+      <div><span class="label">Join</span><h2 style="margin-top:var(--space-4)">Help open up My Private Diary.</h2><p>Join the Discord to follow the release, pick up a first issue, or tell us what the app should do next.</p></div>
+      <div class="cta-row"><a class="btn btn-primary" href="https://discord.gg/aQc9RDKyxM">Join the Discord <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-ghost" href="/contribute/">How to contribute</a></div>
+    </div></div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="/"><svg class="mark" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="5" cy="5" r="3.2" fill="currentColor" opacity="1"/><circle cx="14" cy="5" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="23" cy="5" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="5" cy="14" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="14" cy="14" r="3.2" fill="currentColor" opacity="1"/><circle cx="23" cy="14" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="5" cy="23" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="14" cy="23" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="23" cy="23" r="3.2" fill="currentColor" opacity="1"/></svg><span>App Collective</span></a>
+        <p class="muted" style="margin-top:var(--space-4);max-width:34ch">Real apps, opened up and run together. Open-source apps for iOS, Android, macOS, the web and Chrome.</p>
+      </div>
+      <div><h4>Apps</h4><ul><li><a href="/apps/borderland-map/">Borderland Map</a></li><li><a href="/apps/brand-lab/">Brand Lab</a></li><li><a href="/apps/climbing-grades/">Climbing Grades</a></li><li><a href="/apps/collage-collection/">Collage Collection</a></li><li><a href="/apps/color-rise/">Color Rise</a></li></ul></div>
+      <div><h4>More apps</h4><ul><li><a href="/apps/copy-quick/">Copy Quick</a></li><li><a href="/apps/my-private-diary/">My Private Diary</a></li><li><a href="/apps/permanent-site-blocker/">Permanent Site Blocker</a></li><li><a href="/apps/pexture/">Pexture</a></li><li><a href="/apps/photos-in-maps/">Photos in Maps</a></li><li><a href="/apps/quick-reminder/">Quick Reminder</a></li><li><a href="/apps/sketch-bench/">Sketch Bench</a></li><li><a href="/apps/slog/">SLog</a></li></ul></div>
+      <div><h4>Collective</h4><ul><li><a href="/blog/">Blog</a></li><li><a href="/manifesto/">Manifesto</a></li><li><a href="/governance/">Governance</a></li><li><a href="/contribute/">Contribute</a></li><li><a href="https://discord.gg/aQc9RDKyxM">Discord</a></li></ul></div>
+    </div>
+    <div class="fine"><span>App Collective · appcollective.dev</span><span>Built in the open.</span></div>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

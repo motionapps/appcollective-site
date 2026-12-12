@@ -5,6 +5,7 @@
 // Keep facts honest to the app repos and the wiki: no store links, no "open source today" claims.
 
 const DATE = "2026-12-11";
+const DATE2 = "2026-12-12";
 
 export const POSTS = [
   // ------------------------------------------------------------------ Permanent Site Blocker
@@ -442,6 +443,788 @@ export const POSTS = [
       ["Which photos make the best sketches?", "Photos with one clear subject, directional light, a simple background and sharp focus."],
       ["Can I turn a photo into a painting too?", "Yes. Sketch Bench has painting styles as well as pencil sketch styles."],
       ["What is the bench in Sketch Bench?", "A table background where your sketch lies with props and text, so it looks like a real drawing on a desk."],
+    ],
+  },
+
+  // ================================================================== added 2026-12-12
+  // Keywords from OpenSEO research (US / English, 2026-12-12).
+
+  // ------------------------------------------------------------------ My Private Diary
+  {
+    app: "my-private-diary",
+    slug: "how-to-start-a-journal",
+    keyword: "how to start a journal",
+    keywords: ["how to start a journal", "how to keep a diary", "digital journal", "private diary app", "journal prompts"],
+    date: DATE2,
+    title: "How to Start a Journal (and Actually Keep It Going)",
+    description: "How to start a journal that lasts: pick a format, a time and a prompt, keep entries short, and use photos, voice memos and maps when words run out.",
+    h1: "How to start a journal and keep writing past week two",
+    lede: "Most journals stop in the second week. Knowing how to start a journal is less about finding the perfect notebook and more about making each entry so small that you never skip it. Here is a setup that lasts.",
+    sections: [
+      {
+        h2: "Why start a journal at all",
+        body: [
+          "A journal is a place to think on paper. Writing a few lines a day helps you notice patterns: what drains you, what you look forward to, what you keep postponing. Studies of expressive writing, starting with James Pennebaker’s work in the 1980s, found small but real benefits for mood and stress when people wrote about what was on their mind.",
+          "There is a simpler reason too. In ten years you will want to know what an ordinary Tuesday felt like, and you will not remember. A journal keeps those days.",
+        ],
+      },
+      {
+        h2: "Paper, a notes app or a diary app?",
+        body: [
+          "Pick the format you will actually have with you. Each has a trade-off:",
+          {
+            ul: [
+              "<strong>A paper notebook</strong> is calm and offline, and writing by hand slows you down in a good way. It is also easy to forget at home, and you cannot search it.",
+              "<strong>A notes app</strong> is always on your phone and searchable, but it mixes your journal with shopping lists and work.",
+              "<strong>A diary app</strong> keeps the journal in its own place, adds dates for you, and can hold photos, voice memos and places as well as text.",
+            ],
+          },
+          "There is no wrong answer. The best journal is the one that is within reach at the moment you think of writing.",
+        ],
+      },
+      {
+        h2: "Step 1: Decide what the journal is for",
+        body: [
+          "“Write about my life” is too big to start. Choose one purpose for the first month: a gratitude log, a travel journal, a record of your child’s first year, a training diary, or just three lines about the day. You can widen it later. A clear purpose tells you what to write on days when nothing seems to happen.",
+        ],
+      },
+      {
+        h2: "Step 2: Pick a time and a trigger",
+        body: [
+          "Habits stick when they hang on something you already do. Write after your morning coffee, on the bus home, or in bed before you put the phone away. Put the journal where that moment happens. A reminder at the same time every day helps for the first few weeks, until the trigger does the work.",
+        ],
+      },
+      {
+        h2: "Step 3: Make entries tiny",
+        body: [
+          "Set the bar at one sentence. On good days you will write a page; on bad days the one sentence keeps the chain going. Missing one day is fine. Missing two in a row is how journals die, so the only rule is: never skip twice.",
+          "Do not reread and judge early entries. Nobody else is reading, and spelling does not matter.",
+        ],
+      },
+      {
+        h2: "Journal prompts for when you are stuck",
+        body: [
+          {
+            ul: [
+              "What took more energy today than it should have?",
+              "What is one thing I want to remember about today?",
+              "Who did I talk to, and what did they say that stuck?",
+              "What am I avoiding, and what is the smallest next step?",
+              "Where was I, and what did it look and sound like?",
+            ],
+          },
+        ],
+      },
+      {
+        h2: "When words run out: photos, voice memos and maps",
+        body: [
+          "A journal does not have to be only words. A photo with a one-line caption is a complete entry. So is a thirty-second voice memo recorded on a walk, or a pin on a map of where you spent the afternoon. Mixing media keeps the journal going on days when you have no wish to write, and those entries are often the ones you enjoy most later.",
+        ],
+      },
+      {
+        h2: "A scrapbook-style digital journal: My Private Diary",
+        body: [
+          "<a href=\"/apps/my-private-diary/\">My Private Diary</a> is an iPhone app built around that idea. Each entry is a table: you lay out photos, text, voice memos, videos and a map of where you were, and move and pin them with simple gestures, like a scrapbook. Entries are grouped into chapters, such as a trip or a year.",
+          "You decide what leaves the diary: export a chapter as an image, or share it with up to six family members. My Private Diary is live in the App Store and is one of the apps App Collective is preparing to release as open source.",
+        ],
+      },
+      {
+        h2: "How to keep a journal private",
+        body: [
+          "If the journal is honest, keep it private. Lock your phone with a passcode, check which apps back up to which cloud, and be careful with shared tablets and family photo streams. For paper, a plain notebook draws less attention than one labelled “diary”. Privacy is what lets you write the things that matter.",
+        ],
+      },
+      {
+        h2: "How to restart after a break",
+        body: [
+          "Everyone stops. When you come back, do not try to fill in the gap. Write one line about today, maybe one line about why you stopped, and carry on. A journal with holes in it is still a journal.",
+        ],
+      },
+    ],
+    faq: [
+      ["How do I start a journal if I don't know what to write?", "Start with one sentence a day and a single prompt, such as “What do I want to remember about today?”."],
+      ["Is it better to journal on paper or on a phone?", "Use whichever is within reach when you think of writing. A phone app can also hold photos, voice memos and maps."],
+      ["How long should a journal entry be?", "As short as you like. One sentence counts. The habit matters more than the length."],
+      ["What is a good app for a photo journal?", "My Private Diary lets you arrange photos, text, voice memos and maps on a table, grouped in chapters."],
+    ],
+  },
+
+  // ------------------------------------------------------------------ Quick Reminder
+  {
+    app: "quick-reminder",
+    slug: "how-to-set-a-reminder-on-iphone",
+    keyword: "how to set a reminder on iphone",
+    keywords: ["how to set a reminder on iphone", "how to set reminders on iphone", "reminder app", "best reminder app for iphone", "iphone alarm on silent"],
+    date: DATE2,
+    title: "How to Set a Reminder on iPhone: 5 Quick Ways",
+    description: "How to set a reminder on iPhone with the Reminders app, Siri, the Clock and location triggers, plus why a reminder can stay silent and how to fix it.",
+    h1: "How to set a reminder on iPhone, the fast way and the reliable way",
+    lede: "If you are wondering how to set a reminder on iPhone, the answer depends on what you need: a gentle nudge, a time, a place, or an alarm that rings no matter what. Here are five ways, from fastest to most reliable.",
+    sections: [
+      {
+        h2: "Method 1: Ask Siri to set a reminder on iPhone",
+        body: [
+          "The fastest way needs no tapping. Hold the side button or say “Siri”, then speak the whole thing at once: “Remind me to call the dentist at 4 pm” or “Remind me to buy milk tomorrow morning.” Siri creates the reminder in the Reminders app with the time already set.",
+          "Siri also understands places and repeats: “Remind me to water the plants every Sunday” or “Remind me to take the bins out when I get home.” Check the result once, as Siri occasionally mishears names and times.",
+        ],
+      },
+      {
+        h2: "Method 2: The Reminders app",
+        body: [
+          {
+            ol: [
+              "Open <strong>Reminders</strong> and pick a list.",
+              "Tap <strong>New Reminder</strong> and type what you need to remember.",
+              "Tap the <strong>info</strong> button and turn on <strong>Date</strong> and <strong>Time</strong>.",
+              "Optionally set <strong>Repeat</strong>, for example every weekday, and an early reminder.",
+              "Tap <strong>Done</strong>.",
+            ],
+          },
+          "Reminders arrive as notifications at the time you set, and stay in the list until you tick them off. That makes the app good for tasks, less good for things that must happen at an exact minute.",
+        ],
+      },
+      {
+        h2: "Method 3: Location reminders",
+        body: [
+          "Some things belong to a place, not a time. In a reminder’s details, turn on <strong>Location</strong> and choose “Arriving” or “Leaving” for an address such as home, work or a shop. The reminder appears when you get there. Location reminders need Location Services turned on for Reminders.",
+        ],
+      },
+      {
+        h2: "Method 4: A Clock alarm for things you cannot miss",
+        body: [
+          "For medication, an early train or picking up a child, use an alarm. Open <strong>Clock</strong>, tap <strong>Alarms</strong>, then <strong>+</strong>. Set the time, give it a label such as “Leave for the station”, and choose a sound. Clock alarms ring even when the ring switch is on silent, which reminders do not.",
+        ],
+      },
+      {
+        h2: "Reminder or alarm: which one rings on silent?",
+        body: [
+          "This is the most common surprise. A reminder is a notification: it follows your ring/silent switch and your Focus settings, so with the phone on silent it may only buzz or light up the screen. An alarm from the Clock app plays its sound regardless of the silent switch. Rule of thumb: if missing it would be a real problem, use an alarm.",
+        ],
+      },
+      {
+        h2: "Method 5: A dedicated reminder app",
+        body: [
+          "The built-in apps are powerful, but a quick “remind me at 14:30” still takes several taps. A dedicated reminder app can cut that down. <a href=\"/apps/quick-reminder/\">Quick Reminder</a> keeps all your alarms and reminders on a single screen under a large clock:",
+          {
+            ul: [
+              "<strong>Swipe down</strong> to add one and type the time on a big number pad.",
+              "<strong>Add a note</strong>, such as “Meet with Anna”, and switch it on or off with a tap.",
+              "<strong>Double tap</strong> to edit, <strong>swipe left</strong> to remove.",
+            ],
+          },
+          "Its sound does not play in silent mode, so pair it with a Clock alarm for anything critical. Quick Reminder is a small native iOS app, live in the App Store, and one of the apps App Collective is preparing to release as open source.",
+        ],
+      },
+      {
+        h2: "Tips for reminders that actually work",
+        body: [
+          {
+            ul: [
+              "<strong>Write the action, not the topic.</strong> “Email Sara the invoice” beats “Invoice”.",
+              "<strong>Set the reminder for when you can act.</strong> A reminder to buy batteries at 11 pm in bed is wasted.",
+              "<strong>Use repeat</strong> for anything weekly or monthly, so you set it once.",
+              "<strong>Clear the list</strong> once a week. A list of 80 overdue reminders gets ignored.",
+            ],
+          },
+        ],
+      },
+      {
+        h2: "Troubleshooting: reminders not showing up",
+        body: [
+          "If reminders arrive late or not at all, check <strong>Settings › Notifications › Reminders</strong> and make sure notifications are allowed. Then check whether a Focus mode is silencing them, and that the reminder actually has a time set: one without a date never notifies. For location reminders, Location Services must be on.",
+        ],
+      },
+    ],
+    faq: [
+      ["How do I set a reminder on iPhone quickly?", "Ask Siri, for example “Remind me to call Mum at 6 pm”, or use a one-screen app such as Quick Reminder."],
+      ["Do iPhone reminders make a sound on silent?", "Not necessarily. Reminders are notifications and follow the silent switch and Focus. Clock alarms ring even on silent."],
+      ["Can I set a reminder for a place?", "Yes. In the Reminders app, turn on Location and choose arriving at or leaving an address."],
+      ["How do I make a reminder repeat?", "In the reminder's details, set Repeat to daily, weekly, monthly or a custom schedule."],
+    ],
+  },
+
+  // ------------------------------------------------------------------ Photos in Maps
+  {
+    app: "photos-in-maps",
+    slug: "country-outline-photo",
+    keyword: "country outline",
+    keywords: ["country outline", "photo map", "photos on map", "flag photo", "photo inside map"],
+    date: DATE2,
+    title: "Country Outline Photos: Put a Picture Inside a Map",
+    description: "How to put a photo inside a country outline: where to find a clean outline, how to mask a picture into it, adding the flag, and ideas for travel art.",
+    h1: "Country outline photos: how to put a picture inside a map",
+    lede: "A country outline filled with one of your photos is one of the simplest ways to turn a trip, a home country or a team into a single picture. Here is how to make one, on a computer or in a couple of taps on iPhone.",
+    sections: [
+      {
+        h2: "What a country outline photo is",
+        body: [
+          "The idea is simple: take the shape of a country and use it as a window. Everything inside the border shows your photo; everything outside is plain background. A beach photo inside the outline of Portugal, a mountain inside Switzerland, a team photo inside the shape of the country they play for. The shape tells you where; the photo tells you what it felt like.",
+          "A popular variation blends the photo with the country’s flag, so the colours of the flag fade into the picture.",
+        ],
+      },
+      {
+        h2: "Where to find a clean country outline",
+        body: [
+          "You need the border as a clean shape, ideally a vector file (SVG) that scales without blurring. Good sources:",
+          {
+            ul: [
+              "<strong>Natural Earth</strong> publishes public-domain map data of every country, at several levels of detail.",
+              "<strong>Wikimedia Commons</strong> has SVG maps and outlines of most countries. Check each file’s licence before you use it.",
+              "<strong>Design tools</strong> often include map shapes or plug-ins that draw them.",
+            ],
+          },
+          "Choose a simplified outline. A detailed coastline with hundreds of tiny islands looks fussy at phone size, and small islands disappear entirely.",
+        ],
+      },
+      {
+        h2: "Choosing the right photo for the shape",
+        body: [
+          "Look at the shape before you choose the photo. Tall countries such as Chile or Norway suit tall photos; wide ones such as Russia or Canada need wide shots. Keep the subject in the thickest part of the country, where it will not be cut by the border. Strong colours and simple scenes read better than busy ones, because the outline itself is already a strong shape.",
+        ],
+      },
+      {
+        h2: "How to make a country outline photo on a computer",
+        body: [
+          "Any editor with masks can do it. The method is the same everywhere:",
+          {
+            ol: [
+              "Place the <strong>country outline</strong> as a filled shape on its own layer.",
+              "Place your <strong>photo</strong> on a layer directly above it.",
+              "Use the outline as a <strong>clipping mask</strong> for the photo (in Photoshop, “Create Clipping Mask”; in Figma, “Use as mask” on the shape below the photo).",
+              "Move and scale the photo inside the shape until the subject sits well.",
+              "Add a soft <strong>drop shadow</strong> to the outline so the country lifts off the page.",
+            ],
+          },
+          "It takes ten minutes the first time and two minutes after that.",
+        ],
+      },
+      {
+        h2: "The quick way on iPhone: Photos in Maps",
+        body: [
+          "<a href=\"/apps/photos-in-maps/\">Photos in Maps</a> does the masking for you. Pick a photo, pick one of more than 180 country outlines or a whole region such as Europe, and the photo appears inside the border. Each outline is linked to its national flag, with a slider to fade between photo and flag.",
+          "You can set the shadow’s direction, opacity and radius for depth, add a tagline in a font of your choice, then save or share. The core features are free, with an optional PRO upgrade. Photos in Maps is live in the App Store and is one of the apps App Collective is preparing to release as open source.",
+        ],
+      },
+      {
+        h2: "Adding the flag",
+        body: [
+          "A flag blend works best when the flag stays subtle: let it show at 20 to 40 percent so the photo still carries the picture. Flags with large plain areas, such as Japan’s or Canada’s, leave room for the photo; busy flags work better as a thin overlay. For sports, a strong flag at full opacity with a small portrait works well.",
+        ],
+      },
+      {
+        h2: "Ideas for country outline art",
+        body: [
+          {
+            ul: [
+              "<strong>Travel recap:</strong> one outline per country you visited this year, in a grid.",
+              "<strong>Home and away:</strong> your home country next to the one you live in now.",
+              "<strong>Sports day:</strong> a fan photo inside the country with the flag blended in.",
+              "<strong>Family roots:</strong> an old family photo inside the country your grandparents came from.",
+              "<strong>Gifts:</strong> printed and framed, a country outline photo makes a personal present for someone moving abroad.",
+            ],
+          },
+        ],
+      },
+      {
+        h2: "Mind the borders",
+        body: [
+          "Borders can be political. Some are disputed, and different map sources draw them differently. If you share the image widely, or with people from the region, check that the outline you use is one they would recognise, and avoid making a statement you did not mean to make.",
+        ],
+      },
+    ],
+    faq: [
+      ["How do I put a picture inside a country outline?", "Use the outline as a clipping mask for the photo in an editor, or use an app such as Photos in Maps that does it for you."],
+      ["Where can I get country outlines?", "Natural Earth publishes public-domain country data; Wikimedia Commons has SVG outlines, each with its own licence."],
+      ["Can I blend the photo with a flag?", "Yes. Photos in Maps links every outline to its flag, with a slider for the flag's opacity."],
+      ["Which photos work best?", "Simple scenes with strong colours, shaped like the country: tall photos for tall countries, wide ones for wide countries."],
+    ],
+  },
+
+  // ------------------------------------------------------------------ Climbing Grades
+  {
+    app: "climbing-grades",
+    slug: "bouldering-grades",
+    keyword: "bouldering grades",
+    keywords: ["bouldering grades", "v scale", "font grades", "climbing grades", "bouldering grade chart"],
+    date: DATE2,
+    title: "Bouldering Grades Explained: V-Scale vs Font Conversion",
+    description: "Bouldering grades explained: how the V-scale and Fontainebleau scale work, a V to Font conversion chart, and why grades differ between gyms and crags.",
+    h1: "Bouldering grades explained: V-scale, Font and how to convert",
+    lede: "Bouldering grades tell you how hard a problem is, but two systems dominate and they look nothing alike: V4 in one gym, 6B+ in the next. Here is how each scale works, how to convert between them, and why the same grade can feel so different.",
+    sections: [
+      {
+        h2: "How bouldering grades work",
+        body: [
+          "A boulder problem is a short climb, usually a few metres high, protected by crash pads rather than a rope. Its grade is a consensus: the first person to climb it suggests one, and repeat ascents confirm or change it. Grades rate physical difficulty only. Unlike some route grades, they do not include danger, such as a bad landing.",
+          "Two scales cover most of the world: the V-scale in North America and the Fontainebleau or “Font” scale in Europe and much of Asia.",
+        ],
+      },
+      {
+        h2: "The V-scale",
+        body: [
+          "The V-scale was created by John “Vermin” Sherman at Hueco Tanks in Texas, in the early 1990s. It is open-ended: it starts at V0 (with VB or V0− for beginner problems) and goes up one number at a time. The hardest boulders climbed so far are graded V17. Gyms often add “+” and “−”, or use ranges such as V3–V5 on colour-coded circuits.",
+        ],
+      },
+      {
+        h2: "The Font scale",
+        body: [
+          "The Font scale comes from the sandstone forest of Fontainebleau, south of Paris, one of the oldest bouldering areas in the world. It combines a number, a letter and an optional plus: 6A, 6A+, 6B, 6B+, 6C, 6C+, 7A and so on, up to 9A. Below 6A, grades are usually just numbers, such as 4 or 5+.",
+          "Font boulder grades use capital letters (7A), while French sport route grades use lower case (7a). They are different scales, and a 7A boulder is much harder than a 7a route.",
+        ],
+      },
+      {
+        h2: "V-scale to Font: bouldering grades conversion chart",
+        body: [
+          "Conversions are approximate, and different charts disagree by a step or so, but this is the common mapping:",
+          {
+            ul: [
+              "<strong>V0</strong> ≈ 4 · <strong>V1</strong> ≈ 5 · <strong>V2</strong> ≈ 5+",
+              "<strong>V3</strong> ≈ 6A–6A+ · <strong>V4</strong> ≈ 6B–6B+ · <strong>V5</strong> ≈ 6C–6C+",
+              "<strong>V6</strong> ≈ 7A · <strong>V7</strong> ≈ 7A+ · <strong>V8</strong> ≈ 7B–7B+",
+              "<strong>V9</strong> ≈ 7C · <strong>V10</strong> ≈ 7C+ · <strong>V11</strong> ≈ 8A",
+              "<strong>V12</strong> ≈ 8A+ · <strong>V13</strong> ≈ 8B · <strong>V14</strong> ≈ 8B+",
+              "<strong>V15</strong> ≈ 8C · <strong>V16</strong> ≈ 8C+ · <strong>V17</strong> ≈ 9A",
+            ],
+          },
+          "At the lower end, one V grade spans two Font grades, which is why the Font scale feels more precise for beginners and intermediates.",
+        ],
+      },
+      {
+        h2: "Why the same grade feels different",
+        body: [
+          {
+            ul: [
+              "<strong>Style:</strong> a 6C slab and a 6C overhang test completely different strengths.",
+              "<strong>Height and reach:</strong> a long move can be easy for a tall climber and very hard for a short one, or the reverse on cramped problems.",
+              "<strong>Conditions:</strong> friction on cold, dry rock is far better than on a humid summer day.",
+              "<strong>Gym versus outdoors:</strong> gym grades are set by the gym and vary between gyms; outdoor grades are shaped by years of repeats.",
+              "<strong>Local tradition:</strong> some areas are known for “sandbagged” grades that feel harder than the number.",
+            ],
+          },
+        ],
+      },
+      {
+        h2: "Other systems you may meet",
+        body: [
+          "Britain has its own B-grades for bouldering, though most British climbers now use Font. Japan uses Dankyu, borrowed from martial arts, where kyu grades count down towards 1-kyu and dan grades count up from 1-dan. Many gyms use their own colour circuits, which map loosely onto either scale.",
+        ],
+      },
+      {
+        h2: "Converting climbing grades with an app",
+        body: [
+          "If you travel or train in different gyms, a converter saves guessing. <a href=\"/apps/climbing-grades/\">Climbing Grades</a> converts between more than 20 systems for bouldering, sport and trad, including Font, the V-scale, British, Dankyu, French, YDS and UIAA. Move one slider and every scale moves with it; tap the info button to read the story of a scale, such as how Sherman created the V-scale at Hueco Tanks.",
+          "It runs on iPhone, iPad and Apple Watch, is live in the App Store as Climbing Grades Converter, and is one of the apps App Collective is preparing to release as open source.",
+        ],
+      },
+      {
+        h2: "Grades and progress",
+        body: [
+          "Grades are useful for picking problems at the right level, but they are a rough guide, not a score. Track the style of problem as well as the number, repeat problems you have done to climb them better, and expect a plateau or two. Many climbers find they improve fastest when they stop chasing the next number and start trying problems that scare them a little.",
+        ],
+      },
+    ],
+    faq: [
+      ["What is V4 in Font grades?", "Roughly 6B to 6B+."],
+      ["What is the hardest bouldering grade?", "The hardest boulders climbed so far are graded V17, about 9A on the Font scale."],
+      ["Is 7A the same as 7a?", "No. 7A is a Font boulder grade; 7a is a French sport route grade. A 7A boulder is much harder than a 7a route."],
+      ["Why are gym grades different from outdoor grades?", "Each gym sets its own grades, while outdoor grades come from consensus over many repeats, so they vary."],
+    ],
+  },
+
+  // ------------------------------------------------------------------ Pexture
+  {
+    app: "pexture",
+    slug: "how-to-add-text-to-a-photo-on-iphone",
+    keyword: "how to add text to a photo on iphone",
+    keywords: ["how to add text to a photo on iphone", "how to add text to a picture on iphone", "text on photo", "add text to photo", "text on photo app"],
+    date: DATE2,
+    title: "How to Add Text to a Photo on iPhone (3 Easy Ways)",
+    description: "How to add text to a photo on iPhone: Markup in the Photos app, a text on photo app with more fonts, and image-in-text effects, plus tips for readable type.",
+    h1: "How to add text to a photo on iPhone: built-in and better ways",
+    lede: "Learning how to add text to a photo on iPhone takes a minute: the Photos app can already do it. Making the text look good takes a little more. Here are three ways, from the built-in tool to image-in-text effects, and the typography tips that make the difference.",
+    sections: [
+      {
+        h2: "Method 1: Add text with Markup on iPhone",
+        body: [
+          "Every iPhone can add text to a photo without installing anything:",
+          {
+            ol: [
+              "Open the photo in <strong>Photos</strong> and tap <strong>Edit</strong>.",
+              "Tap the <strong>Markup</strong> button (a pen tip).",
+              "Tap <strong>+</strong> and choose <strong>Text</strong>. A text box appears.",
+              "Double tap the box to type, then use the format controls to change the font, size and alignment, and the colour picker to change the colour.",
+              "Drag the box where you want it and tap <strong>Done</strong>.",
+            ],
+          },
+          "The edit is saved on the photo, but you can revert to the original later from the same Edit screen.",
+        ],
+      },
+      {
+        h2: "The limits of the built-in tool",
+        body: [
+          "Markup is made for quick notes, not design. It offers only a handful of fonts, no shadow or outline to lift text off a busy background, and no control over opacity or letter spacing. It is fine for an arrow and “we are here”; it is not enough for a quote card, an invitation or a story post that should look made.",
+        ],
+      },
+      {
+        h2: "Method 2: Use a text on photo app",
+        body: [
+          "A dedicated text on photo app gives you the controls Markup lacks. <a href=\"/apps/pexture/\">Pexture</a> is built for exactly this:",
+          {
+            ol: [
+              "<strong>Pick a photo</strong> from your library.",
+              "<strong>Write your text</strong>: a quote, a title, a date, a name.",
+              "<strong>Style it</strong> with a wide choice of fonts and colours, add a shadow, and change the opacity.",
+              "<strong>Choose the format</strong>, including story format for Instagram and similar apps.",
+              "<strong>Save or share.</strong>",
+            ],
+          },
+          "Pexture is a native iOS app, a paid download in the App Store since 2014, and one of the apps App Collective is preparing to release as open source.",
+        ],
+      },
+      {
+        h2: "Method 3: Put the photo inside the text",
+        body: [
+          "For a stronger look, flip the idea around: instead of text on top of the photo, let the photo show through the letters. Each letter becomes a window onto the picture, so a quote is literally made of the place or the person it is about. Heavy, condensed fonts work best, because thin letters do not show enough of the picture.",
+          "Pexture does this too: a climbing photo set inside the words “The greatest glory in living lies not in never falling” is one of its examples. In a desktop editor, the same effect is a clipping mask with the text layer as the mask.",
+        ],
+      },
+      {
+        h2: "Tips for readable text on photos",
+        body: [
+          {
+            ul: [
+              "<strong>Find the quiet area.</strong> Put text over sky, a wall or a blurred background, not over faces or detail.",
+              "<strong>Make contrast.</strong> Light text on dark areas, dark on light. A soft shadow rescues text on mixed backgrounds.",
+              "<strong>Use one or two fonts.</strong> A bold display font for the main words and a simple one for the rest.",
+              "<strong>Mind the edges.</strong> Leave a margin, and on stories keep text out of the top and bottom, where app buttons cover it.",
+              "<strong>Fewer words.</strong> Text on a photo is read in a second. Cut until it fits.",
+            ],
+          },
+        ],
+      },
+      {
+        h2: "Sizes for posts and stories",
+        body: [
+          "Pick the format before you place the text, or it may be cropped later. A story is 9:16, usually 1080 × 1920 pixels. A portrait feed post is 4:5, 1080 × 1350. A square post is 1:1. If you will use the same image in several places, keep the important text in the middle, where every crop keeps it.",
+        ],
+      },
+      {
+        h2: "Ideas for text on photo",
+        body: [
+          "Quote cards from your own travel photos. Invitations with the date set over a photo of the venue. Titles for a photo series. Recipe cards. A name and date on a newborn photo. A “thank you” over a team photo. Small things, but text turns a photo into a message.",
+        ],
+      },
+      {
+        h2: "Accessibility when you share",
+        body: [
+          "Text inside an image cannot be read by screen readers. When you post it, repeat the words in the caption or in the alt text, so everyone gets the message, and so search engines can read it too.",
+        ],
+      },
+    ],
+    faq: [
+      ["How do I add text to a photo on iPhone without an app?", "Open the photo in Photos, tap Edit, then Markup, then + and Text."],
+      ["Can I change the font in iPhone Markup?", "Yes, but only between a few fonts. A text on photo app such as Pexture offers many more fonts and colours."],
+      ["How do I put a photo inside text?", "Use an image-in-text tool, such as Pexture, or a clipping mask with a text layer in a desktop editor."],
+      ["What size should a story image be?", "9:16, usually 1080 × 1920 pixels."],
+    ],
+  },
+
+  // ------------------------------------------------------------------ Collage Collection
+  {
+    app: "collage-collection",
+    slug: "how-to-make-a-collage-on-iphone",
+    keyword: "how to make a collage on iphone",
+    keywords: ["how to make a collage on iphone", "collage app", "photo collage", "how to make a photo collage", "collage maker"],
+    date: DATE2,
+    title: "How to Make a Collage on iPhone: Free and Built-In Ways",
+    description: "How to make a collage on iPhone: the built-in Shortcuts trick, a free collage app with templates and frames, and design tips for collages that look good.",
+    h1: "How to make a collage on iPhone, from a quick grid to a themed card",
+    lede: "The Photos app has no collage button, so learning how to make a collage on iPhone means using a shortcut or an app. Here are both, plus how to pick photos and lay them out so the collage looks designed rather than dumped.",
+    sections: [
+      {
+        h2: "Is there a collage maker built into iPhone?",
+        body: [
+          "Not as such. Photos can make Memories, which are slideshows, but not a still collage. There is, however, a built-in tool that can stitch photos into a grid: the Shortcuts app. It is free, already on your phone, and takes two minutes to set up once.",
+        ],
+      },
+      {
+        h2: "Method 1: Make a photo grid with Shortcuts on iPhone",
+        body: [
+          {
+            ol: [
+              "Open <strong>Shortcuts</strong> and tap <strong>+</strong> to create a new shortcut.",
+              "Add the action <strong>Select Photos</strong> and turn on <strong>Select Multiple</strong>.",
+              "Add <strong>Combine Images</strong> and set the mode to <strong>In a Grid</strong>. You can also set spacing between images.",
+              "Add <strong>Save to Photo Album</strong>.",
+              "Name the shortcut “Collage” and run it: pick your photos, and the grid lands in your library.",
+            ],
+          },
+          "It is quick and private, but basic: no frames, no text, and the layout is decided by the number of photos.",
+        ],
+      },
+      {
+        h2: "Method 2: Use a collage app with templates",
+        body: [
+          "A collage app adds what Shortcuts cannot: layouts, frames, backgrounds, effects and text. <a href=\"/apps/collage-collection/\">Collage Collection</a> is a free collage app for iPhone, listed in the App Store as “Frames by Collage Collection”. The flow:",
+          {
+            ol: [
+              "<strong>Choose a template.</strong> More than 60 original templates are grouped in themed categories, such as love, Christmas and Halloween.",
+              "<strong>Add your photos</strong> to the frames, or pin them freely to a board.",
+              "<strong>Apply filters and effects</strong> so the photos match each other.",
+              "<strong>Write a message</strong> with a font and colour from a large library.",
+              "<strong>Save or share.</strong>",
+            ],
+          },
+          "Collage Collection was first released in 2013, was last updated in 2026, and is one of the apps App Collective is preparing to release as open source.",
+        ],
+      },
+      {
+        h2: "How to choose photos for a collage",
+        body: [
+          {
+            ul: [
+              "<strong>Pick one hero photo</strong> and give it the biggest frame. The rest support it.",
+              "<strong>Mix distances:</strong> a wide shot, a medium shot and a close-up of a detail tell a story better than five similar shots.",
+              "<strong>Match the light.</strong> Photos from the same time of day look like they belong together. A shared filter helps when they do not.",
+              "<strong>Fewer is better.</strong> Four to six photos read well on a phone; twenty become a texture.",
+            ],
+          },
+        ],
+      },
+      {
+        h2: "Layout tips that make a collage look designed",
+        body: [
+          "Keep even spacing between photos; uneven gaps look like mistakes. Align edges where you can. Leave one calm area for text, and do not put text over faces. If the photos are busy, choose a plain frame; if they are simple, a patterned frame or themed template adds life. And check the collage at the size people will see it, which is usually a phone screen in a feed.",
+        ],
+      },
+      {
+        h2: "Collage ideas by occasion",
+        body: [
+          {
+            ul: [
+              "<strong>Holidays:</strong> a Christmas or New Year card from the year’s best photos.",
+              "<strong>Birthdays:</strong> one photo for each year of a child’s life.",
+              "<strong>Valentine’s Day and anniversaries:</strong> a heart-shaped frame around photos of the two of you.",
+              "<strong>Trips:</strong> the view, the food, the people, the ticket.",
+              "<strong>Halloween:</strong> costumes, in a suitably spooky template.",
+              "<strong>Memory boards:</strong> photos pinned to a virtual corkboard with a handwritten-style note.",
+            ],
+          },
+        ],
+      },
+      {
+        h2: "Sharing and printing your collage",
+        body: [
+          "For stories, make the collage 9:16; for a feed post, 4:5 or square. For printing, start from the highest-resolution photos you have, since each photo in a collage is printed small and low-resolution images show it. A collage printed at 13 × 18 cm or larger makes a good card or a framed gift.",
+        ],
+      },
+      {
+        h2: "Common collage mistakes to avoid",
+        body: [
+          {
+            ul: [
+              "<strong>Too many photos.</strong> Every extra photo makes the others smaller. Cut the near-duplicates.",
+              "<strong>Faces cut by frames.</strong> Check every frame after placing photos, especially round and heart-shaped ones.",
+              "<strong>Clashing filters.</strong> Use one filter for all photos, or none.",
+              "<strong>Text on top of detail.</strong> Put words on a plain area of the template, with enough contrast to read at phone size.",
+              "<strong>A low-resolution export.</strong> Save at the highest quality the app offers if you might print it later.",
+            ],
+          },
+        ],
+      },
+      {
+        h2: "Shortcut or app: which to use?",
+        body: [
+          "Use the Shortcuts grid when you want a fast, plain side-by-side, such as a before-and-after. Use a collage app when the result is a gift, a card or a post you care about, and you want frames, themes and words.",
+        ],
+      },
+    ],
+    faq: [
+      ["Can I make a collage on iPhone without an app?", "Yes. Build a shortcut with Select Photos, Combine Images (In a Grid) and Save to Photo Album."],
+      ["What is a good free collage app for iPhone?", "Collage Collection is free and has more than 60 themed templates, frames, filters and text."],
+      ["How many photos should a collage have?", "Four to six reads well on a phone. Give one photo the largest frame."],
+      ["What size should a collage be for Instagram stories?", "9:16, usually 1080 × 1920 pixels."],
+    ],
+  },
+
+  // ------------------------------------------------------------------ Color Rise
+  {
+    app: "color-rise",
+    slug: "photo-to-coloring-page",
+    keyword: "photo to coloring page",
+    keywords: ["photo to coloring page", "turn photo into coloring page", "coloring pages from photos", "make your own coloring page", "coloring app"],
+    date: DATE2,
+    title: "Photo to Coloring Page: Turn Your Pictures Into Line Art",
+    description: "How to go from photo to coloring page: which photos work, how edge filters and apps do it, how to print the page, and how to color it on your iPhone.",
+    h1: "Photo to coloring page: turn your own pictures into line art",
+    lede: "Going from photo to coloring page takes seconds with the right tool, and the result is a page that means something: your dog, your house, your favourite beach. Here is how it works, which photos to use, and how to print or paint the result.",
+    sections: [
+      {
+        h2: "How a photo becomes a coloring page",
+        body: [
+          "A coloring page is mostly lines and white space. To get there from a photo, software finds the edges, the places where brightness changes sharply, and draws them as dark lines. Everything else is turned white. Most tools then let you set a strength: low keeps only the strongest outlines, high adds texture and detail.",
+          "The result is not a hand-drawn illustration. It is a tracing of the photo, which is exactly why it looks like your subject and not a generic cartoon.",
+        ],
+      },
+      {
+        h2: "Which photos make good coloring pages",
+        body: [
+          {
+            ul: [
+              "<strong>One clear subject</strong> against a simple background.",
+              "<strong>Good, even light.</strong> Harsh shadows become big black areas with nothing to colour.",
+              "<strong>Sharp focus.</strong> Blur gives soft, broken lines.",
+              "<strong>Not too much texture.</strong> Grass, gravel and leaves become noise. Crop them out or lower the filter strength.",
+              "<strong>Close-ups</strong> of pets, faces and buildings work best.",
+            ],
+          },
+        ],
+      },
+      {
+        h2: "Method 1: A coloring app on iPhone",
+        body: [
+          "<a href=\"/apps/color-rise/\">Color Rise</a> is a coloring app for iPhone that does the whole thing in one place, from photo to finished painting:",
+          {
+            ol: [
+              "<strong>Choose a photo</strong> from your albums.",
+              "<strong>Pick one of four filters</strong>, such as thin lines or outline, and set its strength until the lines look right.",
+              "<strong>Paint</strong> with 8 brushes, a large palette and a paint-bucket fill, adjusting brush size and opacity.",
+              "<strong>Save</strong> your work in My Paintings and share it.",
+            ],
+          },
+          "Color Rise is free, has been live in the App Store since 2017, and is one of the apps App Collective is preparing to release as open source.",
+        ],
+      },
+      {
+        h2: "Method 2: Make a coloring page on a computer",
+        body: [
+          "Desktop editors can do the same with a few steps. In Photoshop, convert the photo to black and white, run <strong>Filter › Stylize › Find Edges</strong>, then use <strong>Image › Adjustments › Threshold</strong> to turn grey lines into clean black ones. In GIMP, the <strong>Filters › Edge-Detect</strong> menu gives similar results, followed by a threshold. Clean up stray marks with a white brush.",
+        ],
+      },
+      {
+        h2: "How to print a coloring page",
+        body: [
+          "Print on plain matte paper, or thicker paper for markers and watercolour. Use the printer’s greyscale mode so lines come out pure black. If lines look faint, raise the filter strength or the threshold before printing, not after. A4 or US Letter suits most pages; for small children, choose bold outlines and big areas.",
+        ],
+      },
+      {
+        h2: "Why colouring feels calming",
+        body: [
+          "Colouring gives the hands something repetitive to do and the mind a small, clear goal. A 2005 study by Nancy Curry and Tim Kasser found that colouring complex patterns lowered anxiety more than free drawing. It is not therapy, but many people find it a good way to switch off a screen-busy mind, which is why “coloring therapy” has become a phrase of its own.",
+        ],
+      },
+      {
+        h2: "Ideas for your own coloring pages",
+        body: [
+          {
+            ul: [
+              "<strong>Pets</strong>, especially close-up portraits.",
+              "<strong>Your home</strong> or a holiday house, for a family colouring session.",
+              "<strong>Children’s favourite things</strong>: their bike, their toy, their grandparents.",
+              "<strong>Travel photos</strong>, so the colouring brings the trip back.",
+              "<strong>Gifts:</strong> a coloured-in portrait of someone, made by a child, is hard to beat.",
+            ],
+          },
+        ],
+      },
+      {
+        h2: "Colouring on paper or on screen?",
+        body: [
+          "Both have their place. Paper is tactile and screen-free, which is much of the point for many people, and a printed page is easy to share with children at the table. Colouring on a phone or tablet needs no printer, never runs out of colours, and has an undo button: a paint-bucket fill can cover a large area in one tap, and a wrong colour costs nothing. Many people do both: they make the page in an app, try out a colour scheme on screen, then print it and colour it by hand.",
+        ],
+      },
+      {
+        h2: "A note on rights",
+        body: [
+          "Use your own photos, or photos of people who are happy to be coloured in. Photos found online are usually protected by copyright, so turning them into pages to share or sell is not allowed without permission.",
+        ],
+      },
+    ],
+    faq: [
+      ["How do I turn a photo into a coloring page?", "Use a coloring app such as Color Rise, or an edge filter plus a threshold in a desktop editor."],
+      ["Which photos work best?", "Sharp photos with one clear subject, even light and a simple background."],
+      ["Can I color the page on my phone?", "Yes. Color Rise has 8 brushes, a large palette and a paint-bucket fill."],
+      ["Is coloring good for stress?", "Many people find it calming, and a 2005 study found colouring patterns lowered anxiety more than free drawing."],
+    ],
+  },
+
+  // ------------------------------------------------------------------ SLog
+  {
+    app: "slog",
+    slug: "how-often-do-couples-have-sex",
+    keyword: "how often do couples have sex",
+    keywords: ["how often do couples have sex", "sex tracking app", "intimacy tracker", "sexual wellness app", "intimacy app for couples"],
+    date: DATE2,
+    title: "How Often Do Couples Have Sex? What Research Shows",
+    description: "How often do couples have sex? Survey data, how frequency changes with age and relationship length, and why once a week matters more than the number.",
+    h1: "How often do couples have sex? What the research actually says",
+    lede: "How often do couples have sex? It is one of the most searched questions about relationships, usually asked by people wondering whether they are normal. The research gives an average, but it also shows why the average is the least useful part of the answer.",
+    sections: [
+      {
+        h2: "How often do couples have sex on average?",
+        body: [
+          "The best long-running data for the United States comes from the General Social Survey. Analysing it, psychologists Jean Twenge, Ryne Sherman and Brooke Wells found that American adults had sex about 54 times a year in the early 2010s: roughly once a week. That was about nine times a year fewer than in the late 1990s.",
+          "Averages hide a wide spread. Some couples are intimate several times a week, many a few times a month, and a meaningful share far less often. All of these can be healthy relationships.",
+        ],
+      },
+      {
+        h2: "How age and relationship length change it",
+        body: [
+          "Frequency tends to fall with age, on average by a few times a year per decade in adulthood, though many people stay sexually active into old age. It also tends to be highest early in a relationship, settling later as the novelty fades and life fills up with work, children and fatigue. In the same survey data, the decline in recent decades was larger among married people than among singles.",
+          "None of this is a rule. Health, stress, medication, new parenthood and plain tiredness often matter more than age.",
+        ],
+      },
+      {
+        h2: "The once-a-week finding",
+        body: [
+          "In 2016, Amy Muise, Ulrich Schimmack and Emily Impett looked at more than 30,000 people across several studies. Wellbeing rose with sexual frequency up to about once a week, and then levelled off: couples who had sex more often than that were not happier on average. The authors suggested that couples do not need to aim for ever more; keeping a regular connection seems to be what counts.",
+        ],
+      },
+      {
+        h2: "Why the number matters less than the match",
+        body: [
+          "Research on couples points again and again to the same thing: satisfaction depends less on frequency than on whether partners want roughly the same thing, and whether they can talk about it. A couple that is intimate twice a month and both happy with it is doing better than a couple that is intimate twice a week while one of them feels pressured. Differences in desire are normal; silence about them is what causes trouble.",
+        ],
+      },
+      {
+        h2: "What tracking can and cannot tell you",
+        body: [
+          "Many people track sleep, exercise and cycles. Some also track intimacy, out of curiosity or to notice patterns: does it drop during busy months, after a move, after a baby? A log can turn a vague feeling (“we never have time any more”) into something concrete to talk about.",
+          "What tracking cannot do is tell you what is right for you. Use the numbers as a conversation starter, not a target, and never as a score to hold over a partner.",
+        ],
+      },
+      {
+        h2: "A sex tracking app: SLog",
+        body: [
+          "<a href=\"/apps/slog/\">SLog</a> is a sex tracking app for iPhone. During a session it uses the phone’s gyroscope, together with sound level, to chart movement and intensity, and afterwards shows the duration and a graph. Over time it builds statistics such as number of sessions, average and longest time, and top lists.",
+          "SLog is a paid app, live in the App Store since 2014. Because it handles intimate personal data, App Collective will review how that data is stored before its source code is released in the open.",
+        ],
+      },
+      {
+        h2: "How to talk about it",
+        body: [
+          {
+            ul: [
+              "<strong>Pick a calm moment</strong>, not right after a rejection or in bed.",
+              "<strong>Talk about wants, not faults:</strong> “I miss being close to you” lands better than “we never…”.",
+              "<strong>Be curious</strong> about what gets in the way for your partner: stress, tiredness, pain, body image.",
+              "<strong>Widen the menu.</strong> Closeness is not only sex. Touch, time together and affection count too.",
+            ],
+          },
+        ],
+      },
+      {
+        h2: "When to get help",
+        body: [
+          "If a change in desire or ability is sudden, painful or worrying, talk to a doctor: hormones, medication and health conditions are common causes, and many are treatable. If the problem is the conversation itself, a couples therapist or a certified sex therapist can help both partners be heard. Asking for help is common, and it works.",
+        ],
+      },
+    ],
+    faq: [
+      ["How often do couples have sex on average?", "About once a week. US survey data from the early 2010s puts the average for adults at about 54 times a year."],
+      ["Is it normal to have sex less than once a week?", "Yes. Many healthy couples are intimate less often. What matters most is whether both partners are content."],
+      ["Does more sex make couples happier?", "Research found wellbeing rises with frequency up to about once a week, then levels off."],
+      ["What is a sex tracking app?", "An app that logs intimate sessions and shows patterns over time. SLog uses the iPhone's motion sensor to chart sessions."],
     ],
   },
 ];

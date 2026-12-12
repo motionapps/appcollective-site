@@ -7,19 +7,34 @@
 - [All apps](https://appcollective.dev/apps/): Every app in the collective, filterable by platform.
 - [Borderland Map](https://appcollective.dev/apps/borderland-map/): Map app for The Borderland festival.
 - [Brand Lab](https://appcollective.dev/apps/brand-lab/): Create animated story videos and branded collages from photos, text and Lottie templates.
+- [Climbing Grades](https://appcollective.dev/apps/climbing-grades/): Convert between 20+ bouldering, sport and trad climbing grade systems with one slider.
+- [Collage Collection](https://appcollective.dev/apps/collage-collection/): Turn your favourite photos into collages with frames, visual effects and customisable artwork.
+- [Color Rise](https://appcollective.dev/apps/color-rise/): Turn your own photos into colouring pages and paint them with 8 brushes and 4 filters.
 - [Copy Quick](https://appcollective.dev/apps/copy-quick/): Store short text snippets in named pages and copy any of them with one tap.
+- [My Private Diary](https://appcollective.dev/apps/my-private-diary/): An interactive diary: photos, text, voice memos and maps arranged on a table with simple gestures.
 - [Permanent Site Blocker](https://appcollective.dev/apps/permanent-site-blocker/): Chrome extension that permanently blocks sites and filters explicit image search results.
+- [Pexture](https://appcollective.dev/apps/pexture/): Write your own text on a photo, with a wide choice of colours and fonts.
+- [Photos in Maps](https://appcollective.dev/apps/photos-in-maps/): Blend your photos with more than 180 country outlines and national flags.
+- [Quick Reminder](https://appcollective.dev/apps/quick-reminder/): Set alarms and reminders fast, all in one place, with simple gestures.
 - [Sketch Bench](https://appcollective.dev/apps/sketch-bench/): Turn any photo into a sketch or painting, then compose it on “the bench” with overlays and text.
+- [SLog](https://appcollective.dev/apps/slog/): Uses the phone's gyroscope to visualise and track intimate sessions over time.
 - [Blog](https://appcollective.dev/blog/): Practical guides from the apps, one per app.
 - [How to block websites on Chrome, and keep them blocked](https://appcollective.dev/blog/how-to-block-websites-on-chrome/): How to block websites on Chrome: extensions, Chrome policies, the hosts file and DNS filters, plus how to block adult content and make blocks stick.
 - [The Borderland festival map: finding your way around](https://appcollective.dev/blog/borderland-festival-map/): A guide to the Borderland festival map: neighbourhoods, camps and landmarks, and how to find your way around The Borderland with a map app on your phone.
 - [How to make animated brand stories with a story video maker](https://appcollective.dev/blog/story-video-maker-guide/): How to use a story video maker to turn photos, text and your logo into animated story videos for Instagram and Snapchat, with tips that make them stand out.
 - [Clipboard manager for iPhone, or a snippet app?](https://appcollective.dev/blog/clipboard-manager-iphone/): iPhone has no clipboard history. Compare a clipboard manager, Text Replacement and a snippet app for pasting the text you reuse, from addresses to replies.
 - [How to turn a photo into a sketch on iPhone](https://appcollective.dev/blog/turn-photo-into-sketch/): How to turn a photo into a sketch or painting on iPhone: choose the right photo, pick a filter, fine-tune it and present it on a desk for a hand-drawn look.
+- [How to start a journal and keep writing past week two](https://appcollective.dev/blog/how-to-start-a-journal/): How to start a journal that lasts: pick a format, a time and a prompt, keep entries short, and use photos, voice memos and maps when words run out.
+- [How to set a reminder on iPhone, the fast way and the reliable way](https://appcollective.dev/blog/how-to-set-a-reminder-on-iphone/): How to set a reminder on iPhone with the Reminders app, Siri, the Clock and location triggers, plus why a reminder can stay silent and how to fix it.
+- [Country outline photos: how to put a picture inside a map](https://appcollective.dev/blog/country-outline-photo/): How to put a photo inside a country outline: where to find a clean outline, how to mask a picture into it, adding the flag, and ideas for travel art.
+- [Bouldering grades explained: V-scale, Font and how to convert](https://appcollective.dev/blog/bouldering-grades/): Bouldering grades explained: how the V-scale and Fontainebleau scale work, a V to Font conversion chart, and why grades differ between gyms and crags.
+- [How to add text to a photo on iPhone: built-in and better ways](https://appcollective.dev/blog/how-to-add-text-to-a-photo-on-iphone/): How to add text to a photo on iPhone: Markup in the Photos app, a text on photo app with more fonts, and image-in-text effects, plus tips for readable type.
+- [How to make a collage on iPhone, from a quick grid to a themed card](https://appcollective.dev/blog/how-to-make-a-collage-on-iphone/): How to make a collage on iPhone: the built-in Shortcuts trick, a free collage app with templates and frames, and design tips for collages that look good.
+- [Photo to coloring page: turn your own pictures into line art](https://appcollective.dev/blog/photo-to-coloring-page/): How to go from photo to coloring page: which photos work, how edge filters and apps do it, how to print the page, and how to color it on your iPhone.
+- [How often do couples have sex? What the research actually says](https://appcollective.dev/blog/how-often-do-couples-have-sex/): How often do couples have sex? Survey data, how frequency changes with age and relationship length, and why once a week matters more than the number.
 - [Manifesto](https://appcollective.dev/manifesto/): Why indie apps belong together.
 - [Governance](https://appcollective.dev/governance/): How App Collective grows into a DAO, step by step.
 - [Contribute](https://appcollective.dev/contribute/): How to contribute to open source at App Collective.
-- [Brand guidelines](https://appcollective.dev/brand/): Design system: themes, tokens, typography, spacing, components.
 
 ## Community
 - [Discord](https://discord.gg/aQc9RDKyxM)

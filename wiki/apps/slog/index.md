@@ -11,6 +11,43 @@ properties:
   OSS readiness: Not started
   Licence: TBD
   IP cleared: Needs check
+screenshot_size: [392, 696]
+screenshots:
+  - file: 1.webp
+    alt: "SLog on iPhone: a session in progress with a live motion graph and a timer"
+    caption: "A live graph while the session runs."
+  - file: 2.webp
+    alt: "SLog on iPhone: statistics screen with number of sessions, total time, average time and longest time"
+    caption: "Your stats at a glance."
+  - file: 3.webp
+    alt: "SLog on iPhone: a saved session with its duration, a motion and sound graph and a quality rating"
+    caption: "Every session, charted."
+  - file: 4.webp
+    alt: "SLog on iPhone: statistics by country, with flags for Brazil, Canada, Sweden and Austria"
+    caption: "Statistics by country."
+site:
+  icon: chart
+  category: HealthApplication
+  os: iOS
+  stack:
+    - Native iOS
+  title: "SLog: Sex Tracking App and Intimacy Journal for iPhone"
+  description: "SLog is a sex tracking app for iPhone: it uses the phone’s motion sensor to chart a session’s rhythm and length, and shows your stats over time."
+  h1: "SLog: a sex tracking app that turns intimacy into simple stats"
+  lede: "A discreet log of your intimate life, charted over time."
+  what:
+    - "SLog is a sex tracking app for iPhone. Start a session and it uses the phone’s gyroscope, together with sound level, to chart movement and intensity in real time. Afterwards you see the duration and a graph of the session, and you can add a rating and who it was with."
+    - "Over time, SLog builds statistics: the number of sessions, total and average time, the longest session, and top lists. It is a paid app, live in the App Store since 2014."
+  who: "Adults who are curious about their own patterns, and couples who like to track intimacy the way they track sleep or exercise. Also developers interested in what a phone’s motion sensors can measure."
+  faq:
+    - - What is SLog?
+      - "A sex tracking app for iPhone that charts a session with the phone’s motion sensor and keeps statistics over time."
+    - - What does SLog record?
+      - "Movement and sound level during a session, its duration, your rating and, if you add it, who it was with."
+    - - What must change before the code is public?
+      - "SLog handles intimate personal data, so how it stores that data will be reviewed before the source is released."
+    - - Is SLog available now?
+      - Yes, it is a paid app in the App Store. The source code is being prepared for release in the open.
 ---
 ## Pitch
 
@@ -35,10 +72,10 @@ Not yet checked: native iOS app from the Motion Apps catalogue.
 
 ## Distribution
 
-- App Store (iOS). Not on appcollective.dev yet: it needs site text and a blog post first.
+- App Store (iOS). On appcollective.dev at /apps/slog/, with a blog post (added 2026-12-12).
 
 ## Open questions
 
 - Which stack is it built with, and does it still build on current iOS?
 - It handles intimate personal data: where is it stored, and what must change before the code is public?
-- No screenshots in the wiki yet.
+- One App Store screenshot was held back: it shows photos of real people as a list of sex partners. Check before using it anywhere.

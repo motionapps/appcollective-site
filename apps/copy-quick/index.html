@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="blend">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,9 +15,9 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#020806">
+<meta name="theme-color" content="#0a0e22">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<script>(function(){var t;try{t=localStorage.getItem('ac-theme')}catch(e){}if(t!=='lumen'&&t!=='nomadra'&&t!=='blend'){t=matchMedia('(prefers-color-scheme: light)').matches?'nomadra':'lumen'}document.documentElement.setAttribute('data-theme',t);document.documentElement.className='js'})()</script>
+<script>document.documentElement.className='js'</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500&family=Spline+Sans+Mono:wght@300;400;500&display=swap">
@@ -37,12 +37,9 @@
       <a href="/manifesto/">Manifesto</a>
       <a href="/governance/">Governance</a>
       <a href="/contribute/">Contribute</a>
-      <a href="/brand/">Brand</a>
     </nav>
     <div class="nav-tools">
-      <div class="theme-switch" role="group" aria-label="Colour theme">
-        <button type="button" data-set-theme="lumen" aria-pressed="false">Dark</button><button type="button" data-set-theme="nomadra" aria-pressed="false">Light</button><button type="button" data-set-theme="blend" aria-pressed="false">Blend</button>
-      </div>
+      
       <a class="btn btn-primary btn-sm" href="https://discord.gg/aQc9RDKyxM">Join</a>
     </div>
   </div>
@@ -120,7 +117,16 @@
   <div class="wrap">
     <div class="head"><span class="label">More from the collective</span><h2>Other apps you might like</h2></div>
     <div class="app-grid">
-      <a class="app-card" href="/apps/permanent-site-blocker/" data-reveal style="--i:0" data-platforms="Chrome extension">
+      <a class="app-card" href="/apps/my-private-diary/" data-reveal style="--i:0" data-platforms="iOS">
+        <div class="shell"><div class="card">
+          <div class="app-top"><span class="glyph"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19M9 7.5h6"/></svg></span><svg class="icon arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+          <h3>My Private Diary</h3>
+          <p>An interactive diary: photos, text, voice memos and maps arranged on a table with simple gestures.</p>
+          <span class="stage live">Live in store</span>
+          <div class="tags"><span class="tag">iOS</span></div>
+        </div></div>
+      </a>
+      <a class="app-card" href="/apps/permanent-site-blocker/" data-reveal style="--i:1" data-platforms="Chrome extension">
         <div class="shell"><div class="card">
           <div class="app-top"><span class="glyph"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m6 18 12-12"/></svg></span><svg class="icon arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
           <h3>Permanent Site Blocker</h3>
@@ -129,20 +135,11 @@
           <div class="tags"><span class="tag">Chrome extension</span></div>
         </div></div>
       </a>
-      <a class="app-card" href="/apps/sketch-bench/" data-reveal style="--i:1" data-platforms="iOS">
+      <a class="app-card" href="/apps/color-rise/" data-reveal style="--i:2" data-platforms="iOS">
         <div class="shell"><div class="card">
-          <div class="app-top"><span class="glyph"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 20 1-4.5L15.5 5a2.1 2.1 0 0 1 3 3L8 18.5z"/><path d="m13.5 7 3 3M4 20h6"/></svg></span><svg class="icon arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
-          <h3>Sketch Bench</h3>
-          <p>Turn any photo into a sketch or painting, then compose it on “the bench” with overlays and text.</p>
-          <span class="stage live">Live in store</span>
-          <div class="tags"><span class="tag">iOS</span></div>
-        </div></div>
-      </a>
-      <a class="app-card" href="/apps/brand-lab/" data-reveal style="--i:2" data-platforms="iOS">
-        <div class="shell"><div class="card">
-          <div class="app-top"><span class="glyph"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></span><svg class="icon arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
-          <h3>Brand Lab</h3>
-          <p>Create animated story videos and branded collages from photos, text and Lottie templates.</p>
+          <div class="app-top"><span class="glyph"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 0 0 0 17c1.2 0 1.8-.9 1.4-1.9-.5-1.2.3-2.3 1.6-2.3h1.7a3.8 3.8 0 0 0 3.8-3.8C20.5 7.6 16.7 3.5 12 3.5"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="8" r="1"/></svg></span><svg class="icon arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+          <h3>Color Rise</h3>
+          <p>Turn your own photos into colouring pages and paint them with 8 brushes and 4 filters.</p>
           <span class="stage live">Live in store</span>
           <div class="tags"><span class="tag">iOS</span></div>
         </div></div>
@@ -166,9 +163,9 @@
         <a class="brand" href="/"><svg class="mark" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="5" cy="5" r="3.2" fill="currentColor" opacity="1"/><circle cx="14" cy="5" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="23" cy="5" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="5" cy="14" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="14" cy="14" r="3.2" fill="currentColor" opacity="1"/><circle cx="23" cy="14" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="5" cy="23" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="14" cy="23" r="2.4" fill="currentColor" opacity="0.35"/><circle cx="23" cy="23" r="3.2" fill="currentColor" opacity="1"/></svg><span>App Collective</span></a>
         <p class="muted" style="margin-top:var(--space-4);max-width:34ch">Real apps, opened up and run together. Open-source apps for iOS, Android, macOS, the web and Chrome.</p>
       </div>
-      <div><h4>Apps</h4><ul><li><a href="/apps/borderland-map/">Borderland Map</a></li><li><a href="/apps/brand-lab/">Brand Lab</a></li><li><a href="/apps/copy-quick/">Copy Quick</a></li><li><a href="/apps/permanent-site-blocker/">Permanent Site Blocker</a></li><li><a href="/apps/sketch-bench/">Sketch Bench</a></li></ul></div>
-      <div><h4>More apps</h4><ul></ul></div>
-      <div><h4>Collective</h4><ul><li><a href="/blog/">Blog</a></li><li><a href="/manifesto/">Manifesto</a></li><li><a href="/governance/">Governance</a></li><li><a href="/contribute/">Contribute</a></li><li><a href="/brand/">Brand</a></li><li><a href="https://discord.gg/aQc9RDKyxM">Discord</a></li></ul></div>
+      <div><h4>Apps</h4><ul><li><a href="/apps/borderland-map/">Borderland Map</a></li><li><a href="/apps/brand-lab/">Brand Lab</a></li><li><a href="/apps/climbing-grades/">Climbing Grades</a></li><li><a href="/apps/collage-collection/">Collage Collection</a></li><li><a href="/apps/color-rise/">Color Rise</a></li></ul></div>
+      <div><h4>More apps</h4><ul><li><a href="/apps/copy-quick/">Copy Quick</a></li><li><a href="/apps/my-private-diary/">My Private Diary</a></li><li><a href="/apps/permanent-site-blocker/">Permanent Site Blocker</a></li><li><a href="/apps/pexture/">Pexture</a></li><li><a href="/apps/photos-in-maps/">Photos in Maps</a></li><li><a href="/apps/quick-reminder/">Quick Reminder</a></li><li><a href="/apps/sketch-bench/">Sketch Bench</a></li><li><a href="/apps/slog/">SLog</a></li></ul></div>
+      <div><h4>Collective</h4><ul><li><a href="/blog/">Blog</a></li><li><a href="/manifesto/">Manifesto</a></li><li><a href="/governance/">Governance</a></li><li><a href="/contribute/">Contribute</a></li><li><a href="https://discord.gg/aQc9RDKyxM">Discord</a></li></ul></div>
     </div>
     <div class="fine"><span>App Collective · appcollective.dev</span><span>Built in the open.</span></div>
   </div>

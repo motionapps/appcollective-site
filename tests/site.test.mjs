@@ -19,9 +19,22 @@ const APPS = {
   "brand-lab": "story video",
   "copy-quick": "copy and paste",
   "sketch-bench": "photo to sketch",
+  // Added 2026-12-12; keywords from OpenSEO research (US/en, 2026-12-12).
+  "my-private-diary": "private diary app",
+  "quick-reminder": "reminder app",
+  "photos-in-maps": "photo map",
+  "climbing-grades": "climbing grades",
+  "pexture": "text on photo",
+  "collage-collection": "collage app",
+  "color-rise": "coloring app",
+  "slog": "sex tracking app",
 };
 // App Store screenshots shown on app pages (only apps with a store listing).
-const SHOTS = { "copy-quick": 2, "sketch-bench": 3, "brand-lab": 4, "borderland-map": 1 };
+const SHOTS = {
+  "copy-quick": 2, "sketch-bench": 3, "brand-lab": 4, "borderland-map": 1,
+  "my-private-diary": 4, "quick-reminder": 4, "photos-in-maps": 4, "climbing-grades": 4,
+  "pexture": 2, "collage-collection": 4, "color-rise": 3, "slog": 4,
+};
 // One blog post per app: [post slug, target keyword from OpenSEO research, US/en, 2026-12-11].
 const POSTS = {
   "permanent-site-blocker": ["how-to-block-websites-on-chrome", "how to block websites on chrome"],
@@ -29,6 +42,15 @@ const POSTS = {
   "brand-lab": ["story-video-maker-guide", "story video maker"],
   "copy-quick": ["clipboard-manager-iphone", "clipboard manager"],
   "sketch-bench": ["turn-photo-into-sketch", "turn a photo into a sketch"],
+  // Added 2026-12-12 (OpenSEO, US/en, 2026-12-12).
+  "my-private-diary": ["how-to-start-a-journal", "how to start a journal"],
+  "quick-reminder": ["how-to-set-a-reminder-on-iphone", "how to set a reminder on iphone"],
+  "photos-in-maps": ["country-outline-photo", "country outline"],
+  "climbing-grades": ["bouldering-grades", "bouldering grades"],
+  "pexture": ["how-to-add-text-to-a-photo-on-iphone", "how to add text to a photo on iphone"],
+  "collage-collection": ["how-to-make-a-collage-on-iphone", "how to make a collage on iphone"],
+  "color-rise": ["photo-to-coloring-page", "photo to coloring page"],
+  "slog": ["how-often-do-couples-have-sex", "how often do couples have sex"],
 };
 const PAGES = {
   "/": "open source apps",
@@ -39,13 +61,14 @@ const PAGES = {
   "/manifesto/": "indie apps",
   "/governance/": "dao",
   "/contribute/": "contribute to open source",
-  "/brand/": "brand guidelines",
 };
+// Built but hidden for now (2026-12-12): not linked, not in the sitemap or llms.txt, noindex.
+const HIDDEN = ["/brand/"];
 // Removed from the collective 2026-12-12 (plus older exclusions).
 const REMOVED = { "hita": "Hita", "speech-to-text": "SpeechToText", "snapbike": "SnapBike", "bokio-automation": "Bokio", "meta-ads": "meta-ads" };
 const REMOVED_POSTS = ["how-to-find-files-on-mac", "how-to-transcribe-voice-memos", "bike-repair-cost", "automate-bookkeeping-bokio", "meta-marketing-api-guide"];
 // In the wiki but not on the site until they have site text and a post.
-const WIKI_ONLY = ["my-private-diary", "quick-reminder", "photos-in-maps", "climbing-grades", "pexture", "collage-collection", "color-rise", "slog"];
+const WIKI_ONLY = [];
 const EXCLUDED = [...Object.values(REMOVED), "Breathing App", "Breathwork", "Barcode Scanner", "kategoribilder", "anytype", "find-skill", "inleverans", "skyltskapare", "butikskollen"];
 const THEMES = ["lumen", "nomadra", "blend"];
 const TOKENS = ["--bg", "--surface", "--ink", "--ink-soft", "--line", "--accent", "--accent-strong", "--on-accent", "--font-display", "--font-body", "--font-label", "--r-card", "--r-control", "--dot"];
@@ -314,11 +337,12 @@ describe("themes: dark (LUMEN), light (Nomadra) and blend", () => {
     assert.match(token("lumen", "--font-display"), /Space Grotesk/);
     assert.match(token("nomadra", "--font-display"), /Poppins/);
   });
-  test("every page has the 3-way theme switch and sets the theme before paint", () => {
+  // Decided 2026-12-12: the site uses Blend only. The switch code stays, but the switch is not shown.
+  test("every page uses the Blend theme and shows no theme switch", () => {
     for (const [p, s] of Object.entries(html)) {
-      const head = s.split("</head>")[0];
-      assert.match(head, /<script>[^<]*localStorage[^<]*data-?[tT]heme/, `${p} no early theme script`);
-      for (const t of THEMES) assert.match(s, new RegExp(`data-set-theme="${t}"`), `${p} ${t}`);
+      assert.match(s, /<html lang="en" data-theme="blend"/, `${p} not blend`);
+      assert.doesNotMatch(s.split("</head>")[0], /localStorage/, `${p} still reads a saved theme`);
+      assert.doesNotMatch(s, /data-set-theme=/, `${p} shows the theme switch`);
     }
   });
 });
@@ -334,7 +358,7 @@ describe("design system", () => {
     assert.match(read("assets/site.js"), /prefers-reduced-motion/);
   });
   test("brand page documents the system", () => {
-    const s = html["/brand/"];
+    const s = read("brand/index.html");
     for (const id of ["colour", "typography", "spacing", "radii", "elevation", "components", "motion", "voice", "dos-and-donts"])
       assert.match(s, new RegExp(`id="${id}"`), id);
     for (const t of THEMES) assert.match(s, new RegExp(t, "i"));
@@ -362,4 +386,16 @@ describe("performance budget", () => {
     const allowed = new Set(["index.html", "404.html", "sitemap.xml", "robots.txt", "llms.txt", "CNAME", "AGENTS.md", "package.json", "README.md", ".nojekyll", ".gitignore", ".git", ".DS_Store", "apps", "manifesto", "governance", "contribute", "brand", "assets", "src", "tests", "webpage", "blog", "wiki", "node_modules", "package-lock.json", ".env", "App Collevtive Light paper.txt", "appcollective.code-workspace"]);
     for (const f of readdirSync(ROOT)) assert.ok(allowed.has(f), `unexpected ${f}`);
   });
+});
+
+describe("hidden pages", () => {
+  for (const p of HIDDEN) {
+    test(`${p} is built but hidden`, () => {
+      const s = read(fileFor(p));
+      assert.match(s, /<meta name="robots" content="noindex">/);
+      for (const [q, page] of Object.entries(html)) assert.doesNotMatch(page, new RegExp(`href="${p}"`), `${q} links to ${p}`);
+      assert.ok(!read("sitemap.xml").includes(`${ORIGIN}${p}`), "in sitemap");
+      assert.ok(!read("llms.txt").includes(`${ORIGIN}${p}`), "in llms.txt");
+    });
+  }
 });

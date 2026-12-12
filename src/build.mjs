@@ -37,8 +37,13 @@ const NAV = [
   ["Manifesto", "/manifesto/"],
   ["Governance", "/governance/"],
   ["Contribute", "/contribute/"],
-  ["Brand", "/brand/"],
 ];
+// Hidden for now (2026-12-12): the brand page is still built at /brand/, but it is not linked,
+// not in the sitemap or llms.txt, and is noindex. Add ["Brand", "/brand/"] to NAV to show it again.
+const BRAND_HIDDEN = true;
+// The site uses Blend only (2026-12-12). Set to true to show the Dark / Light / Blend switch again.
+const THEME_SWITCH = false;
+const THEME = "blend";
 const THEMES = [
   ["lumen", "Dark"],
   ["nomadra", "Light"],
@@ -49,7 +54,7 @@ const THEMES = [
 function layout({ path, title, description, body, schema, ogType = "website", noindex = false }) {
   const current = (p) => (path === p || (p !== "/" && path.startsWith(p)) ? ' aria-current="page"' : "");
   return `<!DOCTYPE html>
-<html lang="en">
+<html lang="en"${THEME_SWITCH ? "" : ` data-theme="${THEME}"`}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -65,9 +70,9 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#020806">
+<meta name="theme-color" content="${THEME_SWITCH ? "#020806" : "#0a0e22"}">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<script>(function(){var t;try{t=localStorage.getItem('ac-theme')}catch(e){}if(t!=='lumen'&&t!=='nomadra'&&t!=='blend'){t=matchMedia('(prefers-color-scheme: light)').matches?'nomadra':'lumen'}document.documentElement.setAttribute('data-theme',t);document.documentElement.className='js'})()</script>
+${THEME_SWITCH ? `<script>(function(){var t;try{t=localStorage.getItem('ac-theme')}catch(e){}if(t!=='lumen'&&t!=='nomadra'&&t!=='blend'){t=matchMedia('(prefers-color-scheme: light)').matches?'nomadra':'lumen'}document.documentElement.setAttribute('data-theme',t);document.documentElement.className='js'})()</script>` : `<script>document.documentElement.className='js'</script>`}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500&family=Spline+Sans+Mono:wght@300;400;500&display=swap">
@@ -85,9 +90,9 @@ ${schema}
       ${NAV.map(([n, p]) => `<a href="${p}"${current(p)}>${n}</a>`).join("\n      ")}
     </nav>
     <div class="nav-tools">
-      <div class="theme-switch" role="group" aria-label="Colour theme">
+      ${THEME_SWITCH ? `<div class="theme-switch" role="group" aria-label="Colour theme">
         ${THEMES.map(([t, n]) => `<button type="button" data-set-theme="${t}" aria-pressed="false">${n}</button>`).join("")}
-      </div>
+      </div>` : ""}
       <a class="btn btn-primary btn-sm" href="${SITE.discord}">Join</a>
     </div>
   </div>
@@ -610,7 +615,7 @@ function brand() {
       <div style="display:grid;gap:var(--space-8)">
         <div><h3 style="margin-bottom:var(--space-4)">Buttons</h3><div class="cta-row"><a class="btn btn-primary" href="#components">Primary ${arrow}</a><a class="btn btn-ghost" href="#components">Ghost</a><a class="btn btn-ghost btn-sm" href="#components">Small</a></div><p class="muted" style="margin-top:var(--space-3)">One primary button per view. Min height 48px (36px small). Label font, tracked.</p></div>
         <div><h3 style="margin-bottom:var(--space-4)">Labels, tags, stage</h3><div class="cta-row" style="align-items:center"><span class="label">Section label</span>${tags(["iOS", "macOS"])}${stage("In store")}${stage("Working build")}</div></div>
-        <div><h3 style="margin-bottom:var(--space-4)">Theme switch</h3><div class="theme-switch" role="group" aria-label="Colour theme (example)">${THEMES.map(([t, n]) => `<button type="button" data-set-theme="${t}" aria-pressed="false">${n}</button>`).join("")}</div><p class="muted" style="margin-top:var(--space-3)">Remembers the choice in localStorage. With no choice, follows the system: light → Nomadra, dark → LUMEN.</p></div>
+        <div><h3 style="margin-bottom:var(--space-4)">Theme switch</h3><div class="theme-switch" role="group" aria-label="Colour theme (example)">${THEMES.map(([t, n]) => `<button type="button"${THEME_SWITCH ? ` data-set-theme="${t}"` : ""} aria-pressed="${t === THEME}">${n}</button>`).join("")}</div><p class="muted" style="margin-top:var(--space-3)">Remembers the choice in localStorage. With no choice, follows the system: light → Nomadra, dark → LUMEN.</p></div>
       </div>
       <div class="app-grid" style="grid-template-columns:1fr">${appCard(APPS[0])}</div>
     </div>
@@ -669,6 +674,7 @@ function brand() {
 </section>`;
   out("/brand/", layout({
     path: "/brand/",
+    noindex: BRAND_HIDDEN,
     title: "Brand Guidelines and Design System | App Collective",
     description: "App Collective brand guidelines: three themes, colour tokens, typography, a 4px spacing grid, radii, glass elevation, components, motion and voice.",
     body,
@@ -816,7 +822,7 @@ const PAGES = [
   ["/manifesto/", "Manifesto", "Why indie apps belong together."],
   ["/governance/", "Governance", "How App Collective grows into a DAO, step by step."],
   ["/contribute/", "Contribute", "How to contribute to open source at App Collective."],
-  ["/brand/", "Brand guidelines", "Design system: themes, tokens, typography, spacing, components."],
+  ...(BRAND_HIDDEN ? [] : [["/brand/", "Brand guidelines", "Design system: themes, tokens, typography, spacing, components."]]),
 ];
 function crawlFiles() {
   out("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
