@@ -1,13 +1,21 @@
 # App Collective
 
-The LLM wiki is in Notion, not in this repository. Read and edit it there. Do not add a local markdown wiki.
+The LLM wiki lives in this repository, in `wiki/`. Those files are the source of truth (decided 2026-12-12). Edit them here.
 
-- Wiki: https://app.notion.com/p/4331f59942fe8157a261c07bf6d30271
-- Schema (how to maintain it): https://app.notion.com/p/4331f59942fe819b865ee4139a481e89
-- Open-sourcing Playbook: https://app.notion.com/p/4331f59942fe8175a11ecb8e8c794b27
-- Apps database: https://www.notion.so/4331f59942fe81299ee5000b4a8cc7de
-- Log (one entry per change): https://app.notion.com/p/4331f59942fe81c69f52f4448b69ca6e
+- `wiki/index.md`: the home page. `wiki/pages/*.md`: one file per wiki page (Schema, Vision, Governance, Playbook, Marketing, Roadmap, Decision Log, Log, Sources, …).
+- `wiki/apps/<slug>/index.md`: one record per app, with its images next to it. `properties` mirror the Notion Apps database (see `APP_SCHEMA` in `src/wiki.mjs`). An optional `site:` block holds the text for appcollective.dev.
+- Follow `wiki/pages/schema.md`: log every change in `wiki/pages/log.md`; only humans make decisions (`wiki/pages/decision-log.md`).
 
-This folder is the landing page for appcollective.dev. The founding-app list, exclusions, and decisions live in the wiki. If a page and this file disagree, the wiki wins.
+## Notion is a published copy
+
+Notion (https://app.notion.com/p/4331f59942fe8157a261c07bf6d30271) is a reading copy built from `wiki/`, one way only: local → Notion.
+
+- Publish only when someone asks to update the wiki: `npm run wiki:publish`. It needs `NOTION_TOKEN` in a git-ignored `.env`. If the token is missing, stop and say so. Never invent one.
+- Never run the publish as part of `npm run build` or `npm test`.
+- Never edit Notion by hand. Anything changed there is overwritten on the next publish. Apps rows with no local record are moved to the Notion trash.
+
+## The site
+
+This folder is also the site for appcollective.dev. `src/build.mjs` builds it from the same wiki records. Blog posts are in `src/posts.mjs`. An app is on the site only when its record has a `site:` block and a post. `npm test` builds the site and runs the tests. Write the tests first.
 
 If there is any doubt about scope or approach, ask before editing.

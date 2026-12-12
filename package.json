@@ -2,11 +2,15 @@
   "name": "appcollective-site",
   "private": true,
   "type": "module",
-  "description": "Static site for appcollective.dev. Sources in src/, output at the repo root for GitHub Pages.",
+  "description": "Static site for appcollective.dev, built from the local wiki in wiki/. Sources in src/, output at the repo root for GitHub Pages.",
   "scripts": {
     "build": "node src/build.mjs",
     "og": "node src/og.mjs",
     "test": "node src/build.mjs && node --test tests/*.test.mjs",
-    "dev": "python3 -m http.server 8080"
+    "dev": "python3 -m http.server 8080",
+    "wiki:publish": "node --env-file-if-exists=.env src/publish-wiki.mjs"
+  },
+  "dependencies": {
+    "yaml": "^2.9.1"
   }
 }

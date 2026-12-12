@@ -26,7 +26,7 @@ h1{font:300 104px/0.98 'Space Grotesk',sans-serif;letter-spacing:-.035em;margin:
 <body><svg class="f" width="1200" height="630">${dots.join("")}</svg>
 <div class="c"><div class="l"><i></i>App Collective</div>
 <h1>${APPS.length} real apps.<br><em>Opened up.</em><br>Run together.</h1>
-<div class="b"><span>appcollective.dev</span><span>iOS · Android · macOS · Chrome · CLI</span></div></div></body></html>`;
+<div class="b"><span>appcollective.dev</span><span>iOS · Android · macOS · Web · Chrome</span></div></div></body></html>`;
 
 const dir = mkdtempSync(join(tmpdir(), "og-"));
 writeFileSync(join(dir, "og.html"), html);

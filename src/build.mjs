@@ -1,6 +1,6 @@
 // Static site generator for appcollective.dev. Writes HTML to the repo root (served by GitHub Pages).
 // Usage: node src/build.mjs
-import { writeFileSync, mkdirSync, readFileSync } from "node:fs";
+import { writeFileSync, mkdirSync, readFileSync, rmSync, copyFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { SITE, APPS, STEPS, PRINCIPLES, icon } from "./data.mjs";
@@ -15,6 +15,8 @@ const out = (path, content) => {
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, content);
 };
+const NUM = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen"];
+const count = NUM[APPS.length] || String(APPS.length);
 const ld = (obj) => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, "\\u003c")}</script>`;
 const ORG = { "@type": "Organization", "@id": `${SITE.origin}/#org`, name: SITE.name, url: `${SITE.origin}/`, logo: `${SITE.origin}/assets/favicon.svg`, sameAs: [SITE.discord] };
 const crumbs = (items) => ({
@@ -98,7 +100,7 @@ ${body}
     <div class="footer-grid">
       <div>
         <a class="brand" href="/">${MARK}<span>App Collective</span></a>
-        <p class="muted" style="margin-top:var(--space-4);max-width:34ch">${esc(SITE.tagline)} Open-source apps for iOS, Android, macOS, Chrome and the command line.</p>
+        <p class="muted" style="margin-top:var(--space-4);max-width:34ch">${esc(SITE.tagline)} Open-source apps for iOS, Android, macOS, the web and Chrome.</p>
       </div>
       <div><h4>Apps</h4><ul>${APPS.slice(0, 5).map((a) => `<li><a href="/apps/${a.slug}/">${esc(a.name)}</a></li>`).join("")}</ul></div>
       <div><h4>More apps</h4><ul>${APPS.slice(5).map((a) => `<li><a href="/apps/${a.slug}/">${esc(a.name)}</a></li>`).join("")}</ul></div>
@@ -152,8 +154,8 @@ function home() {
 <section class="hero">
   <div class="wrap">
     <span class="label">Open-source app collective</span>
-    <h1>${lines("Ten real apps.", "<em>Opened up.</em>", "Run together.")}</h1>
-    <p class="lede" data-reveal>App Collective takes working apps, from a Mac file finder to a festival map, and releases them as open source apps. Members maintain them, market them and decide together where they go next.</p>
+    <h1>${lines(`${count} real apps.`, "<em>Opened up.</em>", "Run together.")}</h1>
+    <p class="lede" data-reveal>App Collective takes working apps, from a festival map to a photo sketch app, and releases them as open source apps. Members maintain them, market them and decide together where they go next.</p>
     <div class="cta-row" data-reveal style="--i:1">
       <a class="btn btn-primary" href="${SITE.discord}">Join the Discord ${arrow}</a>
       <a class="btn btn-ghost" href="#apps">See the apps</a>
@@ -172,7 +174,7 @@ function home() {
 <section class="section" id="apps">
   <div class="wrap">
     <div class="head-row">
-      <div class="head"><span class="label">The apps</span><h2>Every one of them already runs.</h2><p>Phones, desktops, the browser and the command line. Each app has its own page with what it does, how it's built and how to help.</p></div>
+      <div class="head"><span class="label">The apps</span><h2>Every one of them already runs.</h2><p>Phones, desktops and the browser. Each app has its own page with what it does, how it's built and how to help.</p></div>
       <a class="btn btn-ghost" href="/apps/">All apps ${arrow}</a>
     </div>
     <div class="app-grid">${APPS.map(appCard).join("")}
@@ -222,7 +224,7 @@ ${ctaBand("Come build with us.", "Pick an app you would use, fix something that 
   out("/", layout({
     path: "/",
     title: "App Collective: Open Source Apps, Built and Run Together",
-    description: `${APPS.length} working apps for iOS, Android, macOS, Chrome and the command line, released as open source apps and run by a member-led collective.`,
+    description: `${APPS.length} working apps for iOS, Android, macOS, the web and Chrome, released as open source apps and run by a member-led collective.`,
     body, schema,
   }));
 }
@@ -251,7 +253,7 @@ ${ctaBand("Missing an app?", "Tell us what you'd like to see, or which of these 
   out("/apps/", layout({
     path: "/apps/",
     title: "Open Source Apps for iOS, Android, Mac & Chrome",
-    description: "Browse App Collective's open source apps: a Mac file finder, voice note transcription, a Chrome site blocker, a festival map, photo tools and more.",
+    description: "Browse App Collective's open source apps: a Chrome site blocker, a festival map, a story video maker, a snippet app and a photo to sketch app.",
     body,
     schema: graph(ORG, crumbs([["Home", "/"], ["Apps", "/apps/"]]), {
       "@type": "CollectionPage", name: "App Collective apps", url: url("/apps/"),
@@ -553,7 +555,7 @@ function brand() {
     <div class="theme-trio">${["lumen", "nomadra", "blend"].map((t) => `
       <div class="preview" data-theme="${t}">
         <span class="label">${THEME_INFO[t][0]}</span>
-        <h3>Ten real apps.</h3>
+        <h3>${count} real apps.</h3>
         <p style="color:var(--ink-soft)">${THEME_INFO[t][1]}</p>
         <div class="cta-row"><span class="btn btn-primary btn-sm">Primary</span><span class="btn btn-ghost btn-sm">Ghost</span></div>
       </div>`).join("")}
@@ -719,7 +721,7 @@ function blogIndex() {
     <nav aria-label="Breadcrumb"><ol class="crumbs" style="list-style:none;margin:0;padding:0;display:flex"><li><a href="/">Home</a></li><li aria-current="page">Blog</li></ol></nav>
     <span class="label" style="margin-top:var(--space-10)">Blog</span>
     <h1>The App Collective blog: practical guides from the apps</h1>
-    <p class="lede">One guide per app, written by the people building it. How to find files on a Mac, transcribe voice memos, block websites on Chrome, and more.</p>
+    <p class="lede">One guide per app, written by the people building it. How to block websites on Chrome, turn a photo into a sketch, make a story video, and more.</p>
   </div>
 </section>
 <section class="section" id="posts">
@@ -732,7 +734,7 @@ ${ctaBand("Write the next guide with us.", "Every app in the collective is open 
   out(path, layout({
     path,
     title: "App Collective Blog: Guides for Mac, iPhone and Chrome",
-    description: "The App Collective blog: practical guides from the apps, on finding files on Mac, transcribing voice memos, blocking websites and more.",
+    description: "The App Collective blog: practical guides from the apps, on blocking websites, turning photos into sketches, festival maps and more.",
     body,
     schema: graph(
       ORG,
@@ -839,6 +841,14 @@ ${PAGES.map(([p, n, d]) => `- [${n}](${url(p)}): ${d}`).join("\n")}
 `);
   out(".nojekyll", "");
 }
+
+// Generated output that depends on the wiki is rebuilt from scratch, so removed apps and posts disappear.
+for (const dir of ["apps", "blog", "assets/apps"]) rmSync(join(ROOT, dir), { recursive: true, force: true });
+for (const a of APPS)
+  if (a.shots) {
+    mkdirSync(join(ROOT, "assets/apps", a.slug), { recursive: true });
+    a.shots.files.forEach((f, k) => copyFileSync(join(a.shots.dir, f), join(ROOT, "assets/apps", a.slug, `${k + 1}.webp`)));
+  }
 
 home();
 appsIndex();

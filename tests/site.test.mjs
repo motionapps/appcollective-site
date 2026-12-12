@@ -12,28 +12,19 @@ const ORIGIN = "https://appcollective.dev";
 const read = (p) => readFileSync(join(ROOT, p), "utf8");
 
 // ---------- the spec ----------
+// Apps on the site: wiki records (wiki/apps/) that have a `site:` block. Roster decided 2026-12-12.
 const APPS = {
-  "hita": "mac file search",
-  "speech-to-text": "transcribe voice memos",
   "permanent-site-blocker": "block websites on chrome",
-  "snapbike": "bike repair",
-  "bokio-automation": "bokio",
-  "meta-ads": "meta ads api",
   "borderland-map": "the borderland",
   "brand-lab": "story video",
   "copy-quick": "copy and paste",
   "sketch-bench": "photo to sketch",
 };
 // App Store screenshots shown on app pages (only apps with a store listing).
-const SHOTS = { "speech-to-text": 4, "copy-quick": 2, "sketch-bench": 3, "brand-lab": 4, "borderland-map": 1 };
+const SHOTS = { "copy-quick": 2, "sketch-bench": 3, "brand-lab": 4, "borderland-map": 1 };
 // One blog post per app: [post slug, target keyword from OpenSEO research, US/en, 2026-12-11].
 const POSTS = {
-  "hita": ["how-to-find-files-on-mac", "find files on mac"],
-  "speech-to-text": ["how-to-transcribe-voice-memos", "transcribe voice memos"],
   "permanent-site-blocker": ["how-to-block-websites-on-chrome", "how to block websites on chrome"],
-  "snapbike": ["bike-repair-cost", "bike repair cost"],
-  "bokio-automation": ["automate-bookkeeping-bokio", "automate bookkeeping"],
-  "meta-ads": ["meta-marketing-api-guide", "meta marketing api"],
   "borderland-map": ["borderland-festival-map", "borderland festival"],
   "brand-lab": ["story-video-maker-guide", "story video maker"],
   "copy-quick": ["clipboard-manager-iphone", "clipboard manager"],
@@ -50,7 +41,12 @@ const PAGES = {
   "/contribute/": "contribute to open source",
   "/brand/": "brand guidelines",
 };
-const EXCLUDED = ["Barcode Scanner", "kategoribilder", "anytype", "find-skill", "inleverans", "skyltskapare", "butikskollen"];
+// Removed from the collective 2026-12-12 (plus older exclusions).
+const REMOVED = { "hita": "Hita", "speech-to-text": "SpeechToText", "snapbike": "SnapBike", "bokio-automation": "Bokio", "meta-ads": "meta-ads" };
+const REMOVED_POSTS = ["how-to-find-files-on-mac", "how-to-transcribe-voice-memos", "bike-repair-cost", "automate-bookkeeping-bokio", "meta-marketing-api-guide"];
+// In the wiki but not on the site until they have site text and a post.
+const WIKI_ONLY = ["my-private-diary", "quick-reminder", "photos-in-maps", "climbing-grades", "pexture", "collage-collection", "color-rise", "slog"];
+const EXCLUDED = [...Object.values(REMOVED), "Breathing App", "Breathwork", "Barcode Scanner", "kategoribilder", "anytype", "find-skill", "inleverans", "skyltskapare", "butikskollen"];
 const THEMES = ["lumen", "nomadra", "blend"];
 const TOKENS = ["--bg", "--surface", "--ink", "--ink-soft", "--line", "--accent", "--accent-strong", "--on-accent", "--font-display", "--font-body", "--font-label", "--r-card", "--r-control", "--dot"];
 
@@ -163,6 +159,13 @@ describe("content rules from the wiki", () => {
   test("excluded apps never appear", () => {
     for (const [p, s] of Object.entries(html))
       for (const name of EXCLUDED) assert.ok(!s.toLowerCase().includes(name.toLowerCase()), `${name} on ${p}`);
+  });
+  test("removed and wiki-only apps have no pages, posts or images", () => {
+    for (const slug of [...Object.keys(REMOVED), ...WIKI_ONLY]) {
+      assert.ok(!existsSync(join(ROOT, "apps", slug)), `apps/${slug}`);
+      assert.ok(!existsSync(join(ROOT, "assets/apps", slug)), `assets/apps/${slug}`);
+    }
+    for (const post of REMOVED_POSTS) assert.ok(!existsSync(join(ROOT, "blog", post)), `blog/${post}`);
   });
   test("no links to private repos and no invented store badges", () => {
     for (const [p, s] of Object.entries(html)) {
@@ -356,7 +359,7 @@ describe("performance budget", () => {
     for (const p of Object.keys(PAGES)) assert.ok(size(fileFor(p)) < 60 * 1024, p);
   });
   test("no leftover build artefacts at the root", () => {
-    const allowed = new Set(["index.html", "404.html", "sitemap.xml", "robots.txt", "llms.txt", "CNAME", "AGENTS.md", "package.json", "README.md", ".nojekyll", ".gitignore", ".git", ".DS_Store", "apps", "manifesto", "governance", "contribute", "brand", "assets", "src", "tests", "webpage", "blog", "App Collevtive Light paper.txt"]);
+    const allowed = new Set(["index.html", "404.html", "sitemap.xml", "robots.txt", "llms.txt", "CNAME", "AGENTS.md", "package.json", "README.md", ".nojekyll", ".gitignore", ".git", ".DS_Store", "apps", "manifesto", "governance", "contribute", "brand", "assets", "src", "tests", "webpage", "blog", "wiki", "node_modules", "package-lock.json", ".env", "App Collevtive Light paper.txt", "appcollective.code-workspace"]);
     for (const f of readdirSync(ROOT)) assert.ok(allowed.has(f), `unexpected ${f}`);
   });
 });
