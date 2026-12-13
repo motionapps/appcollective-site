@@ -66,11 +66,13 @@ exists on App Store Connect, straight through the API. It never uploads
 descriptions, keywords, marketing URLs or screenshots. Skip this step if
 `verify_auth` shows the right notes already.
 
-It also runs `store_info`, which sets the same support URL
-(`https://appcollective.dev`, every language) and copyright
-(`<year> App Collective`) on every app. Run it on its own with
-`fastlane store_info app:<slug>`. The values are constants at the top of the
-Fastfile.
+It also runs `store_info`, which sets in every language the support URL
+(`https://appcollective.dev`), the marketing URL (the app's own page,
+`https://appcollective.dev/apps/<slug>/`) and the copyright
+(`<year> App Collective`). Run it on its own with `fastlane store_info app:<slug>`,
+or for every iOS app with `fastlane store_info_all`. It only changes an
+editable version, including one waiting for review. When the local project
+can't be detected it matches the App Store Connect app by name.
 
 Before submitting, App Store Connect may also ask for the age rating
 questionnaire, App Privacy answers or export compliance. Fill these in through

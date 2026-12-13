@@ -31,6 +31,8 @@ REPO_ROOT = File.expand_path("..", __dir__)
 # Same for every app. Set on the editable version by store_info, which
 # release_notes also runs.
 SUPPORT_URL = "https://appcollective.dev"
+# Marketing URL is the app's own page on the site.
+def marketing_url_for(slug) = "https://appcollective.dev/apps/#{slug}/"
 COPYRIGHT   = "#{Time.now.year} App Collective"
 
 platform :ios do
@@ -89,17 +91,42 @@ platform :ios do
     store_info(options)
   end
 
-  desc "Set the support URL (every language) and copyright on the editable version"
+  desc "Set support URL, marketing URL (every language) and copyright on the editable version"
   lane :store_info do |options|
-    cfg = app_config(options)
-    app = find_asc_app(cfg)
+    # Only needs the App Store Connect app, so fall back to matching it by
+    # name when the local Xcode project can't be detected.
+    cfg, app =
+      begin
+        c = app_config(options)
+        [c, find_asc_app(c)]
+      rescue FastlaneCore::Interface::FastlaneError => e
+        [{ slug: options[:app].to_s }, find_asc_app_by_name(options[:app].to_s, e)]
+      end
     edit = app.get_edit_app_store_version(platform: Spaceship::ConnectAPI::Platform::IOS)
     UI.user_error!("No editable version for #{cfg[:slug]}. Run release_notes first.") if edit.nil?
 
+    marketing = marketing_url_for(cfg[:slug])
     edit.update(attributes: { copyright: COPYRIGHT })
     locs = edit.get_app_store_version_localizations
-    locs.each { |l| l.update(attributes: { support_url: SUPPORT_URL }) }
-    UI.success("#{edit.version_string}: copyright #{COPYRIGHT.inspect}, support URL #{SUPPORT_URL} in #{locs.size} languages")
+    locs.each { |l| l.update(attributes: { support_url: SUPPORT_URL, marketing_url: marketing }) }
+    UI.success("#{cfg[:slug]} #{edit.version_string} (#{edit.app_store_state}): copyright #{COPYRIGHT.inspect}, " \
+               "support #{SUPPORT_URL}, marketing #{marketing} in #{locs.size} languages")
+  end
+
+  desc "Run store_info for every iOS app in wiki/apps; reports apps it could not update"
+  lane :store_info_all do
+    slugs = Dir.children(File.join(REPO_ROOT, "wiki", "apps")).sort.select do |slug|
+      front = File.read(File.join(REPO_ROOT, "wiki", "apps", slug, "index.md"))[/\A---\n(.*?)\n---/m, 1]
+      Array((YAML.safe_load(front)["properties"] || {})["Platform"]).include?("iOS")
+    end
+    failed = {}
+    slugs.each do |slug|
+      store_info(app: slug)
+    rescue StandardError => e
+      failed[slug] = e.message.lines.first.to_s.strip
+    end
+    failed.each { |slug, msg| UI.important("#{slug}: #{msg}") }
+    UI.success("Updated #{slugs.size - failed.size}/#{slugs.size} apps")
   end
 
   desc "Archive the app and upload the binary to App Store Connect / TestFlight"
@@ -154,9 +181,10 @@ platform :ios do
   # --- app lookup ------------------------------------------------------------
 
   def app_config(options)
-    return @app_config if @app_config
-
     slug = options[:app].to_s
+    @app_configs ||= {}
+    return @app_configs[slug] if @app_configs[slug]
+
     record = File.join(REPO_ROOT, "wiki", "apps", slug, "index.md")
     if slug.empty? || !File.file?(record)
       apps = Dir.children(File.join(REPO_ROOT, "wiki", "apps")).sort
@@ -193,7 +221,7 @@ platform :ios do
                  .find { |s| s["PRODUCT_TYPE"] == "com.apple.product-type.application" }
     UI.user_error!("No iOS application target in scheme #{scheme}") unless target
 
-    @app_config = {
+    cfg = {
       slug: slug,
       folder: folder,
       project: project,
@@ -202,8 +230,8 @@ platform :ios do
       version: target["MARKETING_VERSION"],
       catalyst: target["SUPPORTS_MACCATALYST"] == "YES"
     }
-    UI.message("App: #{@app_config.map { |k, v| "#{k}=#{v}" }.join(', ')}")
-    @app_config
+    UI.message("App: #{cfg.map { |k, v| "#{k}=#{v}" }.join(', ')}")
+    @app_configs[slug] = cfg
   end
 
   def find_asc_app(cfg)
@@ -211,6 +239,19 @@ platform :ios do
     app = Spaceship::ConnectAPI::App.find(cfg[:bundle_id])
     UI.user_error!("API key works but cannot see #{cfg[:bundle_id]}") if app.nil?
     app
+  end
+
+  def find_asc_app_by_name(slug, original_error)
+    require "spaceship"
+    record = File.join(REPO_ROOT, "wiki", "apps", slug, "index.md")
+    raise original_error unless File.file?(record)
+    name = YAML.safe_load(File.read(record)[/\A---\n(.*?)\n---/m, 1]).dig("properties", "Name").to_s
+    key = name.sub(/\s*\(.*\)\s*\z/, "").downcase
+    @all_asc_apps ||= Spaceship::ConnectAPI::App.all
+    matches = @all_asc_apps.select { |a| a.name.downcase.start_with?(key) }
+    UI.user_error!("No unique App Store Connect app named like #{name.inspect}: #{matches.map(&:name).inspect}") unless matches.size == 1
+    UI.message("#{slug}: matched App Store Connect app #{matches.first.name.inspect} (#{matches.first.bundle_id}) by name")
+    matches.first
   end
 
   # Lowest build number not yet taken for this version on App Store Connect.
