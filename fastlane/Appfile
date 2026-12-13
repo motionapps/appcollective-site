@@ -1,0 +1,3 @@
+# No app_identifier: every lane is told which app with app:<slug>.
+team_id("HCFV6HK8YX")       # Developer Portal team id
+itc_team_id("119067709")     # App Store Connect team id

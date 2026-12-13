@@ -4,3 +4,5 @@
 !llms.txt
 .env
 node_modules/
+build/
+fastlane/report.xml
