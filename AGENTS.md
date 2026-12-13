@@ -19,3 +19,7 @@ Notion (https://app.notion.com/p/4331f59942fe8157a261c07bf6d30271) is a reading 
 This folder is also the site for appcollective.dev. `src/build.mjs` builds it from the same wiki records. Blog posts are in `src/posts.mjs`. An app is on the site only when its record has a `site:` block and a post. `npm test` builds the site and runs the tests. Write the tests first.
 
 If there is any doubt about scope or approach, ask before editing.
+
+## Better Flow
+
+A daily improvement run: `.claude/skills/better-flow/SKILL.md`, started by `scripts/better-flow.sh`. Its records are in `wiki/better-flow/`, which is not published to Notion.

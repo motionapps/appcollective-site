@@ -9,6 +9,8 @@
 #   fastlane upload_build  app:climbing-grades [build:3]
 #   fastlane release       app:climbing-grades [notes:...]
 #   fastlane store_info    app:climbing-grades   # support URL + copyright
+#   fastlane listing       app:climbing-grades locale:en-US subtitle:"..."   # one listing field
+#   fastlane submit_review app:climbing-grades   # attach the newest build, submit
 #
 # Optional overrides when auto-detection picks wrong:
 #   project:"Name.xcodeproj" scheme:"Name"
@@ -17,8 +19,8 @@
 # xcodebuild, release notes go straight to App Store Connect through the API,
 # and build output lands in appcollective/build/<slug>/.
 #
-# Never submits for review. Never uploads descriptions, keywords, URLs or
-# screenshots.
+# Only listing and submit_review change the store listing or submit for
+# review; the Better Flow skill (.claude/skills/better-flow) uses them.
 
 require "yaml"
 require "json"
@@ -170,6 +172,58 @@ platform :ios do
       run_precheck_before_submit: false,
       force: true
     )
+  end
+
+  desc "Set one listing field (subtitle, keywords, promotional_text, description) for one locale on the editable version"
+  lane :listing do |options|
+    cfg = app_config(options)
+    app = find_asc_app(cfg)
+    locale = options[:locale] || UI.user_error!("Pass locale:, e.g. locale:en-US")
+    fields = %i[subtitle keywords promotional_text description].select { |f| options.key?(f) }
+    UI.user_error!("Pass exactly one of subtitle:, keywords:, promotional_text:, description:") unless fields.size == 1
+    field = fields.first
+    value = options[field].to_s
+
+    if field == :subtitle
+      info = app.fetch_edit_app_info || UI.user_error!("No editable app info for #{cfg[:slug]}. Run release_notes first.")
+      loc = info.get_app_info_localizations.find { |l| l.locale == locale } || UI.user_error!("No #{locale} app info localization")
+      UI.message("subtitle (#{locale}): #{loc.subtitle.inspect} -> #{value.inspect}")
+      loc.update(attributes: { subtitle: value })
+    else
+      edit = app.get_edit_app_store_version(platform: Spaceship::ConnectAPI::Platform::IOS)
+      UI.user_error!("No editable version for #{cfg[:slug]}. Run release_notes first.") if edit.nil?
+      loc = edit.get_app_store_version_localizations.find { |l| l.locale == locale } || UI.user_error!("No #{locale} version localization")
+      UI.message("#{field} (#{locale}): #{loc.send(field).inspect} -> #{value.inspect}")
+      loc.update(attributes: { field => value })
+    end
+    UI.success("#{cfg[:slug]}: #{field} set for #{locale}")
+  end
+
+  desc "Wait for the newest build of the editable version to be valid, attach it and submit for review"
+  lane :submit_review do |options|
+    cfg = app_config(options)
+    app = find_asc_app(cfg)
+    platform = Spaceship::ConnectAPI::Platform::IOS
+    edit = app.get_edit_app_store_version(platform: platform)
+    UI.user_error!("No editable version for #{cfg[:slug]}") if edit.nil?
+
+    build = nil
+    60.times do
+      build = Spaceship::ConnectAPI::Build.all(app_id: app.id, version: edit.version_string)
+                                          .max_by { |b| b.version.to_i }
+      break if build && build.processing_state == "VALID"
+      UI.user_error!("Build #{build.version} is #{build.processing_state}") if build && build.processing_state == "INVALID"
+      UI.message("Waiting for build of #{edit.version_string} (#{build&.processing_state || 'none yet'})")
+      sleep(30)
+    end
+    UI.user_error!("No valid build for #{edit.version_string} after 30 minutes") unless build && build.processing_state == "VALID"
+
+    edit.select_build(build_id: build.id)
+    submission = app.get_ready_review_submission(platform: platform, includes: "items") ||
+                 app.create_review_submission(platform: platform)
+    submission.add_app_store_version_to_review_items(app_store_version_id: edit.id) if submission.items.to_a.empty?
+    submission.submit_for_review
+    UI.success("#{cfg[:slug]} #{edit.version_string} (#{build.version}) submitted for review")
   end
 
   desc "release_notes + upload_build"

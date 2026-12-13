@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "ios-code-audit": {
+      "commit": "34edb296a150915f8fcca69f27543af0c231c616",
+      "computedHash": "58a34b03e7f5038bcef66b7874895b28cd0bb724055508dd38bf50331ccdc703",
+      "skillPath": "SKILL.md",
+      "source": "jazzychad/ios-code-audit",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

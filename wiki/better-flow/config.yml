@@ -1,0 +1,14 @@
+# Better Flow settings. See .claude/skills/better-flow/SKILL.md.
+
+# Saturday and Sunday: run with Claude Code instead of the Cursor CLI.
+# If Claude has hit its usage limit, the run falls back to Cursor.
+weekend_use_claude: false
+
+# Model for the Cursor CLI runs (list them with: cursor-agent models).
+cursor_model: grok-4.7-high
+
+# Days between a change going live and its check.
+check_after_days: 28
+
+# Parts the daily run must skip: app slugs from wiki/apps/, or "site".
+exclude: []
