@@ -30,6 +30,6 @@ The audit (`ios-code-audit` skill, done inline: about 2,300 live lines):
 - Medium: the star (compare favourite) is restored from the wrong list (§5.2), the watch gets data only while reachable (§5.3), the slider reads without a guard (§5.4), a Fabric API key with Crashlytics and MoPub kits is still in Info.plist (§6.2), there are no accessibility labels (§8.1), 14 Dropbox conflict copies are tracked in git (§9.1), there are unlinked Fabric frameworks (§9.2), and scale ids are loose integers (§9.6).
 - The report is in the app folder and not committed. The app repo has no remote.
 
-Next for this part: a `code-fix` for §5.1 or §6.1. It ships with the release after 1.5.
+Update, later on 2026-12-13: on request, every finding was fixed in one go, outside the daily run (app repo commit `8ce15ad` on master, not pushed). Each finding in `CODE_AUDIT.md` now has a Status line. With no open Critical or High finding left, a `code-fix` is not allowed for this part until the next audit. The fixes ship with the release after 1.5.
 
 Setup: Climbing Grades is already tracked in ASO Atlas (id 6533, App Store Connect data connected).
