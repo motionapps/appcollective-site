@@ -8,6 +8,7 @@
 #   fastlane release_notes app:climbing-grades [notes:"- Bugfixes"] [version:1.5]
 #   fastlane upload_build  app:climbing-grades [build:3]
 #   fastlane release       app:climbing-grades [notes:...]
+#   fastlane store_info    app:climbing-grades   # support URL + copyright
 #
 # Optional overrides when auto-detection picks wrong:
 #   project:"Name.xcodeproj" scheme:"Name"
@@ -26,6 +27,11 @@ require "shellwords"
 default_platform(:ios)
 
 REPO_ROOT = File.expand_path("..", __dir__)
+
+# Same for every app. Set on the editable version by store_info, which
+# release_notes also runs.
+SUPPORT_URL = "https://appcollective.dev"
+COPYRIGHT   = "#{Time.now.year} App Collective"
 
 platform :ios do
   before_all do
@@ -79,6 +85,21 @@ platform :ios do
     locs = edit.get_app_store_version_localizations
     locs.each { |l| l.update(attributes: { whats_new: notes }) }
     UI.success("Release notes for #{version} set in #{locs.size} languages: #{locs.map(&:locale).sort.join(', ')}")
+
+    store_info(options)
+  end
+
+  desc "Set the support URL (every language) and copyright on the editable version"
+  lane :store_info do |options|
+    cfg = app_config(options)
+    app = find_asc_app(cfg)
+    edit = app.get_edit_app_store_version(platform: Spaceship::ConnectAPI::Platform::IOS)
+    UI.user_error!("No editable version for #{cfg[:slug]}. Run release_notes first.") if edit.nil?
+
+    edit.update(attributes: { copyright: COPYRIGHT })
+    locs = edit.get_app_store_version_localizations
+    locs.each { |l| l.update(attributes: { support_url: SUPPORT_URL }) }
+    UI.success("#{edit.version_string}: copyright #{COPYRIGHT.inspect}, support URL #{SUPPORT_URL} in #{locs.size} languages")
   end
 
   desc "Archive the app and upload the binary to App Store Connect / TestFlight"
