@@ -264,7 +264,10 @@ platform :ios do
       end
 
     schemes = Dir.glob(File.join(project, "xc{shared,user}data", "**", "*.xcscheme")).map { |s| File.basename(s, ".xcscheme") }.uniq
-    scheme = options[:scheme] || (schemes.include?(File.basename(project, ".xcodeproj")) ? File.basename(project, ".xcodeproj") : nil)
+    shared = Dir.glob(File.join(project, "xcshareddata", "xcschemes", "*.xcscheme")).map { |s| File.basename(s, ".xcscheme") }
+    scheme = options[:scheme] ||
+             (schemes.include?(File.basename(project, ".xcodeproj")) ? File.basename(project, ".xcodeproj") : nil) ||
+             (shared.size == 1 ? shared.first : nil)
     UI.user_error!("Could not pick a scheme from #{schemes.inspect}. Pass scheme:") unless scheme
 
     settings = Fastlane::Actions.sh(
