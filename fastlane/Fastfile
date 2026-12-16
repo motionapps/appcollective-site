@@ -79,7 +79,10 @@ platform :ios do
     edit = app.get_edit_app_store_version(platform: Spaceship::ConnectAPI::Platform::IOS)
     if edit.nil?
       UI.message("Creating App Store version #{version}")
-      app.create_app_store_version(version_string: version, platform: Spaceship::ConnectAPI::Platform::IOS)
+      Spaceship::ConnectAPI.post_app_store_version(
+        app_id: app.id,
+        attributes: { versionString: version, platform: Spaceship::ConnectAPI::Platform::IOS }
+      )
       edit = app.get_edit_app_store_version(platform: Spaceship::ConnectAPI::Platform::IOS)
     elsif edit.version_string != version
       UI.message("Renaming editable version #{edit.version_string} -> #{version}")
@@ -172,6 +175,16 @@ platform :ios do
       run_precheck_before_submit: false,
       force: true
     )
+
+    set_export_compliance(cfg, version, build)
+  end
+
+  desc "Answer export compliance (no non-exempt encryption) for one build, e.g. build:2"
+  lane :export_compliance do |options|
+    cfg = app_config(options)
+    version = (options[:version] || cfg[:version]).to_s
+    build = options[:build] || UI.user_error!("Pass build:, e.g. build:2")
+    set_export_compliance(cfg, version, build.to_s)
   end
 
   desc "Set one listing field (subtitle, keywords, promotional_text, description) for one locale on the editable version"
@@ -309,6 +322,30 @@ platform :ios do
     UI.user_error!("No unique App Store Connect app named like #{name.inspect}: #{matches.map(&:name).inspect}") unless matches.size == 1
     UI.message("#{slug}: matched App Store Connect app #{matches.first.name.inspect} (#{matches.first.bundle_id}) by name")
     matches.first
+  end
+
+  # Answers "Missing Compliance" so the build can go to testers: every app in
+  # the collective uses only exempt encryption (HTTPS through Apple's APIs).
+  # Waits for processing, because App Store Connect only takes the answer then.
+  # An answer already given (in App Store Connect or by an Info.plist key) is kept.
+  def set_export_compliance(cfg, version, build_number)
+    app = find_asc_app(cfg)
+    build = nil
+    60.times do
+      build = Spaceship::ConnectAPI::Build.all(app_id: app.id, version: version, build_number: build_number).first
+      break if build && build.processing_state != "PROCESSING"
+      UI.message("Waiting for #{version} (#{build_number}) to finish processing (#{build&.processing_state || 'not visible yet'})")
+      sleep(30)
+    end
+    UI.user_error!("#{version} (#{build_number}) still processing after 30 minutes. Run: fastlane export_compliance app:#{cfg[:slug]} build:#{build_number}") unless build && build.processing_state != "PROCESSING"
+    UI.user_error!("#{version} (#{build_number}) is #{build.processing_state}") unless build.processing_state == "VALID"
+
+    unless build.uses_non_exempt_encryption.nil?
+      UI.message("Export compliance already answered for #{version} (#{build_number}): uses non-exempt encryption = #{build.uses_non_exempt_encryption}")
+      return
+    end
+    Spaceship::ConnectAPI.patch_builds(build_id: build.id, attributes: { usesNonExemptEncryption: false })
+    UI.success("Export compliance set for #{version} (#{build_number}): no non-exempt encryption")
   end
 
   # Lowest build number not yet taken for this version on App Store Connect.

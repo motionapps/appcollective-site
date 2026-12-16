@@ -11,4 +11,4 @@ cursor_model: grok-4.7-high
 check_after_days: 28
 
 # Parts the daily run must skip: app slugs from wiki/apps/, or "site".
-exclude: []
+exclude: [borderland-map, permanent-site-blocker]

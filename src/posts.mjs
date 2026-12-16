@@ -1,4 +1,4 @@
-// Blog posts for appcollective.dev: one per app.
+// Blog posts for appcollective.dev: one per app (`app`), plus posts about the collective itself (`about`: the page they point to).
 // Target keywords come from OpenSEO research (US / English, 2026-12-11):
 // each post aims at an informational query near its app, and links back to the app page.
 // Body strings are trusted HTML (we write them); everything else is escaped by the build.
@@ -6,8 +6,177 @@
 
 const DATE = "2026-12-11";
 const DATE2 = "2026-12-12";
+const DATE3 = "2026-12-15";
 
 export const POSTS = [
+  // ------------------------------------------------------------------ The collective (no app)
+  {
+    about: "governance",
+    slug: "dao-for-apps",
+    keyword: "dao for apps",
+    keywords: ["dao for apps", "what is a dao", "app dao", "community owned apps"],
+    date: DATE3,
+    title: "A DAO for Apps: Let the People Who Use Them Steer",
+    description: "What a DAO for apps could look like: how builders and users share decisions, why App Collective starts small, and how you can have a say from the beginning.",
+    h1: "A DAO for apps: what if the people who use them could steer?",
+    lede: "Most apps are run by one company, and you find out what it decided when the update lands. We want to build a DAO for apps: a group where the people who make, test and use the software decide together where it goes.",
+    sections: [
+      {
+        h2: "You have probably lost an app you loved",
+        body: [
+          "It happens quietly. The updates slow down. A feature you relied on disappears. One day the app will not open on your new phone, and there is nobody to ask. You may have used it every day for years, but you never had a say.",
+          "The maker often did not want that ending either. Many small apps are one person’s evening project, and evenings run out. The app still has users who care and a maker who cares. What it lacks is a way for them to carry it together.",
+        ],
+      },
+      {
+        h2: "What a DAO is, without the jargon",
+        body: [
+          "DAO stands for decentralised autonomous organisation. Put simply, it is a group that makes decisions together under rules everyone can read. Many DAOs record their votes and their money on a blockchain, so anyone can check what was decided and where the funds went.",
+          "The technology gets the headlines, but the useful part is older than any blockchain. Housing co-ops, sports clubs and associations have shared decisions for generations. A DAO brings that idea to people who may never meet in the same room, which is how a lot of software gets made.",
+        ],
+      },
+      {
+        h2: "What members of a DAO for apps could decide",
+        body: [
+          "Apps are a good fit for shared decisions, because the choices are concrete and everyone can see the result on their own screen. These are the kinds of questions we want members to settle:",
+          {
+            ul: [
+              "<strong>What gets built next.</strong> Should the next release bring a new feature, or fix the three bugs everyone complains about?",
+              "<strong>Which apps join.</strong> Does a new app fit, and is there someone willing to look after it?",
+              "<strong>Which apps retire.</strong> When is it kinder to close an app properly than to let it fade?",
+              "<strong>How money is used.</strong> If there are donations, grants or app revenue, what should they pay for?",
+            ],
+          },
+          "Not every decision needs a vote. Nobody wants a referendum on a typo. Votes are for direction, and the people doing the work need room to get on with it.",
+        ],
+      },
+      {
+        h2: "Where we are today",
+        body: [
+          "App Collective is not a DAO yet, and we would rather say so than sell you a finished story. Today a founder steward makes the calls, and anyone can make a proposal in the Discord. We plan to hand over power in three stages:",
+          {
+            ol: [
+              "<strong>Now: a founder steward.</strong> One person is responsible, ideas come from everyone, and decisions are written down with their reasons.",
+              "<strong>Next: member signals.</strong> Contributors earn a vote by contributing. Votes are held off-chain, and the steward carries out the result.",
+              "<strong>Later: a DAO with a legal home.</strong> Votes become binding, and a legal entity owned by the collective holds the apps and any funds.",
+            ],
+          },
+          "The full plan, including the parts that are still open, is on the <a href=\"/governance/\">governance page</a>. The legal step is waiting on tax advice, so we are not putting a date on it.",
+        ],
+      },
+      {
+        h2: "Why we are not starting with a token",
+        body: [
+          "Plenty of projects launch a token first and look for something useful to do with it later. We are going the other way. The collective starts with <a href=\"/apps/\">13 real apps</a>, from a climbing grade converter to a private diary.",
+          "There is no token. We have not decided whether one is needed at all, since membership could simply be earned by contributing. If there ever is one, the plan is that it will be earned or airdropped, never sold. Influence should come from caring about the apps, not from having the deepest pockets.",
+        ],
+      },
+      {
+        h2: "Why join before everything is settled?",
+        body: [
+          "Because this is when your opinion counts the most. Once the rules are written, joining means accepting them. Right now you can help write them. How does someone earn a vote? What should need a vote in the first place? What should the founder never be able to decide alone? These questions are open, and good answers will come from people who have used, built or lost an app they cared about.",
+          "You do not need to know anything about crypto, and you do not need to write code. If you can explain what annoys you about an app, you already have something to bring.",
+        ],
+      },
+      {
+        h2: "Have a say from day one",
+        body: [
+          {
+            ol: [
+              "<strong>Pick an app.</strong> Browse <a href=\"/apps/\">the collection</a> and find one you would actually use.",
+              "<strong>Join the Discord.</strong> Say hello, and tell us what you would change first.",
+              "<strong>Make a proposal.</strong> A few sentences are enough: what should change, who it helps, and why it matters.",
+            ],
+          },
+          "Want to know what the work itself looks like? Read <a href=\"/blog/how-to-grow-an-app-together/\">how to grow an app together</a>. Good apps deserve more than one tired maker, and the people who use them deserve more than a release note.",
+        ],
+      },
+    ],
+    faq: [
+      ["What is a DAO for apps?", "A group where the people who build and use a set of apps decide together what gets built, which apps join and how any money is used, under rules everyone can read."],
+      ["Is App Collective a DAO today?", "Not yet. A founder steward makes the decisions now. The plan is to move to member votes, and later to a DAO with a legal entity behind it."],
+      ["Do I need to buy anything to join?", "No. There is no token and nothing to buy. You can join the Discord and make proposals today."],
+      ["Do I need to understand crypto?", "No. The first member votes are planned to be off-chain, and the discussions are about apps, not blockchains."],
+    ],
+  },
+  {
+    about: "contribute",
+    slug: "how-to-grow-an-app-together",
+    keyword: "how to grow an app",
+    keywords: ["how to grow an app", "grow an app without a budget", "indie app marketing", "app community"],
+    date: DATE3,
+    title: "How to Grow an App Together, Not Alone",
+    description: "How to grow an app when you have no marketing budget: share the audience, the tools and the work. See how App Collective does it, and where you can fit in.",
+    h1: "How to grow an app together when growing it alone isn’t working",
+    lede: "Search for how to grow an app and you get a to-do list for a whole department: store listings, content, social media, support, updates. Many indie apps have one person. We think the answer is to stop growing apps one at a time.",
+    sections: [
+      {
+        h2: "Building the app was only half the job",
+        body: [
+          "You ship it. Friends download it, and a few strangers do too. Then the graph goes flat, and you learn that making something good and getting it found are two different jobs.",
+          "So you try to do both. You rewrite the store listing on Monday, fix a crash on Tuesday, and promise yourself a blog post by the weekend. Each task is small. Together they are endless, and they all land on the same person. Plenty of good apps stall here, and it has little to do with how good they are.",
+        ],
+      },
+      {
+        h2: "How to grow an app with other apps",
+        body: [
+          "Now picture the same work spread over many apps. A guide that brings a reader to one app can introduce them to the next. A release script written once can ship all of them. A lesson learned on one store listing can be tried on another the same week.",
+          "That is the idea behind App Collective. There are <a href=\"/apps/\">13 apps</a> here under one roof, and each one should make the others a little easier to find, fix and improve. Three things are worth sharing.",
+        ],
+      },
+      {
+        h2: "1. Share the audience",
+        body: [
+          "Someone who wants to <a href=\"/blog/turn-photo-into-sketch/\">turn a photo into a sketch</a> may also want to <a href=\"/blog/how-to-make-a-collage-on-iphone/\">make a collage</a> or <a href=\"/blog/how-to-add-text-to-a-photo-on-iphone/\">add text to a picture</a>. On their own, those are three small apps competing for attention. Side by side, they can send visitors to each other.",
+          "That is why every app here has its own page and its own guide, and why each app page points to others in the collection. We write guides that answer a real question first and mention the app second. If the guide helps, the visit was worth it even without a download.",
+        ],
+      },
+      {
+        h2: "2. Share the tools",
+        body: [
+          "Much of the work of running an app is the same for every app. Building, uploading and writing release notes in many languages takes a similar effort whether you have ten users or ten thousand. So we set up one release process for all our iOS apps instead of one for each.",
+          "We have also started a steady improvement routine. It takes one app, or this website, at a time and makes one change. Where the effect can be measured, we check the numbers about four weeks later. It is early, and most of the work so far has been code reviews and fixes, so we have no growth figures to show off yet. The point is the habit: small changes, written down, so that every app can learn from the last one.",
+        ],
+      },
+      {
+        h2: "3. Share the work",
+        body: [
+          "No one is good at everything. The person who can track down a crash may dread writing a store description. Someone else writes a lovely one in ten minutes but has never opened a code editor. Alone, each of them is stuck. Together, they can ship.",
+          "Here are some of the ways people can help an app grow:",
+          {
+            ul: [
+              "<strong>Use it and be honest.</strong> Tell us where you got confused. That is hard for makers to see for themselves.",
+              "<strong>Translate it.</strong> A natural sentence in your own language can open an app to a whole new group of people.",
+              "<strong>Design it.</strong> Better icons, clearer screens and stronger screenshots all help.",
+              "<strong>Write about it.</strong> Suggest a guide, or correct one of ours.",
+              "<strong>Build it.</strong> The code is being cleaned up and will be released app by app. The <a href=\"/contribute/\">contribute page</a> explains how it will work.",
+            ],
+          },
+        ],
+      },
+      {
+        h2: "What you get out of it",
+        body: [
+          "We will not promise you a salary or a share of a fortune. What you can get is real work on real apps, with people who care about the result. You can try design if you are a developer, or marketing if you are a designer. You can point at something in an app store and say: I helped make that better.",
+          "You also get a voice. We plan for contributors to earn a vote on where the apps go, and in time to run the whole thing as a member-led organisation. Read <a href=\"/blog/dao-for-apps/\">what a DAO for apps could look like</a> to see where that is heading.",
+        ],
+      },
+      {
+        h2: "Start with one small thing",
+        body: [
+          "You do not have to adopt an app or clear your calendar. Choose one app from the collection, use it for a few minutes, and write down the first thing you would improve. Then bring it to the Discord. That one note is a contribution, and many good changes begin that way.",
+          "One person can build an app. Growing it is a lot more fun with company.",
+        ],
+      },
+    ],
+    faq: [
+      ["How do you grow an app without a marketing budget?", "Share the load. Write guides that answer real questions, let related apps point to each other, reuse the same tools, and invite users to test, translate and suggest improvements."],
+      ["Do I need to be a developer to help?", "No. Testing, design, translation, writing and honest feedback are all real contributions."],
+      ["Is the source code public yet?", "Not yet. The apps are being cleaned up and will be opened one by one. Join the Discord to hear when each one is released."],
+      ["Do contributors get paid?", "No, there is no paid programme today. The plan is for contributors to earn a vote in how the collective is run."],
+    ],
+  },
+
   // ------------------------------------------------------------------ Permanent Site Blocker
   {
     app: "permanent-site-blocker",

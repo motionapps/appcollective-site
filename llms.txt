@@ -18,7 +18,9 @@
 - [Quick Reminder](https://appcollective.dev/apps/quick-reminder/): Set alarms and reminders fast, all in one place, with simple gestures.
 - [Sketch Bench](https://appcollective.dev/apps/sketch-bench/): Turn any photo into a sketch or painting, then compose it on “the bench” with overlays and text.
 - [SLog](https://appcollective.dev/apps/slog/): Uses the phone's gyroscope to visualise and track intimate sessions over time.
-- [Blog](https://appcollective.dev/blog/): Practical guides from the apps, one per app.
+- [Blog](https://appcollective.dev/blog/): Practical guides from the apps, plus posts on how the collective works.
+- [A DAO for apps: what if the people who use them could steer?](https://appcollective.dev/blog/dao-for-apps/): What a DAO for apps could look like: how builders and users share decisions, why App Collective starts small, and how you can have a say from the beginning.
+- [How to grow an app together when growing it alone isn’t working](https://appcollective.dev/blog/how-to-grow-an-app-together/): How to grow an app when you have no marketing budget: share the audience, the tools and the work. See how App Collective does it, and where you can fit in.
 - [How to block websites on Chrome, and keep them blocked](https://appcollective.dev/blog/how-to-block-websites-on-chrome/): How to block websites on Chrome: extensions, Chrome policies, the hosts file and DNS filters, plus how to block adult content and make blocks stick.
 - [The Borderland festival map: finding your way around](https://appcollective.dev/blog/borderland-festival-map/): A guide to the Borderland festival map: neighbourhoods, camps and landmarks, and how to find your way around The Borderland with a map app on your phone.
 - [How to make animated brand stories with a story video maker](https://appcollective.dev/blog/story-video-maker-guide/): How to use a story video maker to turn photos, text and your logo into animated story videos for Instagram and Snapchat, with tips that make them stand out.

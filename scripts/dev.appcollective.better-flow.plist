@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<!-- Daily Better Flow run at 07:00. Install:
+<!-- Daily Better Flow run at 09:00. Install:
      cp scripts/dev.appcollective.better-flow.plist ~/Library/LaunchAgents/
      launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/dev.appcollective.better-flow.plist
-     If the Mac sleeps at 07:00, launchd runs it when it wakes. -->
+     If the Mac sleeps at 09:00, launchd runs it when it wakes. -->
 <plist version="1.0">
 <dict>
   <key>Label</key><string>dev.appcollective.better-flow</string>
   <key>ProgramArguments</key>
   <array>
     <string>/bin/bash</string>
-    <string>/Users/bo/Documents/ReactPages/appcollective/scripts/better-flow.sh</string>
+    <string>/Users/bo/Developer/appcollective/scripts/better-flow.sh</string>
   </array>
   <key>StartCalendarInterval</key>
-  <dict><key>Hour</key><integer>7</integer><key>Minute</key><integer>0</integer></dict>
+  <dict><key>Hour</key><integer>9</integer><key>Minute</key><integer>0</integer></dict>
   <key>StandardOutPath</key><string>/Users/bo/Library/Logs/better-flow.log</string>
   <key>StandardErrorPath</key><string>/Users/bo/Library/Logs/better-flow.log</string>
 </dict>

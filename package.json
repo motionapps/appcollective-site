@@ -8,7 +8,9 @@
     "og": "node src/og.mjs",
     "test": "node src/build.mjs && node --test tests/*.test.mjs",
     "dev": "python3 -m http.server 8080",
-    "wiki:publish": "node --env-file-if-exists=.env src/publish-wiki.mjs"
+    "wiki:publish": "node --env-file-if-exists=.env src/publish-wiki.mjs",
+    "x:auth": "node --env-file-if-exists=.env scripts/x-auth.mjs",
+    "x:post": "node --env-file-if-exists=.env scripts/x-post.mjs"
   },
   "dependencies": {
     "yaml": "^2.9.1"

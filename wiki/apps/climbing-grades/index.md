@@ -7,11 +7,11 @@ properties:
   Platform: [ iOS ]
   Stage: In store
   Release status: Live
-  App Store version: "1.4"
+  App Store version: "1.5"
   Local folder: "Old dropbox/Xcode stuff/XcodeRepo/Jay Productions/ClimbingGrades"
-  OSS readiness: Not started
+  OSS readiness: In progress
   Licence: TBD
-  IP cleared: Needs check
+  IP cleared: "Yes"
   Notes: "App Store name: \"Climbing Grades Converter\". Also has an Apple Watch app."
 screenshot_size: [ 480, 853 ]
 screenshots:
@@ -80,15 +80,25 @@ Convert between 20+ bouldering, sport and trad climbing grade systems with one s
 
 ## Tech stack
 
-Not yet checked: native iOS app from the Motion Apps catalogue.
+Swift. The iPhone app is UIKit and storyboards, and the watch app is SwiftUI. No third-party packages are in the current tree. fastlane is in the repo. Copyright headers say jayproductions, 2016.
 
 ## State
 
-**Live** in the App Store as "Climbing Grades Converter": first released 2016-05-13 and last updated 2020-04-04 (v1.4). It is free and published by Motion Apps AB. It has an app page on the Techlära site. Facts from the public App Store lookup (SE) on 2026-12-12.
+**Live** in the App Store as "Climbing Grades Converter": first released 2016-05-13. Version 1.5 is the live version as of 2026-12-16 (App Store Connect). Version 1.6 (build 2), with the audit fixes and the rewritten grade descriptions, was submitted for review the same day. It is free and published by Motion Apps AB. It has an app page on the Techlära site.
 
 ## Open-source readiness
 
-- Not started. Run the Open-sourcing Playbook: check IP, secrets and third-party assets first.
+Playbook started 2026-12-15. Not ready to publish. The repo has no remote, and six commits, all by the founder.
+
+**Rights.** The founder confirmed on 2026-12-16 that jayproductions, Johannes Olsson and Motion Apps AB are his, and that he can license the code. Headers say jayproductions (2016). One file, copied from Quick Reminder, says Johannes Olsson (2015). The info screen links jayproductions.se and the Motion Apps AB developer page.
+
+**Essays.** Rewritten 2026-12-16 in our own words. The old texts kept Wikipedia reference numbers and matched the old "Grade (climbing)" article. The grade labels were left as they are. The source stays private until the founder says to publish it.
+
+**Images.** `start_bg.jpg` is a photo of a real climber. The other backgrounds are photographs too, and none of them has a licence or a model release in the repo. The Facebook, Instagram, Twitter and YouTube button images are those companies' marks. The Crag Explorers video and logo are a promo for the founder's other project.
+
+**Secrets.** The current tree has no Fabric key. It was in `Info.plist` until `8ce15ad` removed it, so it is still in the parent commit. Crashlytics and Fabric binaries, and `xcuserdata` with local account names, were committed and later removed. `fastlane/Appfile` still has an Apple ID email. gitleaks scanned all six commits and reported nothing; it does not catch that Fabric key. Publish a new repo with one commit, not this history. Treat the Fabric key as dead (Fabric shut down in 2020).
+
+**Licence and publish.** Not started. The founder said on 2026-12-16 not to publish the source yet. A public repo would still need a photo and icons we can ship, and a fresh commit, because the old history holds a Fabric key.
 
 ## Distribution
 
@@ -96,5 +106,4 @@ Not yet checked: native iOS app from the Motion Apps catalogue.
 
 ## Open questions
 
-- Which stack is it built with?
-- Are the grade tables still correct, and where did they come from (licence of the data)?
+- Are the grade tables still correct? The labels are ordinary grade names. The essays were rewritten on 2026-12-16.

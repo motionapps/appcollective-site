@@ -168,7 +168,7 @@ Follow `.claude/skills/ios-appstore-release/SKILL.md` with these choices:
    one changed field. Fields: `subtitle`, `keywords`, `promotional_text`,
    `description`. For screenshot order, follow the release skill's fastlane
    setup and change only that.
-5. `fastlane upload_build app:<slug>` (5–10 min), then
+5. `fastlane upload_build app:<slug>` (10–15 min, answers export compliance), then
    `fastlane submit_review app:<slug>`. It waits until the build is valid,
    attaches it and submits for review.
 6. Set `status: waiting-for-review`. Step 1 of a later run sets `live_on`.

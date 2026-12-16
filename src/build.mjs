@@ -706,8 +706,25 @@ const postBody = (p) => p.sections.map((sec) => `<h2>${esc(sec.h2)}</h2>\n${sec.
 const minutes = (p) => Math.max(3, Math.round(words(postBody(p)) / 220));
 const longDate = (d) => new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
+// What a post is about: an app, or the collective itself.
+const postSubject = (p) => {
+  if (p.app) {
+    const a = appBySlug(p.app);
+    return {
+      name: a.name, icon: a.icon, pitch: a.pitch, href: `/apps/${a.slug}/`, label: `Guide · ${a.name}`, button: `About ${a.name}`,
+      cta: [`Help build ${esc(a.name)}.`, "Join the Discord to follow the release, suggest a guide, or pick up a first issue."],
+      schema: { "@type": "SoftwareApplication", name: a.name, url: url(`/apps/${a.slug}/`) },
+    };
+  }
+  return {
+    name: SITE.name, icon: "grid", pitch: SITE.tagline, href: `/${p.about}/`, label: "The collective", button: p.about === "governance" ? "See the plan" : "How to contribute",
+    cta: ["Good apps need good company.", "Join the Discord, pick an app you like and tell us what you would change first."],
+    schema: { "@type": "Organization", name: SITE.name, url: `${SITE.origin}/` },
+  };
+};
+
 const postCard = (p, i = 0) => {
-  const a = appBySlug(p.app);
+  const a = postSubject(p);
   return `
       <a class="app-card" href="/blog/${p.slug}/" data-reveal style="--i:${i % 4}">
         <div class="shell"><div class="card">
@@ -727,7 +744,7 @@ function blogIndex() {
     <nav aria-label="Breadcrumb"><ol class="crumbs" style="list-style:none;margin:0;padding:0;display:flex"><li><a href="/">Home</a></li><li aria-current="page">Blog</li></ol></nav>
     <span class="label" style="margin-top:var(--space-10)">Blog</span>
     <h1>The App Collective blog: practical guides from the apps</h1>
-    <p class="lede">One guide per app, written by the people building it. How to block websites on Chrome, turn a photo into a sketch, make a story video, and more.</p>
+    <p class="lede">One guide per app, written by the people building it. How to block websites on Chrome, turn a photo into a sketch, make a story video, and more. Plus posts on how we run the apps together.</p>
   </div>
 </section>
 <section class="section" id="posts">
@@ -754,7 +771,7 @@ ${ctaBand("Write the next guide with us.", "Every app in the collective is open 
 }
 
 function postPage(p, i) {
-  const a = appBySlug(p.app);
+  const a = postSubject(p);
   const path = `/blog/${p.slug}/`;
   const more = [POSTS[(i + 1) % POSTS.length], POSTS[(i + 2) % POSTS.length], POSTS[(i + POSTS.length - 1) % POSTS.length]];
   const body = `
@@ -767,10 +784,10 @@ function postPage(p, i) {
   <div class="wrap">
     <article class="post">
       <header class="post-head">
-        <span class="label">Guide · ${esc(a.name)}</span>
+        <span class="label">${esc(a.label)}</span>
         <h1>${esc(p.h1)}</h1>
         <p class="lede">${esc(p.lede)}</p>
-        <p class="post-meta"><time datetime="${p.date}">${longDate(p.date)}</time> · ${minutes(p)} min read · About <a href="/apps/${a.slug}/">${esc(a.name)}</a></p>
+        <p class="post-meta"><time datetime="${p.date}">${longDate(p.date)}</time> · ${minutes(p)} min read · About <a href="${a.href}">${esc(a.name)}</a></p>
       </header>
       <div class="prose post-body">
 ${postBody(p)}
@@ -782,7 +799,7 @@ ${postBody(p)}
       <aside class="post-app shell"><div class="card">
         <span class="glyph">${icon(a.icon)}</span>
         <div><b>${esc(a.name)}</b><p>${esc(a.pitch)}</p></div>
-        <a class="btn btn-primary btn-sm" href="/apps/${a.slug}/">About ${esc(a.name)} ${arrow}</a>
+        <a class="btn btn-primary btn-sm" href="${a.href}">${esc(a.button)} ${arrow}</a>
       </div></aside>
     </article>
   </div>
@@ -793,7 +810,7 @@ ${postBody(p)}
     <div class="app-grid">${more.map(postCard).join("")}</div>
   </div>
 </section>
-${ctaBand(`Help build ${esc(a.name)}.`, "Join the Discord to follow the release, suggest a guide, or pick up a first issue.")}`;
+${ctaBand(...a.cta)}`;
   out(path, layout({
     path, title: p.title, description: p.description, body, ogType: "article",
     schema: graph(
@@ -804,7 +821,7 @@ ${ctaBand(`Help build ${esc(a.name)}.`, "Join the Discord to follow the release,
         author: { "@id": `${SITE.origin}/#org` }, publisher: { "@id": `${SITE.origin}/#org` },
         mainEntityOfPage: url(path), image: `${SITE.origin}/assets/og.png`,
         keywords: p.keywords.join(", "), wordCount: words(postBody(p)),
-        about: { "@type": "SoftwareApplication", name: a.name, url: url(`/apps/${a.slug}/`) },
+        about: a.schema,
       },
       crumbs([["Home", "/"], ["Blog", "/blog/"], [p.h1, path]]),
       faqLd(p.faq)
@@ -817,7 +834,7 @@ const PAGES = [
   ["/", "Home", "Open source apps, built and run together."],
   ["/apps/", "All apps", "Every app in the collective, filterable by platform."],
   ...APPS.map((a) => [`/apps/${a.slug}/`, a.name, a.pitch]),
-  ["/blog/", "Blog", "Practical guides from the apps, one per app."],
+  ["/blog/", "Blog", "Practical guides from the apps, plus posts on how the collective works."],
   ...POSTS.map((p) => [`/blog/${p.slug}/`, p.h1, p.description]),
   ["/manifesto/", "Manifesto", "Why indie apps belong together."],
   ["/governance/", "Governance", "How App Collective grows into a DAO, step by step."],

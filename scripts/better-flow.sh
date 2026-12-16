@@ -1,6 +1,6 @@
 #!/bin/bash
 # Daily Better Flow run (.claude/skills/better-flow/SKILL.md).
-# Started by launchd at 07:00, see scripts/dev.appcollective.better-flow.plist.
+# Started by launchd at 09:00, see scripts/dev.appcollective.better-flow.plist.
 # Weekdays: Cursor CLI. Saturday/Sunday with weekend_use_claude: true in
 # wiki/better-flow/config.yml: Claude Code, falling back to Cursor when Claude
 # has hit its usage limit. Output goes to ~/Library/Logs/better-flow.log.

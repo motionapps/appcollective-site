@@ -52,10 +52,16 @@ const POSTS = {
   "color-rise": ["photo-to-coloring-page", "photo to coloring page"],
   "slog": ["how-often-do-couples-have-sex", "how often do couples have sex"],
 };
+// Posts about the collective itself, not one app: [post slug]: [keyword, page the post points to].
+const COLLECTIVE_POSTS = {
+  "dao-for-apps": ["dao for apps", "/governance/"],
+  "how-to-grow-an-app-together": ["how to grow an app", "/contribute/"],
+};
 const PAGES = {
   "/": "open source apps",
   "/blog/": "blog",
   ...Object.fromEntries(Object.values(POSTS).map(([p, k]) => [`/blog/${p}/`, k])),
+  ...Object.fromEntries(Object.entries(COLLECTIVE_POSTS).map(([p, [k]]) => [`/blog/${p}/`, k])),
   ...Object.fromEntries(Object.entries(APPS).map(([s, k]) => [`/apps/${s}/`, k])),
   "/apps/": "open source apps",
   "/manifesto/": "indie apps",
@@ -271,6 +277,34 @@ describe("blog: one post per app", () => {
       assert.match(html[`/apps/${slug}/`], new RegExp(`href="${path}"`), "app page links to its post");
     });
   }
+});
+
+describe("blog: posts about the collective", () => {
+  for (const [post, [kw, target]] of Object.entries(COLLECTIVE_POSTS)) {
+    const path = `/blog/${post}/`;
+    test(path, () => {
+      const s = html[path];
+      const article = (s.match(/<article[\s\S]*?<\/article>/) || [""])[0];
+      const nodes = jsonld(s).flatMap((j) => j["@graph"] || [j]);
+      const bp = nodes.find((n) => n["@type"] === "BlogPosting");
+      assert.ok(bp, "BlogPosting");
+      assert.equal(bp.about["@type"], "Organization");
+      assert.ok(nodes.find((n) => n["@type"] === "FAQPage"), "FAQ");
+      assert.equal(meta(s, "property", "og:type"), "article");
+      assert.ok(text(article).split(" ").filter(Boolean).length >= 800, "≥800 words");
+      const first = text((article.match(/<p[^>]*>([\s\S]*?)<\/p>/) || [])[1] || "").toLowerCase();
+      assert.ok(first.includes(kw), "keyword in first paragraph");
+      assert.ok(article.includes(`href="${target}"`), `links to ${target}`);
+      assert.match(s, /href="https:\/\/discord\.gg\//, "Discord call to action");
+      assert.match(html["/blog/"], new RegExp(`href="${path}"`), "on the blog index");
+      assert.doesNotMatch(s, /undefined/);
+    });
+  }
+  test("the DAO post says plainly that there is no DAO or token yet", () => {
+    const t = text(html["/blog/dao-for-apps/"]);
+    assert.match(t, /not a DAO yet/i);
+    assert.match(t, /there is no token/i);
+  });
 });
 
 describe("crawlability", () => {

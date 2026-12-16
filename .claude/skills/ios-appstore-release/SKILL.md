@@ -75,7 +75,8 @@ editable version, including one waiting for review. When the local project
 can't be detected it matches the App Store Connect app by name.
 
 Before submitting, App Store Connect may also ask for the age rating
-questionnaire, App Privacy answers or export compliance. Fill these in through
+questionnaire or App Privacy answers (`upload_build` answers export
+compliance itself). Fill these in through
 App Store Connect in Chrome (claude-in-chrome), truthfully for what the app does.
 
 ## 5. Build and upload
@@ -85,7 +86,12 @@ fastlane upload_build app:<slug>            # build number = latest on ASC + 1
 fastlane upload_build app:<slug> build:5    # force one
 ```
 
-Run it with `run_in_background: true`. It takes 5–10 minutes. The build number
+Run it with `run_in_background: true`. It takes 10–15 minutes: after the
+upload it waits for Apple to process the build, then answers export compliance
+("no non-exempt encryption"), so the build never shows "Missing Compliance".
+An answer already given is kept. If processing takes over 30 minutes the lane
+stops with an error; answer later with
+`fastlane export_compliance app:<slug> build:<n>`. The build number
 is passed as `CURRENT_PROJECT_VERSION=<n>` to xcodebuild, so the app's
 Info.plists must use `$(CURRENT_PROJECT_VERSION)` / `$(MARKETING_VERSION)`.
 Check that for an app the first time it's released this way.

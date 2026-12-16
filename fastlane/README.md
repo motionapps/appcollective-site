@@ -55,6 +55,30 @@ Run store_info for every iOS app in wiki/apps; reports apps it could not update
 
 Archive the app and upload the binary to App Store Connect / TestFlight
 
+### ios export_compliance
+
+```sh
+[bundle exec] fastlane ios export_compliance
+```
+
+Answer export compliance (no non-exempt encryption) for one build, e.g. build:2
+
+### ios listing
+
+```sh
+[bundle exec] fastlane ios listing
+```
+
+Set one listing field (subtitle, keywords, promotional_text, description) for one locale on the editable version
+
+### ios submit_review
+
+```sh
+[bundle exec] fastlane ios submit_review
+```
+
+Wait for the newest build of the editable version to be valid, attach it and submit for review
+
 ### ios release
 
 ```sh
