@@ -16,9 +16,13 @@
 - [Pexture](https://appcollective.dev/apps/pexture/): Write your own text on a photo, with a wide choice of colours and fonts.
 - [Photos in Maps](https://appcollective.dev/apps/photos-in-maps/): Blend your photos with more than 180 country outlines and national flags.
 - [Quick Reminder](https://appcollective.dev/apps/quick-reminder/): Set alarms and reminders fast, all in one place, with simple gestures.
+- [Raven’s Record](https://appcollective.dev/apps/ravens-record/): Follow a character through the last episode you watched.
 - [Sketch Bench](https://appcollective.dev/apps/sketch-bench/): Turn any photo into a sketch or painting, then compose it on “the bench” with overlays and text.
 - [SLog](https://appcollective.dev/apps/slog/): Uses the phone's gyroscope to visualise and track intimate sessions over time.
 - [Blog](https://appcollective.dev/blog/): Practical guides from the apps, plus posts on how the collective works.
+- [A Game of Thrones character guide you can start on episode one](https://appcollective.dev/blog/game-of-thrones-character-guide/): Build a Game of Thrones character guide as you watch. Keep names, titles and shared scenes straight without looking up anyone’s fate.
+- [How to follow a Game of Thrones map by episode](https://appcollective.dev/blog/game-of-thrones-map-by-episode/): Follow a Game of Thrones map by episode with a simple route log. Separate confirmed stops, repeated visits and gaps without seeing future destinations.
+- [Friends season one characters and how they know each other](https://appcollective.dev/blog/friends-season-one-characters/): Meet the six Friends season one characters through their roommates, jobs and oldest connections. A first-watch guide with no plot details beyond the pilot.
 - [A DAO for apps: what if the people who use them could steer?](https://appcollective.dev/blog/dao-for-apps/): What a DAO for apps could look like: how builders and users share decisions, why App Collective starts small, and how you can have a say from the beginning.
 - [How to grow an app together when growing it alone isn’t working](https://appcollective.dev/blog/how-to-grow-an-app-together/): How to grow an app when you have no marketing budget: share the audience, the tools and the work. See how App Collective does it, and where you can fit in.
 - [How to block websites on Chrome, and keep them blocked](https://appcollective.dev/blog/how-to-block-websites-on-chrome/): How to block websites on Chrome: extensions, Chrome policies, the hosts file and DNS filters, plus how to block adult content and make blocks stick.

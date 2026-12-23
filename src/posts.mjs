@@ -1,4 +1,4 @@
-// Blog posts for appcollective.dev: one per app (`app`), plus posts about the collective itself (`about`: the page they point to).
+// Blog posts for appcollective.dev: guides per app (`app`), plus posts about the collective itself (`about`: the page they point to).
 // Target keywords come from OpenSEO research (US / English, 2026-12-11):
 // each post aims at an informational query near its app, and links back to the app page.
 // Body strings are trusted HTML (we write them); everything else is escaped by the build.
@@ -9,6 +9,152 @@ const DATE2 = "2026-12-12";
 const DATE3 = "2026-12-15";
 
 export const POSTS = [
+  // Raven’s Record. Editorial queries, no search volume estimates.
+  {
+    app: "ravens-record",
+    slug: "game-of-thrones-character-guide",
+    keyword: "game of thrones character guide",
+    keywords: ["game of thrones character guide", "tracking characters by episode", "avoiding spoilers"],
+    date: "2026-12-22",
+    title: "Game of Thrones Character Guide for First-Time Viewers",
+    description: "Build a Game of Thrones character guide as you watch. Keep names, titles and shared scenes straight without looking up anyone’s fate.",
+    h1: "A Game of Thrones character guide you can start on episode one",
+    lede: "The most useful Game of Thrones character guide fits on a single screen. Write down what someone was called, who spoke to them and the last place you saw them. Leave the rest blank until you need it.",
+    sections: [
+      { h2: "Start your character guide with the face you forgot", body: [
+        "You recognize the man at the table. You remember him outdoors in a much heavier coat. You have no idea why everyone in the room seems to know him. What would help right now is a glimpse of that earlier conversation. A biography that starts with his final title could ruin the evening.",
+        "Here’s a way to get that glimpse using just your player and a note on your phone. You can start halfway through a season. You only need an entry for someone you’ve already had to look up twice.",
+        "Pause when the scene ends. Turn on captions and replay the few seconds around the greeting. Listen for how the other person addresses the newcomer. If all you hear is a title, use that for now. Add a detail that would help you recognize the speaker in a different room.",
+      ] },
+      { h2: "Use a name you can search for later", body: [
+        "Take Eddard Stark. If the name that sticks in your head is Ned, put both on the same line once you’ve heard them. Otherwise you can wind up with two perfectly good sets of notes about the same person. This is the only character example you need for the format.",
+        { ul: [
+          "<strong>Name I heard</strong> — Ned. Also filed under Eddard Stark.",
+          "<strong>Where to look</strong> — the season and episode number, plus a time from your own player.",
+          "<strong>Memory cue</strong> — the person doing the talking and the question they were asking.",
+          "<strong>Still wondering</strong> — one question to leave for the show to answer.",
+        ] },
+        "Use the same spelling for the name every time you add an entry. If you type one version and the captions use another, keep both in the heading. Searching a short list on your phone is much easier than trying to remember which spelling you chose three Sundays ago.",
+      ] },
+      { h2: "Keep one note for the conversation", body: [
+        "Suppose you remember a messenger delivering a letter but can’t place the person who received it. Give the meeting a line of its own. Write “messenger handed over a sealed letter” and list both people underneath. This invented example works even when you know neither name yet.",
+        "A week later you might remember only the letter. Search for that word and you’ll find both people and the time to jump back to. If you had filed the scene under a family name alone, you’d have to remember the answer before you could ask the question.",
+        "Keep what you saw separate from what you guessed. “They spoke alone” is an observation. “They trust each other” is a theory. Put a question mark after the second one. A surprisingly enjoyable part of a first watch is going back to see which guesses held up.",
+      ] },
+      { h2: "Ask a friend for a rewind", body: [
+        "A friend who has finished the series can often find the moment faster than you can. Give them a precise stopping point and ask for an episode number. Try “I’ve finished season one, episode two. Where did I last see the person by the door? Just send me the time.”",
+        "If you’re watching together, agree on a rule for answering questions before you start. One person can ask for a name and get just a name. Even a cheerful “remember that face” can tell a new viewer which background detail will matter later.",
+        "When you miss an entire stretch of conversation, go back to the start of the scene. The first wide shot often tells you who came in together and who was already waiting. That can settle a question the dialogue never addresses directly.",
+      ] },
+      { h2: "What an episode filter changes", body: [
+        "In the local prototype of <a href='/apps/ravens-record/'>Raven’s Record</a>, you choose the last scene you finished before looking someone up. Search by a name you already know, open a shared scene and check who else was present. A bookmark gives you a short list for next time.",
+        "The tricky part is deciding when a name belongs in a search result. Imagine finding out in episode five that two names refer to one person. A viewer on episode three could learn the connection just by typing a few letters into a search box. That’s why the reader filters what the server sends, including aliases.",
+        "The prototype assumes you’ve seen the pilot. Written entries still need checking, and other viewers can put spoilers in comments. If you want complete control on a first watch, keep your own notes. When the confusing part is the distance between two scenes, try our <a href='/blog/game-of-thrones-map-by-episode/'>episode map exercise</a>.",
+      ] },
+    ],
+    faq: [
+      ["Do I need a family tree?", "Start with a pair of people you saw together. Add a family connection only after the show establishes it. A finished tree can reveal relationships early."],
+      ["What if I only remember an actor?", "Look at the credits of the episode you finished. A full-series cast page may give away how long someone appears."],
+      ["Can I download the reader?", "Raven’s Record is still a local prototype. The note format in this guide works in any notes app."],
+    ],
+  },
+  {
+    app: "ravens-record",
+    slug: "game-of-thrones-map-by-episode",
+    keyword: "game of thrones map by episode",
+    keywords: ["game of thrones map by episode", "character journeys", "tracking locations"],
+    date: "2026-12-22",
+    title: "How to Read a Game of Thrones Map by Episode",
+    description: "Follow a Game of Thrones map by episode with a simple route log. Separate confirmed stops, repeated visits and gaps without seeing future destinations.",
+    h1: "How to follow a Game of Thrones map by episode",
+    lede: "To follow a Game of Thrones map by episode, pick one person and mark the last place you actually saw them. Draw a line only when you have a second confirmed stop. Leave the next destination off the page.",
+    sections: [
+      { h2: "Read the map by episode, one journey at a time", body: [
+        "A complete route can spoil a story with a single dot. You might be trying to work out how far someone has come when you notice that their line ends at a place you thought they’d never reach. Even covering the labels leaves the shape of the trip in view.",
+        "You can make a useful map with an index card. Put the first place near the middle, write the episode number underneath and give the character a small initial. There’s no need to draw a coastline. The question this sketch answers is which places you’ve seen together in one person’s story.",
+        "If you already know a place like Winterfell, use it as an anchor. Write a new place above it only when you have a reason to think it lies to the north. When direction is unclear, put the new name in the margin. You can still follow the sequence.",
+      ] },
+      { h2: "Try a three-stop route with a return trip", body: [
+        "Here’s a made-up journey you can sketch before you start the series. A courier leaves a harbor, appears at a hilltop inn and eventually turns up at the harbor again. Between those scenes the camera visits a market. You never see the courier there.",
+        { ol: [
+          "<strong>First episode.</strong> Label the harbor A. The courier appears twice on the same pier. Write both scene times under A and keep a single dot.",
+          "<strong>Second episode.</strong> Label the inn B. Connect A to B with a dotted line. The dots remind you that you haven’t seen the road. Leave the market out of this route.",
+          "<strong>Third episode.</strong> Draw a second arrow back to A. Mark the arrival with a new episode number so you can tell the two harbor visits apart.",
+        ] },
+        "Now cover the third line of your log. At the end of episode two, the last place you could put the courier was the inn. A list of unique places would look identical after episode three, despite the return trip. That’s why a journey needs a sequence of visits.",
+      ] },
+      { h2: "Give uncertain locations a place on the page", body: [
+        "You’ll sometimes recognize a room long before anyone names the town. Give it a temporary label such as “hall with the long windows” and write down the episode. If a later conversation settles the question, add the town beside the label with the episode in which you learned it.",
+        "Those two dates matter when you share a map. A friend who is a few episodes behind can safely use the earlier description. Sending the updated label might answer a question they’re still supposed to be wondering about.",
+        "Treat announcements of travel the same way. Someone may say they’re heading to a port. Put the port in pencil beside the scene where they say it. Move it onto the route when you see them arrive. Plans can change between scenes.",
+      ] },
+      { h2: "Check who was last seen nearby", body: [
+        "Take two character cards and lay them side by side. Find the most recent visit on each before your stopping point. If both cards say “harbor,” compare the times. One person may have appeared there this episode and the other three episodes ago.",
+        "That distinction matters for a map that groups people by location. A marker with two names can be a useful prompt to revisit the harbor. To establish that the people met, look for a scene they shared. Our <a href='/blog/game-of-thrones-character-guide/'>character guide</a> shows how to index those conversations.",
+        "Distance is another easy trap. A long line between scenes gives you no reliable travel time. The show can cut away for an unknown interval, and a sketch can spread a short road across half a page.",
+      ] },
+      { h2: "How the Raven’s Record map handles a rewind", body: [
+        "We’re building a version of this exercise into <a href='/apps/ravens-record/'>Raven’s Record</a>, an unofficial fan project currently running locally. The map places a route over an illustration. You can follow the stops in order or select a stop from a list. The positions are approximate.",
+        "The most useful test is to play a journey, move your viewing progress back and open the same character again. In the courier example the return arrow should disappear. The last sighting should move to the inn, even though the harbor is still a perfectly valid place to show.",
+        "Try that test on your paper version before sharing it with a friend. Make a fresh copy ending at their last completed episode. Check the arrows, the labels and the little notes in the margin. The easiest spoiler to miss is often a question you wrote to yourself about what comes next.",
+      ] },
+    ],
+    faq: [
+      ["Where is the interactive map?", "The interactive reader is in development. This guide gives you a paper version you can use while watching."],
+      ["Does a line show the road a character took?", "It connects sightings. Unless the journey itself appears on screen, several roads could fit the same two stops."],
+      ["Can I use the map to plan a trip?", "It follows fictional places in the series. For a real trip, use a filming location guide and a current local map."],
+    ],
+  },
+  {
+    app: "ravens-record",
+    slug: "friends-season-one-characters",
+    keyword: "friends season one characters",
+    keywords: ["friends season one characters", "friends roommates", "friends pilot cast"],
+    date: "2026-12-22",
+    title: "Friends Season One Characters | Who Lives Across the Hall?",
+    description: "Meet the six Friends season one characters through their roommates, jobs and oldest connections. A first-watch guide with no plot details beyond the pilot.",
+    h1: "Friends season one characters and how they know each other",
+    lede: "The easiest way to place the six Friends season one characters is to picture two apartments across a hallway. Monica and Rachel live on one side, Joey and Chandler on the other. Ross and Phoebe each have a reason to walk straight in.",
+    sections: [
+      { h2: "Meet the season one characters through two front doors", body: [
+        "This guide assumes you’ve finished the pilot. It gives you the relationships you need to follow the opening conversations and leaves everything after that first episode alone. If you’re coming back after a long break, start with the two pairs of roommates.",
+        "On one side, Monica Geller has a home in New York and a friend from school who suddenly needs one. Rachel Green arrives with very little practice at looking after herself. They share an address by the end of the pilot, but they’ve spent much of their recent lives apart.",
+        "Across the hall, Chandler Bing and Joey Tribbiani already have a routine. Listen to the way they offer advice. Joey tends to see a practical next step. Chandler tends to find the part of the situation that sounds ridiculous when you say it out loud. Both responses make sense when you remember how often they hear each other’s problems.",
+      ] },
+      { h2: "The two Gellers are siblings", body: [
+        "Ross is Monica’s older brother. That gives him two connections to the apartment. He can turn up to talk to his sister, and he already knows her new roommate from years ago. Rachel’s entrance means something different to him than it does to the two men across the hall.",
+        "When you’re trying to place an old story, ask whose childhood it belongs to. An anecdote about growing up in the Geller household can involve both Ross and Monica. A memory about school might tell you more about Monica and Rachel. The same person can be a younger sister in one exchange and the friend with all the answers in the next.",
+        "Try watching the pilot’s introductions a second time with the sound down. Notice who needs an introduction, who looks surprised and who seems to be picking up a much older conversation. Then replay it with the dialogue. It’s a quick way to learn which friendships predate the group you see on screen.",
+      ] },
+      { h2: "Where Phoebe fits in", body: [
+        "Phoebe Buffay is a friend of Monica’s and a regular presence at the apartment. An easy mistake is to count the people sitting in the living room and assume they all live there. The apartment is where the group spends time, which makes the seating chart a poor guide to the lease.",
+        "Central Perk works much the same way. It gives the six a place to gather without anyone having to invite five people over. For Rachel, the coffee shop also becomes a workplace. It helps to know whether she’s sitting down with friends or trying to do a job while they talk.",
+        "If you’re following Phoebe, pay attention to what she does when someone else is having a difficult moment. Her attempts to help can seem to come out of nowhere. Watching the person she’s responding to often makes the connection clearer.",
+      ] },
+      { h2: "Match each face to a name", body: [
+        "Here’s a short cast list you can keep open without seeing future guest stars, episode totals for individual actors or the eventual outcome of a relationship.",
+        { ul: [
+          "<strong>Monica Geller</strong> — Courteney Cox. Ross’s sister and the host whose kitchen is rarely empty.",
+          "<strong>Rachel Green</strong> — Jennifer Aniston. Monica’s school friend and new roommate.",
+          "<strong>Ross Geller</strong> — David Schwimmer. Monica’s older brother, starting over after a separation.",
+          "<strong>Phoebe Buffay</strong> — Lisa Kudrow. Monica’s friend, with a knack for finding a musical response to a problem.",
+          "<strong>Joey Tribbiani</strong> — Matt LeBlanc. The actor who shares the apartment across the hall.",
+          "<strong>Chandler Bing</strong> — Matthew Perry. Joey’s roommate and a ready source of commentary.",
+        ] },
+      ] },
+      { h2: "How to pick up a single character’s story", body: [
+        "Suppose you’ve seen a few episodes over several weekends. You remember where Rachel lives, but you’ve forgotten how her plans for work have changed. Going back through a list of episode titles can be surprisingly little help. The detail you remember might have taken up only a minute of an episode about somebody else.",
+        "In Across the Hall, the Friends guide in our <a href='/apps/ravens-record/'>Story Atlas preview</a>, you choose the last episode you finished and select Rachel. Her notes appear with the most recent first. Follow her to keep her on your short list. Switch to Monica and the episode limit stays put.",
+        "The local prototype covers all 24 episodes of the first season. The notes are selective and still need checking. A gap means there’s no entry for that person in the guide that week. It tells you nothing about whether they appear on screen.",
+        "You can do this with a paper bookmark too. Write a name on each side, then jot down the episode number when something changes for that person. By the end of a few evenings, you’ll have two different ways to remember the same stretch of television.",
+      ] },
+    ],
+    faq: [
+      ["Who lives opposite Monica and Rachel?", "Joey Tribbiani and Chandler Bing share the apartment across the hall."],
+      ["Are Ross and Rachel siblings?", "Ross and Monica are siblings. Rachel knows Ross through her friendship with Monica."],
+      ["Can I use the guide halfway through an episode?", "For Friends, choose the last episode you finished. Notes can include moments from the end of the selected episode."],
+    ],
+  },
   // ------------------------------------------------------------------ The collective (no app)
   {
     about: "governance",
@@ -121,7 +267,7 @@ export const POSTS = [
         h2: "How to grow an app with other apps",
         body: [
           "Now picture the same work spread over many apps. A guide that brings a reader to one app can introduce them to the next. A release script written once can ship all of them. A lesson learned on one store listing can be tried on another the same week.",
-          "That is the idea behind App Collective. There are <a href=\"/apps/\">13 apps</a> here under one roof, and each one should make the others a little easier to find, fix and improve. Three things are worth sharing.",
+          "That is the idea behind App Collective. The <a href=\"/apps/\">apps</a> live under one roof, and each one should make the others a little easier to find, fix and improve. Three things are worth sharing.",
         ],
       },
       {

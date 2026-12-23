@@ -14,6 +14,7 @@ const read = (p) => readFileSync(join(ROOT, p), "utf8");
 // ---------- the spec ----------
 // Apps on the site: wiki records (wiki/apps/) that have a `site:` block. Roster decided 2026-12-12.
 const APPS = {
+  "ravens-record": "game of thrones wiki",
   "permanent-site-blocker": "block websites on chrome",
   "borderland-map": "the borderland",
   "brand-lab": "story video",
@@ -35,8 +36,9 @@ const SHOTS = {
   "my-private-diary": 4, "quick-reminder": 4, "photos-in-maps": 4, "climbing-grades": 4,
   "pexture": 2, "collage-collection": 4, "color-rise": 3, "slog": 4,
 };
-// One blog post per app: [post slug, target keyword from OpenSEO research, US/en, 2026-12-11].
+// Main guide per app: [post slug, target keyword from OpenSEO research, US/en, 2026-12-11].
 const POSTS = {
+  "ravens-record": ["game-of-thrones-character-guide", "game of thrones character guide"],
   "permanent-site-blocker": ["how-to-block-websites-on-chrome", "how to block websites on chrome"],
   "borderland-map": ["borderland-festival-map", "borderland festival"],
   "brand-lab": ["story-video-maker-guide", "story video maker"],
@@ -57,10 +59,14 @@ const COLLECTIVE_POSTS = {
   "dao-for-apps": ["dao for apps", "/governance/"],
   "how-to-grow-an-app-together": ["how to grow an app", "/contribute/"],
 };
+const guides = [...Object.entries(POSTS),
+  ["ravens-record", ["friends-season-one-characters", "friends season one characters"]],
+  ["ravens-record", ["game-of-thrones-map-by-episode", "game of thrones map by episode"]],
+];
 const PAGES = {
   "/": "open source apps",
   "/blog/": "blog",
-  ...Object.fromEntries(Object.values(POSTS).map(([p, k]) => [`/blog/${p}/`, k])),
+  ...Object.fromEntries(guides.map(([, [p, k]]) => [`/blog/${p}/`, k])),
   ...Object.fromEntries(Object.entries(COLLECTIVE_POSTS).map(([p, [k]]) => [`/blog/${p}/`, k])),
   ...Object.fromEntries(Object.entries(APPS).map(([s, k]) => [`/apps/${s}/`, k])),
   "/apps/": "open source apps",
@@ -244,16 +250,16 @@ describe("app screenshots from the App Store", () => {
   }
 });
 
-describe("blog: one post per app", () => {
+describe("blog: app guides", () => {
   test("nav links to the blog on every page", () => {
     for (const [p, s] of Object.entries(html)) assert.match(s, /<nav class="nav-links"[\s\S]*?href="\/blog\/"/, p);
   });
   test("blog index links every post and has a Blog/ItemList schema", () => {
     const s = html["/blog/"];
-    for (const [post] of Object.values(POSTS)) assert.match(s, new RegExp(`href="/blog/${post}/"`), post);
+    for (const [, [post]] of guides) assert.match(s, new RegExp(`href="/blog/${post}/"`), post);
     assert.ok(types(s).includes("Blog"), "Blog schema");
   });
-  for (const [slug, [post, kw]] of Object.entries(POSTS)) {
+  for (const [slug, [post, kw]] of guides) {
     const path = `/blog/${post}/`;
     test(`${path}`, () => {
       const s = html[path];
@@ -432,4 +438,30 @@ describe("hidden pages", () => {
       assert.ok(!read("llms.txt").includes(`${ORIGIN}${p}`), "in llms.txt");
     });
   }
+});
+
+test("Raven’s Record describes a preview and gives each guide a unique anchor", () => {
+  const page = html["/apps/ravens-record/"];
+  assert.match(page, /local prototype/i);
+  assert.doesNotMatch(page, /localhost|as shown in the App Store/);
+  const ids = all(page, / id="([^"]+)"/g).map(m => m[1]);
+  assert.equal(new Set(ids).size, ids.length);
+});
+
+test("Raven’s Record credits the data and keeps the preview independent and text-only", () => {
+  const page = html["/apps/ravens-record/"];
+  assert.match(page, /unofficial fan project/i);
+  assert.match(page, /href="https:\/\/github.com\/jeffreylancaster\/game-of-thrones"/);
+  for (const path of ["/apps/ravens-record/", ...guides.filter(([app]) => app === "ravens-record").map(([, [slug]]) => `/blog/${slug}/`)]) {
+    assert.doesNotMatch(html[path], /<(?:img|audio|video|iframe)\b|\.srt\b|\.vtt\b|series\.json/i);
+  }
+});
+
+test("the series preview distinguishes episode and scene coverage", () => {
+  const page = text(html["/apps/ravens-record/"]);
+  assert.match(page, /Friends/);
+  assert.match(page, /24 episodes/);
+  assert.match(page, /Raven’s Record/);
+  assert.match(page, /Story Atlas/);
+  assert.match(page, /Across the Hall/);
 });

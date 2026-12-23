@@ -15,7 +15,7 @@ const out = (path, content) => {
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, content);
 };
-const NUM = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen"];
+const NUM = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen"];
 const count = NUM[APPS.length] || String(APPS.length);
 const ld = (obj) => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, "\\u003c")}</script>`;
 const ORG = { "@type": "Organization", "@id": `${SITE.origin}/#org`, name: SITE.name, url: `${SITE.origin}/`, logo: `${SITE.origin}/assets/favicon.svg`, sameAs: [SITE.discord] };
@@ -90,7 +90,7 @@ ${schema}
       ${NAV.map(([n, p]) => `<a href="${p}"${current(p)}>${n}</a>`).join("\n      ")}
     </nav>
     <div class="nav-tools">
-      ${THEME_SWITCH ? `<div class="theme-switch" role="group" aria-label="Colour theme">
+${THEME_SWITCH ? `      <div class="theme-switch" role="group" aria-label="Colour theme">
         ${THEMES.map(([t, n]) => `<button type="button" data-set-theme="${t}" aria-pressed="false">${n}</button>`).join("")}
       </div>` : ""}
       <a class="btn btn-primary btn-sm" href="${SITE.discord}">Join</a>
@@ -268,7 +268,7 @@ ${ctaBand("Missing an app?", "Tell us what you'd like to see, or which of these 
 }
 
 // ---------------------------------------------------------------- /apps/<slug>/
-const postFor = (slug) => POSTS.find((p) => p.app === slug);
+const postsFor = (slug) => POSTS.filter((p) => p.app === slug);
 const appBySlug = (slug) => APPS.find((a) => a.slug === slug);
 const shotsBlock = (a) => `
 <section class="section" id="screenshots">
@@ -279,8 +279,8 @@ const shotsBlock = (a) => `
     </div>
   </div>
 </section>`;
-const postTeaser = (p) => `
-<section class="section" id="guide">
+const postTeaser = (p, i) => `
+<section class="section" id="${i ? `guide-${p.slug}` : "guide"}">
   <div class="wrap split">
     <div class="head"><span class="label">From the blog</span><h2>${esc(p.h1)}</h2></div>
     <div class="prose"><p>${esc(p.description)}</p><p><a class="btn btn-ghost" href="/blog/${p.slug}/">Read the guide ${arrow}</a></p></div>
@@ -319,7 +319,7 @@ function appPage(a, i) {
 <section class="section" id="what">
   <div class="wrap split">
     <div class="head"><span class="label">What it does</span><h2>${esc(a.pitch)}</h2></div>
-    <div class="prose">${a.what.map((p) => `<p>${esc(p)}</p>`).join("")}</div>
+    <div class="prose">${a.what.map((p) => `<p>${esc(p)}</p>`).join("")}${a.dataCredit ? `<p>Story data from <a href="${esc(a.dataCredit.url)}">${esc(a.dataCredit.label)}</a>.</p>` : ""}</div>
   </div>
 </section>
 ${a.shots ? shotsBlock(a) : ""}
@@ -335,7 +335,7 @@ ${a.shots ? shotsBlock(a) : ""}
     <ul class="list">${a.stack.map((s, k) => `<li><span class="n">${String(k + 1).padStart(2, "0")}</span><div><b>${esc(s)}</b></div></li>`).join("")}</ul>
   </div>
 </section>
-${postFor(a.slug) ? postTeaser(postFor(a.slug)) : ""}
+${postsFor(a.slug).map(postTeaser).join("")}
 ${faqBlock(a.faq, `About ${esc(a.name)}`)}
 <section class="section" id="more">
   <div class="wrap">
@@ -744,7 +744,7 @@ function blogIndex() {
     <nav aria-label="Breadcrumb"><ol class="crumbs" style="list-style:none;margin:0;padding:0;display:flex"><li><a href="/">Home</a></li><li aria-current="page">Blog</li></ol></nav>
     <span class="label" style="margin-top:var(--space-10)">Blog</span>
     <h1>The App Collective blog: practical guides from the apps</h1>
-    <p class="lede">One guide per app, written by the people building it. How to block websites on Chrome, turn a photo into a sketch, make a story video, and more. Plus posts on how we run the apps together.</p>
+    <p class="lede">Practical guides from the people building the apps. How to block websites on Chrome, turn a photo into a sketch, make a story video, and more. Plus posts on how we run the apps together.</p>
   </div>
 </section>
 <section class="section" id="posts">
