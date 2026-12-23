@@ -7,6 +7,7 @@ properties:
   Platform: [iOS]
   Stack: Native iOS, Objective-C + Swift, Lottie, GPUImage3, Firebase, Mixpanel, Google Mobile Ads, subscriptions
   Stage: In store
+  App Store version: "2.28"
   Current repo: github.com/oojojjeoo/loop
   Local folder: Old dropbox/Xcode stuff/XcodeRepo/Jay Productions/Photo apps/lo-op (+ Current projects/Loop for assets)
   OSS readiness: Not started
@@ -73,7 +74,7 @@ Brand Lab (formerly Lo-op) creates professional-looking animated videos and coll
 
 ## State
 
-**Live:** it was first released 2018-05-06 and last updated 2026-10-18 (v2.27; v2.28 is in the repo). It is free with subscriptions, has 42 ratings and is published by Motion Apps AB. [App Store (SE)](https://apps.apple.com/se/app/brand-lab-story-video-creator/id1375539591). It has an app page on the Techlära site.
+**Live:** Brand Lab first launched on 2018-05-06. App Store Connect confirmed version 2.28 live on 2026-12-23. It is free with subscriptions, has 42 ratings and is published by Motion Apps AB. [App Store (SE)](https://apps.apple.com/se/app/brand-lab-story-video-creator/id1375539591). It has an app page on the Techlära site.
 
 Development is active: a code audit was done on 2026-10-18 (`CODE_AUDIT.md`), and the fixes are on the `code-audit-2026-10` branch.
 
