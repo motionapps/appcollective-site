@@ -109,7 +109,7 @@ ${body}
       </div>
       <div><h4>Apps</h4><ul>${APPS.slice(0, 5).map((a) => `<li><a href="/apps/${a.slug}/">${esc(a.name)}</a></li>`).join("")}</ul></div>
       <div><h4>More apps</h4><ul>${APPS.slice(5).map((a) => `<li><a href="/apps/${a.slug}/">${esc(a.name)}</a></li>`).join("")}</ul></div>
-      <div><h4>Collective</h4><ul>${NAV.slice(1).map(([n, p]) => `<li><a href="${p}">${n}</a></li>`).join("")}<li><a href="${SITE.discord}">Discord</a></li></ul></div>
+      <div><h4>Collective</h4><ul>${NAV.slice(1).map(([n, p]) => `<li><a href="${p}">${n}</a></li>`).join("")}<li><a href="/privacy/">Privacy policy</a></li><li><a href="${SITE.discord}">Discord</a></li></ul></div>
     </div>
     <div class="fine"><span>App Collective · appcollective.dev</span><span>Built in the open.</span></div>
   </div>
@@ -829,6 +829,45 @@ ${ctaBand(...a.cta)}`;
   }));
 }
 
+// ---------------------------------------------------------------- /privacy/
+function privacy() {
+  const part = (id, label, h2, ...ps) => `
+<section class="section" id="${id}">
+  <div class="wrap split">
+    <div class="head"><span class="label">${label}</span><h2>${h2}</h2></div>
+    <div class="prose">${ps.map((p) => `<p>${p}</p>`).join("")}</div>
+  </div>
+</section>`;
+  const body = `
+<section class="page-hero">
+  <div class="wrap">
+    <span class="label">Privacy policy</span>
+    <h1>What you write stays on your device</h1>
+    <p class="lede">This privacy policy covers My Private Diary (version 1.36 and later) and Quick Reminder (version 1.1 and later) for iPhone and iPad. Last updated 27 December 2026.</p>
+  </div>
+</section>${part("both-apps", "Both apps", "We do not collect your data",
+  "The apps have no accounts, no ads, no analytics and no tracking. Nothing you put in them is sent to us, so we cannot see it, share it or sell it.",
+  "Earlier versions of both apps included Crashlytics, a service that sends crash reports. It has been removed from the versions this policy covers.",
+  "If you have allowed it in your device settings, Apple gives developers general usage numbers and crash reports. They do not contain what you write in the apps.",
+  "If you back up your device, the backup may include what you have saved in the apps. Apple, or the computer you back up to, keeps that backup, not us.")}${part("my-private-diary", "My Private Diary", "Your diary",
+  "Your stories, chapters, texts, photos, videos and voice recordings are saved on your device.",
+  "The app asks before it uses the camera, the microphone or your photos. It uses them only to add what you choose to your diary, and to save pictures of your diary to your photos. You can change this at any time in the Settings app.",
+  "Maps come from Apple. When you look at a map, Apple receives the request under <a href=\"https://www.apple.com/legal/privacy/\">its own privacy policy</a>. The app does not ask for your location.",
+  "A page leaves the app only when you share it, for example to Instagram or in a message. From then on, the rules of the app you shared it to apply.",
+  "Apple handles purchases. We never see your name or your payment details.")}${part("quick-reminder", "Quick Reminder", "Your reminders",
+  "Your reminders and settings are saved on your device. The app asks to send notifications so that it can remind you, and your device creates those notifications itself.")}${part("delete", "Your choice", "Deleting your data",
+  "Delete a reminder, a chapter or a story in the app and it is removed. Delete the app and everything saved in it is removed from your device. Copies can remain in backups you have made.",
+  "The apps link to websites and other apps. Those have their own privacy policies.")}${part("contact", "Contact", "Questions and changes",
+  `Ask us in the <a href="${SITE.discord}">App Collective Discord</a>. If this policy changes, the new version and its date will be on this page.`)}`;
+  out("/privacy/", layout({
+    path: "/privacy/",
+    title: "Privacy Policy for Our iPhone Apps | App Collective",
+    description: "Privacy policy for My Private Diary and Quick Reminder. What you write stays on your device: no accounts, no ads, no analytics and no tracking.",
+    body,
+    schema: graph(ORG, crumbs([["Home", "/"], ["Privacy policy", "/privacy/"]]), { "@type": "WebPage", name: "Privacy policy", url: url("/privacy/") }),
+  }));
+}
+
 // ---------------------------------------------------------------- crawl files
 const PAGES = [
   ["/", "Home", "Open source apps, built and run together."],
@@ -839,6 +878,7 @@ const PAGES = [
   ["/manifesto/", "Manifesto", "Why indie apps belong together."],
   ["/governance/", "Governance", "How App Collective grows into a DAO, step by step."],
   ["/contribute/", "Contribute", "How to contribute to open source at App Collective."],
+  ["/privacy/", "Privacy policy", "What My Private Diary and Quick Reminder do with your data."],
   ...(BRAND_HIDDEN ? [] : [["/brand/", "Brand guidelines", "Design system: themes, tokens, typography, spacing, components."]]),
 ];
 function crawlFiles() {
@@ -881,6 +921,7 @@ POSTS.forEach(postPage);
 manifesto();
 governance();
 contribute();
+privacy();
 brand();
 notFound();
 crawlFiles();
