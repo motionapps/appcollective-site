@@ -56,4 +56,8 @@ Update, later on 2026-12-27: on request, outside the daily run:
 - Both `npm test` failures fixed: the root-folder list now knows the tracked project folders, and Climbing Grades' `OSS readiness` went from `In progress` to `Cleaning`, the schema's in-between value. 213 pass.
 - OpenSEO: the OrbStack engine had been stopped since 2026-12-23. Started; localhost:3001 answers. Its MCP endpoint returns 401 until someone signs in.
 
-Next for this app: §5.1 to §5.3 (purchases), before 1.6.8 ships.
+Update, later still on 2026-12-27, on request:
+- §5.1 to §5.3 fixed (`5a21670`): the whole app records a purchase, restore unlocks Pro, and only the Buy button starts a payment. Four unit tests pass. No real purchase was tested.
+- `4e0d6e4`: the Facebook share message used `UIAlertView`, which crashes in a scene-based app. It came to light after §4.1 was fixed.
+
+Next for this app: a human decides what Pro gives (§5.4, it unlocks nothing today), then the hard-coded version (§5.5), before 1.6.8 ships.
