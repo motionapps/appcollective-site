@@ -49,4 +49,11 @@ The fix:
 
 `npm test`: 211 pass, 2 fail. Both fail on an untouched checkout of 866b1ac too, and this run left them alone: "unexpected .agents" at the root (tests/site.test.mjs:425) and Climbing Grades' `OSS readiness: In progress`, which the schema test does not accept (tests/wiki.test.mjs:41).
 
-Next for this app: §4.1.
+Update, later on 2026-12-27: on request, outside the daily run:
+- §4.1 fixed (`4911e6d`): the app launches through a scene delegate. Checked on iPhone 18 Pro and iPad Air on iOS 27.0, and iPhone 16e on iOS 18.6: all reach Continents. On the iPad, partial grey boxes show behind the maps; not investigated, and not compared with the version before the change.
+- §6.1 partly fixed (`b4ee30e`): the shared secret is out of the plist and the built app. It is needed only for auto-renewing subscriptions, and the config lists one non-subscription product. No purchase was tested. A human still has to rotate it in App Store Connect: it is in git history and in released versions.
+- Both commits are on the app repo's `master`, not pushed.
+- Both `npm test` failures fixed: the root-folder list now knows the tracked project folders, and Climbing Grades' `OSS readiness` went from `In progress` to `Cleaning`, the schema's in-between value. 213 pass.
+- OpenSEO: the OrbStack engine had been stopped since 2026-12-23. Started; localhost:3001 answers. Its MCP endpoint returns 401 until someone signs in.
+
+Next for this app: §5.1 to §5.3 (purchases), before 1.6.8 ships.

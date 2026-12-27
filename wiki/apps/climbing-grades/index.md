@@ -9,7 +9,7 @@ properties:
   Release status: Live
   App Store version: "1.5"
   Local folder: "Old dropbox/Xcode stuff/XcodeRepo/Jay Productions/ClimbingGrades"
-  OSS readiness: In progress
+  OSS readiness: Cleaning
   Licence: TBD
   IP cleared: "Yes"
   Notes: "App Store name: \"Climbing Grades Converter\". Also has an Apple Watch app."

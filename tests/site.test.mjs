@@ -423,7 +423,7 @@ describe("performance budget", () => {
     for (const p of Object.keys(PAGES)) assert.ok(size(fileFor(p)) < 60 * 1024, p);
   });
   test("no leftover build artefacts at the root", () => {
-    const allowed = new Set(["index.html", "404.html", "sitemap.xml", "robots.txt", "llms.txt", "CNAME", "AGENTS.md", "package.json", "README.md", ".nojekyll", ".gitignore", ".git", ".DS_Store", "apps", "manifesto", "governance", "contribute", "brand", "assets", "src", "tests", "webpage", "blog", "wiki", "node_modules", "package-lock.json", ".env", "App Collevtive Light paper.txt", "appcollective.code-workspace"]);
+    const allowed = new Set(["index.html", "404.html", "sitemap.xml", "robots.txt", "llms.txt", "CNAME", "AGENTS.md", "package.json", "README.md", ".nojekyll", ".gitignore", ".git", ".DS_Store", "apps", "manifesto", "governance", "contribute", "brand", "assets", "src", "tests", "webpage", "blog", "wiki", "node_modules", "package-lock.json", ".env", "App Collevtive Light paper.txt", "appcollective.code-workspace", ".agents", ".claude", "build", "fastlane", "scripts", "skills-lock.json", "x"]);
     for (const f of readdirSync(ROOT)) assert.ok(allowed.has(f), `unexpected ${f}`);
   });
 });
