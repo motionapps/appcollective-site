@@ -859,7 +859,7 @@ function privacy() {
   "Delete a reminder, a chapter or a story in the app and it is removed. Delete the app and everything saved in it is removed from your device. Copies can remain in backups you have made.",
   "The apps link to websites and other apps. Those have their own privacy policies.")}${part("contact", "Contact", "Questions and changes",
   `Ask us in the <a href="${SITE.discord}">App Collective Discord</a>. If this policy changes, the new version and its date will be on this page.`,
-  `SLog shows ads and has <a href="/privacy/slog/">its own privacy policy</a>.`)}`;
+  `Apps with ads have their own privacy policies: <a href="/privacy/slog/">SLog</a>, and <a href="/privacy/photo-apps/">Collage Collection and Pexture</a>.`)}`;
   out("/privacy/", layout({
     path: "/privacy/",
     title: "Privacy Policy for Our iPhone Apps | App Collective",
@@ -885,7 +885,7 @@ function slogPrivacy() {
   "<strong>Location:</strong> to fill in the town and country of a session. Apple turns your position into a place name under <a href=\"https://www.apple.com/legal/privacy/\">its own privacy policy</a>. Only the town and country are saved, on your device.",
   "<strong>Camera and photos:</strong> to add the pictures you choose.",
   "SLog asks first, and you can change your answers in the Settings app.")}${part("ads", "Ads", "What Google receives",
-  "SLog shows ads through Google AdMob until you buy “Ad free”. To choose, show and measure ads, Google receives your IP address, which can show roughly where you are, details about your device and app, and how you interact with the ads. Google can also tell that the ad was shown in SLog.",
+  "SLog shows ads through Google AdMob until you buy “Ad free”. To choose, show and measure ads, Google receives your IP address, which can show roughly where you are, details about your device and app, and how you interact with the ads. Google can also tell that the ad was shown in SLog. Google's ad partners may receive the same information; the consent message lists them.",
   "Google does not receive anything you have logged. SLog does not ask to track you across other apps, so Google does not get your device's advertising identifier.",
   "In the EEA, the UK and Switzerland, SLog asks for your choice before it shows ads. You can change it later under Settings, Ad choices.",
   "Read more in <a href=\"https://policies.google.com/technologies/partner-sites\">how Google uses information from apps that use its services</a>.")}${part("delete", "Your choice", "Deleting your data",
@@ -902,6 +902,34 @@ function slogPrivacy() {
   }));
 }
 
+function photoAppsPrivacy() {
+  const body = `
+<section class="page-hero">
+  <div class="wrap">
+    <span class="label">Collage Collection and Pexture privacy policy</span>
+    <h1>Your photos stay on your device</h1>
+    <p class="lede">This privacy policy covers Collage Collection (Frames by Collage Collection) and Pexture for iPhone and iPad. Both show ads from Google, and this page says what that means for you. Last updated 28 December 2026.</p>
+  </div>
+</section>${part("your-photos", "Your photos", "We cannot see your pictures",
+  "You edit your photos on your device. The apps have no accounts and no analytics, and your photos and what you make from them are not sent to us or to Google.",
+  "The apps ask before they use the camera or your photos. They use them only for the pictures you choose or take, and to save what you make. You can change your answers in the Settings app.",
+  "A picture leaves the app only when you save or share it. From then on, the rules of the app you shared it to apply.")}${part("ads", "Ads", "What Google receives",
+  "Both apps show ads through Google AdMob until you buy the version without ads. To choose, show and measure ads, Google receives your IP address, which can show roughly where you are, details about your device and app, and how you interact with the ads. Google's ad partners may receive the same information.",
+  "Collage Collection asks if it may track you. Only if you allow it does Google also get your device's advertising identifier, which can link your activity across apps. You can change your answer in the Settings app, under Privacy & Security, Tracking. Pexture does not ask, so Google does not get the identifier from it.",
+  "In the EEA, the UK and Switzerland, Collage Collection asks for your choice before it shows ads. You can change it later on the app's information screen.",
+  "Read more in <a href=\"https://policies.google.com/technologies/partner-sites\">how Google uses information from apps that use its services</a>.")}${part("delete", "Your choice", "Deleting your data",
+  "Delete the app and everything saved in it is removed from your device. Pictures you saved to your photos stay there until you delete them.",
+  "Apple handles purchases. We never see your name or your payment details.")}${part("contact", "Contact", "Questions and changes",
+  `Ask us in the <a href="${SITE.discord}">App Collective Discord</a>. If this policy changes, the new version and its date will be on this page.`)}`;
+  out("/privacy/photo-apps/", layout({
+    path: "/privacy/photo-apps/",
+    title: "Collage Collection and Pexture Privacy | App Collective",
+    description: "Privacy policy for Collage Collection and Pexture. Your photos stay on your device. Both apps show ads from Google AdMob: here is what Google receives.",
+    body,
+    schema: graph(ORG, crumbs([["Home", "/"], ["Privacy policy", "/privacy/"], ["Collage Collection and Pexture", "/privacy/photo-apps/"]]), { "@type": "WebPage", name: "Collage Collection and Pexture privacy policy", url: url("/privacy/photo-apps/") }),
+  }));
+}
+
 // ---------------------------------------------------------------- crawl files
 const PAGES = [
   ["/", "Home", "Open source apps, built and run together."],
@@ -914,6 +942,7 @@ const PAGES = [
   ["/contribute/", "Contribute", "How to contribute to open source at App Collective."],
   ["/privacy/", "Privacy policy", "What My Private Diary and Quick Reminder do with your data."],
   ["/privacy/slog/", "SLog privacy policy", "What SLog and its ads do with your data."],
+  ["/privacy/photo-apps/", "Collage Collection and Pexture privacy policy", "What the photo apps and their ads do with your data."],
   ...(BRAND_HIDDEN ? [] : [["/brand/", "Brand guidelines", "Design system: themes, tokens, typography, spacing, components."]]),
 ];
 function crawlFiles() {
@@ -960,6 +989,7 @@ governance();
 contribute();
 privacy();
 slogPrivacy();
+photoAppsPrivacy();
 brand();
 notFound();
 crawlFiles();

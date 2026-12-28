@@ -75,6 +75,7 @@ const PAGES = {
   "/contribute/": "contribute to open source",
   "/privacy/": "privacy policy",
   "/privacy/slog/": "slog",
+  "/privacy/photo-apps/": "pexture",
 };
 // Built but hidden for now (2026-12-12): not linked, not in the sitemap or llms.txt, noindex.
 const HIDDEN = ["/brand/"];
@@ -438,6 +439,15 @@ describe("privacy policy", () => {
     assert.match(html["/privacy/slog/"], /Google AdMob/);
     assert.match(html["/privacy/"], /href="\/privacy\/slog\/"/);
     assert.match(html["/privacy/slog/"], /SLog also deletes the photos you added/);
+  });
+  test("SLog's page names Google's ad partners", () => {
+    assert.match(html["/privacy/slog/"], /ad partners/);
+  });
+  test("the photo apps have their own page, because they show ads", () => {
+    assert.match(html["/privacy/photo-apps/"], /Collage Collection/);
+    assert.match(html["/privacy/photo-apps/"], /Pexture/);
+    assert.match(html["/privacy/photo-apps/"], /Google AdMob/);
+    assert.match(html["/privacy/"], /href="\/privacy\/photo-apps\/"/);
   });
   test("is linked from the footer of every page", () => {
     for (const [p, s] of Object.entries(html)) assert.match(s, /<footer[\s\S]*href="\/privacy\/"/, p);
