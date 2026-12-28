@@ -73,6 +73,7 @@ const PAGES = {
   "/manifesto/": "indie apps",
   "/governance/": "dao",
   "/contribute/": "contribute to open source",
+  "/privacy/": "privacy policy",
 };
 // Built but hidden for now (2026-12-12): not linked, not in the sitemap or llms.txt, noindex.
 const HIDDEN = ["/brand/"];
@@ -423,8 +424,17 @@ describe("performance budget", () => {
     for (const p of Object.keys(PAGES)) assert.ok(size(fileFor(p)) < 60 * 1024, p);
   });
   test("no leftover build artefacts at the root", () => {
-    const allowed = new Set(["index.html", "404.html", "sitemap.xml", "robots.txt", "llms.txt", "CNAME", "AGENTS.md", "package.json", "README.md", ".nojekyll", ".gitignore", ".git", ".DS_Store", "apps", "manifesto", "governance", "contribute", "brand", "assets", "src", "tests", "webpage", "blog", "wiki", "node_modules", "package-lock.json", ".env", "App Collevtive Light paper.txt", "appcollective.code-workspace", ".agents", ".claude", "build", "fastlane", "scripts", "skills-lock.json", "x"]);
+    const allowed = new Set(["index.html", "404.html", "sitemap.xml", "robots.txt", "llms.txt", "CNAME", "AGENTS.md", "package.json", "README.md", ".nojekyll", ".gitignore", ".git", ".DS_Store", "apps", "manifesto", "governance", "contribute", "brand", "assets", "src", "tests", "webpage", "blog", "privacy", "wiki", "node_modules", "package-lock.json", ".env", "App Collevtive Light paper.txt", "appcollective.code-workspace", ".agents", ".claude", "build", "fastlane", "scripts", "skills-lock.json", "x"]);
     for (const f of readdirSync(ROOT)) assert.ok(allowed.has(f), `unexpected ${f}`);
+  });
+});
+
+describe("privacy policy", () => {
+  test("has a part for each app that links to it from the App Store", () => {
+    for (const slug of ["my-private-diary", "quick-reminder"]) assert.match(html["/privacy/"], new RegExp(`id="${slug}"`), slug);
+  });
+  test("is linked from the footer of every page", () => {
+    for (const [p, s] of Object.entries(html)) assert.match(s, /<footer[\s\S]*href="\/privacy\/"/, p);
   });
 });
 
