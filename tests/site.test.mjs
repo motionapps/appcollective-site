@@ -424,7 +424,7 @@ describe("performance budget", () => {
     for (const p of Object.keys(PAGES)) assert.ok(size(fileFor(p)) < 60 * 1024, p);
   });
   test("no leftover build artefacts at the root", () => {
-    const allowed = new Set(["index.html", "404.html", "sitemap.xml", "robots.txt", "llms.txt", "CNAME", "AGENTS.md", "package.json", "README.md", ".nojekyll", ".gitignore", ".git", ".DS_Store", "apps", "manifesto", "governance", "contribute", "brand", "assets", "src", "tests", "webpage", "blog", "privacy", "wiki", "node_modules", "package-lock.json", ".env", "App Collevtive Light paper.txt", "appcollective.code-workspace", ".agents", ".claude", "build", "fastlane", "scripts", "skills-lock.json", "x"]);
+    const allowed = new Set(["index.html", "404.html", "sitemap.xml", "robots.txt", "llms.txt", "app-ads.txt", "CNAME", "AGENTS.md", "package.json", "README.md", ".nojekyll", ".gitignore", ".git", ".DS_Store", "apps", "manifesto", "governance", "contribute", "brand", "assets", "src", "tests", "webpage", "blog", "privacy", "wiki", "node_modules", "package-lock.json", ".env", "App Collevtive Light paper.txt", "appcollective.code-workspace", ".agents", ".claude", "build", "fastlane", "scripts", "skills-lock.json", "x"]);
     for (const f of readdirSync(ROOT)) assert.ok(allowed.has(f), `unexpected ${f}`);
   });
 });
@@ -436,6 +436,10 @@ describe("privacy policy", () => {
   test("is linked from the footer of every page", () => {
     for (const [p, s] of Object.entries(html)) assert.match(s, /<footer[\s\S]*href="\/privacy\/"/, p);
   });
+});
+
+test("app-ads.txt has the AdMob line that verifies our apps", () => {
+  assert.equal(read("app-ads.txt").trim(), "google.com, pub-4460484467532204, DIRECT, f08c47fec0942fa0");
 });
 
 describe("hidden pages", () => {

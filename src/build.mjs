@@ -902,6 +902,8 @@ ${PAGES.map(([p, n, d]) => `- [${n}](${url(p)}): ${d}`).join("\n")}
 ## Community
 - [Discord](${SITE.discord})
 `);
+  // AdMob looks for this file on the website named in the App Store.
+  out("app-ads.txt", "google.com, pub-4460484467532204, DIRECT, f08c47fec0942fa0\n");
   out(".nojekyll", "");
 }
 

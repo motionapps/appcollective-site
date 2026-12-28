@@ -2,6 +2,7 @@
 .DS_Store
 !robots.txt
 !llms.txt
+!app-ads.txt
 .env
 node_modules/
 build/
