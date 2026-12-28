@@ -889,7 +889,7 @@ function slogPrivacy() {
   "Google does not receive anything you have logged. SLog does not ask to track you across other apps, so Google does not get your device's advertising identifier.",
   "In the EEA, the UK and Switzerland, SLog asks for your choice before it shows ads. You can change it later under Settings, Ad choices.",
   "Read more in <a href=\"https://policies.google.com/technologies/partner-sites\">how Google uses information from apps that use its services</a>.")}${part("delete", "Your choice", "Deleting your data",
-  "You can delete sessions and partners in SLog. Photos you added to them stay in the app's storage until you delete the app.",
+  "When you delete a session or partner, SLog also deletes the photos you added to them. A photo stays if you still use it elsewhere in SLog, for example as a partner's profile picture. Photos from sessions and partners you deleted in older versions stay in the app's storage until you delete the app.",
   "Delete the app and everything saved in it is removed from your device. Copies can remain in backups you have made.",
   "Apple handles purchases. We never see your name or your payment details.")}${part("contact", "Contact", "Questions and changes",
   `Ask us in the <a href="${SITE.discord}">App Collective Discord</a>. Please do not write anything private there. If this policy changes, the new version and its date will be on this page.`)}`;

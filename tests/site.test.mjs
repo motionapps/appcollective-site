@@ -437,6 +437,7 @@ describe("privacy policy", () => {
   test("SLog has its own page, because it shows ads", () => {
     assert.match(html["/privacy/slog/"], /Google AdMob/);
     assert.match(html["/privacy/"], /href="\/privacy\/slog\/"/);
+    assert.match(html["/privacy/slog/"], /SLog also deletes the photos you added/);
   });
   test("is linked from the footer of every page", () => {
     for (const [p, s] of Object.entries(html)) assert.match(s, /<footer[\s\S]*href="\/privacy\/"/, p);
