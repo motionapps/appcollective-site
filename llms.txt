@@ -42,6 +42,7 @@
 - [Governance](https://appcollective.dev/governance/): How App Collective grows into a DAO, step by step.
 - [Contribute](https://appcollective.dev/contribute/): How to contribute to open source at App Collective.
 - [Privacy policy](https://appcollective.dev/privacy/): What My Private Diary and Quick Reminder do with your data.
+- [SLog privacy policy](https://appcollective.dev/privacy/slog/): What SLog and its ads do with your data.
 
 ## Community
 - [Discord](https://discord.gg/aQc9RDKyxM)

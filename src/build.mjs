@@ -830,14 +830,14 @@ ${ctaBand(...a.cta)}`;
 }
 
 // ---------------------------------------------------------------- /privacy/
-function privacy() {
-  const part = (id, label, h2, ...ps) => `
+const part = (id, label, h2, ...ps) => `
 <section class="section" id="${id}">
   <div class="wrap split">
     <div class="head"><span class="label">${label}</span><h2>${h2}</h2></div>
     <div class="prose">${ps.map((p) => `<p>${p}</p>`).join("")}</div>
   </div>
 </section>`;
+function privacy() {
   const body = `
 <section class="page-hero">
   <div class="wrap">
@@ -858,13 +858,47 @@ function privacy() {
   "Your reminders and settings are saved on your device. The app asks to send notifications so that it can remind you, and your device creates those notifications itself.")}${part("delete", "Your choice", "Deleting your data",
   "Delete a reminder, a chapter or a story in the app and it is removed. Delete the app and everything saved in it is removed from your device. Copies can remain in backups you have made.",
   "The apps link to websites and other apps. Those have their own privacy policies.")}${part("contact", "Contact", "Questions and changes",
-  `Ask us in the <a href="${SITE.discord}">App Collective Discord</a>. If this policy changes, the new version and its date will be on this page.`)}`;
+  `Ask us in the <a href="${SITE.discord}">App Collective Discord</a>. If this policy changes, the new version and its date will be on this page.`,
+  `SLog shows ads and has <a href="/privacy/slog/">its own privacy policy</a>.`)}`;
   out("/privacy/", layout({
     path: "/privacy/",
     title: "Privacy Policy for Our iPhone Apps | App Collective",
     description: "Privacy policy for My Private Diary and Quick Reminder. What you write stays on your device: no accounts, no ads, no analytics and no tracking.",
     body,
     schema: graph(ORG, crumbs([["Home", "/"], ["Privacy policy", "/privacy/"]]), { "@type": "WebPage", name: "Privacy policy", url: url("/privacy/") }),
+  }));
+}
+
+function slogPrivacy() {
+  const body = `
+<section class="page-hero">
+  <div class="wrap">
+    <span class="label">SLog privacy policy</span>
+    <h1>What you log stays on your device</h1>
+    <p class="lede">This privacy policy covers SLog version 1.2.2 and later. SLog shows ads from Google, and this page says what that means for you. Last updated 28 December 2026.</p>
+  </div>
+</section>${part("your-log", "Your log", "We cannot see what you log",
+  "Your sessions, partners, notes, photos and statistics are saved on your device. SLog has no accounts and no analytics, and none of this is sent to us or to Google.",
+  "If you turn on the passcode, it is kept in the device's own secure storage.",
+  "If you back up your device, the backup may include what you have saved in SLog. Apple, or the computer you back up to, keeps that backup, not us.")}${part("permissions", "Permissions", "What SLog asks to use",
+  "<strong>Microphone:</strong> to draw the sound level during a session. No sound is saved.",
+  "<strong>Location:</strong> to fill in the town and country of a session. Apple turns your position into a place name under <a href=\"https://www.apple.com/legal/privacy/\">its own privacy policy</a>. Only the town and country are saved, on your device.",
+  "<strong>Camera and photos:</strong> to add the pictures you choose.",
+  "SLog asks first, and you can change your answers in the Settings app.")}${part("ads", "Ads", "What Google receives",
+  "SLog shows ads through Google AdMob until you buy “Ad free”. To choose, show and measure ads, Google receives your IP address, which can show roughly where you are, details about your device and app, and how you interact with the ads. Google can also tell that the ad was shown in SLog.",
+  "Google does not receive anything you have logged. SLog does not ask to track you across other apps, so Google does not get your device's advertising identifier.",
+  "In the EEA, the UK and Switzerland, SLog asks for your choice before it shows ads. You can change it later under Settings, Ad choices.",
+  "Read more in <a href=\"https://policies.google.com/technologies/partner-sites\">how Google uses information from apps that use its services</a>.")}${part("delete", "Your choice", "Deleting your data",
+  "You can delete sessions and partners in SLog. Photos you added to them stay in the app's storage until you delete the app.",
+  "Delete the app and everything saved in it is removed from your device. Copies can remain in backups you have made.",
+  "Apple handles purchases. We never see your name or your payment details.")}${part("contact", "Contact", "Questions and changes",
+  `Ask us in the <a href="${SITE.discord}">App Collective Discord</a>. Please do not write anything private there. If this policy changes, the new version and its date will be on this page.`)}`;
+  out("/privacy/slog/", layout({
+    path: "/privacy/slog/",
+    title: "SLog Privacy Policy | App Collective",
+    description: "Privacy policy for SLog. What you log stays on your device. SLog shows ads from Google AdMob, and this page says what Google receives.",
+    body,
+    schema: graph(ORG, crumbs([["Home", "/"], ["Privacy policy", "/privacy/"], ["SLog", "/privacy/slog/"]]), { "@type": "WebPage", name: "SLog privacy policy", url: url("/privacy/slog/") }),
   }));
 }
 
@@ -879,6 +913,7 @@ const PAGES = [
   ["/governance/", "Governance", "How App Collective grows into a DAO, step by step."],
   ["/contribute/", "Contribute", "How to contribute to open source at App Collective."],
   ["/privacy/", "Privacy policy", "What My Private Diary and Quick Reminder do with your data."],
+  ["/privacy/slog/", "SLog privacy policy", "What SLog and its ads do with your data."],
   ...(BRAND_HIDDEN ? [] : [["/brand/", "Brand guidelines", "Design system: themes, tokens, typography, spacing, components."]]),
 ];
 function crawlFiles() {
@@ -924,6 +959,7 @@ manifesto();
 governance();
 contribute();
 privacy();
+slogPrivacy();
 brand();
 notFound();
 crawlFiles();

@@ -74,6 +74,7 @@ const PAGES = {
   "/governance/": "dao",
   "/contribute/": "contribute to open source",
   "/privacy/": "privacy policy",
+  "/privacy/slog/": "slog",
 };
 // Built but hidden for now (2026-12-12): not linked, not in the sitemap or llms.txt, noindex.
 const HIDDEN = ["/brand/"];
@@ -432,6 +433,10 @@ describe("performance budget", () => {
 describe("privacy policy", () => {
   test("has a part for each app that links to it from the App Store", () => {
     for (const slug of ["my-private-diary", "quick-reminder"]) assert.match(html["/privacy/"], new RegExp(`id="${slug}"`), slug);
+  });
+  test("SLog has its own page, because it shows ads", () => {
+    assert.match(html["/privacy/slog/"], /Google AdMob/);
+    assert.match(html["/privacy/"], /href="\/privacy\/slog\/"/);
   });
   test("is linked from the footer of every page", () => {
     for (const [p, s] of Object.entries(html)) assert.match(s, /<footer[\s\S]*href="\/privacy\/"/, p);
